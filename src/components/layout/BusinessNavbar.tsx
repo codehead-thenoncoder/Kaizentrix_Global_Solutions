@@ -26,9 +26,9 @@ export const BusinessNavbar = () => {
   const links = [
     { label: "Overview", href: "/business" },
     { label: "Services", href: "/business/services" },
-    { label: "Products", href: "/business/products" },
+    { label: "Talent & Squads", href: "/business/talent" },
+    { label: "Industries", href: "/business/industries" },
     { label: "Case Studies", href: "/business/case-studies" },
-    { label: "About Us", href: "/business/about" },
     { label: "Contact & RFP", href: "/business/contact" },
   ];
 

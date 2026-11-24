@@ -37,7 +37,7 @@ export function SvayamPhoneMockup({ activeBeatIndex }: SvayamPhoneMockupProps) {
   const currentTilt = tiltStyles[activeBeatIndex] || tiltStyles[0];
 
   return (
-    <div className="story__device select-none">
+    <div className="relative w-full h-full select-none flex items-center justify-center">
       <div
         className="ph-mover"
         style={{

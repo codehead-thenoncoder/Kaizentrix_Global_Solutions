@@ -32,41 +32,41 @@ export default function BusinessEnterpriseHomepage() {
   // Scroll-driven animation state
   const [scrollProgress, setScrollProgress] = useState<number>(0);
   const [activeBeatIndex, setActiveBeatIndex] = useState<number>(0);
-  const [isHeroVisible, setIsHeroVisible] = useState<boolean>(true);
+  const [isHero, setIsHero] = useState<boolean>(true);
   const [selectedWorkTab, setSelectedWorkTab] = useState<number>(0);
 
   // 5 Strategic Narrative Beats (Tailored for KGS Business Enterprise)
   const beats = [
     {
       index: 0,
-      eyebrow: "01 / Custom Product Engineering",
-      title: "Not just software squads. Systems that scale.",
-      body: "High-throughput distributed backends, fault-tolerant microservices, and reactive web platforms tailored to your business operations. Production architectures engineered from ground zero.",
+      eyebrow: "Point 01 · Custom Product Engineering",
+      title: "Enterprise architecture engineered from ground zero.",
+      body: "High-throughput distributed backends, fault-tolerant microservices, and reactive web platforms tailored to your business operations. Production architectures engineered for 40,000+ TPS and zero dropped transactions.",
       tag: "Product Engineering",
       ctaText: "Explore Engineering Services",
       ctaHref: "/business/services",
     },
     {
       index: 1,
-      eyebrow: "02 / Dedicated Client Admin Portal",
-      title: "Your own enterprise admin console.",
+      eyebrow: "Point 02 · Dedicated Client Admin Portal",
+      title: "Your own enterprise control plane.",
       body: "Track live sprint velocity, burn-down telemetry, git commits, code reviews, and cloud cost burn in one unified client console with single-sign-on. Complete visibility, zero guesswork.",
       tag: "Client Admin Console",
       ctaText: "Explore Client Console",
-      ctaHref: "/business/products",
+      ctaHref: "/business/contact",
     },
     {
       index: 2,
-      eyebrow: "03 / Autonomous AI Systems & Agents",
+      eyebrow: "Point 03 · Autonomous AI Systems & Agents",
       title: "Autonomous AI agents built into workflows.",
       body: "Deploy custom LLM pipelines, autonomous reasoning agents, and zero-trust inference meshes without enterprise data leakage. From document intelligence to automated customer triage.",
       tag: "Enterprise AI & LLM",
       ctaText: "Consult AI Architect",
-      ctaHref: "/business/contact",
+      ctaHref: "/business/services",
     },
     {
       index: 3,
-      eyebrow: "04 / Multi-Cloud & DevOps Telemetry",
+      eyebrow: "Point 04 · Multi-Cloud & DevOps Telemetry",
       title: "Multi-cloud architecture that never sleeps.",
       body: "Kubernetes, Terraform, AWS, Azure, and GCP setups backed by guaranteed 99.99% uptime SLAs. Automated continuous delivery pipelines and sub-second failover clusters.",
       tag: "Cloud & DevOps Mesh",
@@ -75,7 +75,7 @@ export default function BusinessEnterpriseHomepage() {
     },
     {
       index: 4,
-      eyebrow: "05 / Enterprise ROI & Velocity",
+      eyebrow: "Point 05 · Enterprise ROI & Velocity",
       title: "More velocity. Lower burn. Zero tech debt.",
       body: "Cut software delivery cycles by 60% and reduce operational costs with SLA guarantees. Dedicated senior engineering squads assembled and deployed within 48 hours.",
       tag: "Measurable Impact & ROI",
@@ -96,16 +96,15 @@ export default function BusinessEnterpriseHomepage() {
       const progress = Math.max(0, Math.min(1, currentScroll / totalScrollable));
       setScrollProgress(progress);
 
-      // Hero transition zone (0 to 0.14)
-      if (progress < 0.14) {
-        setIsHeroVisible(true);
-        setActiveBeatIndex(0);
-      } else {
-        setIsHeroVisible(false);
-        // Map remaining progress (0.14 to 1.0) into 5 beat slots
-        const beatProgress = (progress - 0.14) / 0.86;
+      const heroActive = progress < 0.10;
+      setIsHero(heroActive);
+
+      if (!heroActive) {
+        const beatProgress = Math.min(0.999, Math.max(0, (progress - 0.10) / 0.90));
         const index = Math.min(4, Math.max(0, Math.floor(beatProgress * 5)));
         setActiveBeatIndex(index);
+      } else {
+        setActiveBeatIndex(0);
       }
     };
 
@@ -114,14 +113,19 @@ export default function BusinessEnterpriseHomepage() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Jump to specific beat by scrolling
+  // Jump to specific beat by clicking bottom pill tabs
   const scrollToBeat = (index: number) => {
     if (!containerRef.current) return;
     const containerTop = containerRef.current.offsetTop;
     const totalScrollable = containerRef.current.offsetHeight - window.innerHeight;
-    const targetProgress = 0.16 + (index / 5) * 0.82;
+    const targetProgress = 0.10 + (index + 0.5) * (0.90 / 5);
     const targetY = containerTop + targetProgress * totalScrollable;
     window.scrollTo({ top: targetY, behavior: "smooth" });
+  };
+
+  const scrollToHero = () => {
+    if (!containerRef.current) return;
+    window.scrollTo({ top: containerRef.current.offsetTop, behavior: "smooth" });
   };
 
   const currentBeat = beats[activeBeatIndex];
@@ -309,52 +313,53 @@ export default function BusinessEnterpriseHomepage() {
       {/* ========================================================================= */}
       <div ref={containerRef} className="story-scroll-container">
         <section id="top" className="story__stage">
-          {/* A. HERO INTRO OVERLAY (Dissolves smoothly as user begins scrolling) */}
-          <div
-            className="story__hero transition-all duration-700 pointer-events-none"
-            style={{
-              opacity: isHeroVisible ? Math.max(0, 1 - scrollProgress * 7) : 0,
-              transform: `translateY(${scrollProgress * -120}px)`,
-              visibility: scrollProgress > 0.16 ? "hidden" : "visible",
-            }}
-          >
-            <p className="sh__eyebrow">Enterprise Technology &amp; Talent Suite</p>
-            <h1 className="sh__title">
-              <span className="t-muted">Not just software squads.</span>
-              <br />
-              <span>Systems that scale.</span>
-            </h1>
-            <p className="sh__sub">
-              A high-velocity engineering engine for modern enterprises: turnkey product builds, dedicated engineering pods, and battle-tested platforms. <strong>Scroll down to explore how it works.</strong>
-            </p>
-            <div className="mt-8 flex items-center justify-center gap-4 pointer-events-auto">
-              <Link
-                href="/business/services"
-                className="px-7 py-3.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-bold text-sm shadow-xl shadow-blue-500/25 transition-all hover:scale-105"
+          <div className="story__inner">
+            {/* A. LEFT COLUMN: PERSISTENT HERO & SCROLL-DRIVEN 5 NARRATIVE BEATS */}
+            <div className="story__copy">
+              {/* HERO BLOCK (Active at scrollProgress < 0.10) */}
+              <div
+                className="beat"
+                style={{
+                  opacity: isHero ? 1 : 0,
+                  transform: isHero ? "translateY(-50%)" : "translateY(-75%) scale(0.97)",
+                  pointerEvents: isHero ? "auto" : "none",
+                  visibility: isHero ? "visible" : "hidden",
+                  transition: "opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)",
+                }}
               >
-                Explore Enterprise Services
-              </Link>
-              <Link
-                href="/business/contact"
-                className="px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/15 text-white font-semibold text-sm border border-white/15 backdrop-blur-md transition-all hover:scale-105"
-              >
-                Request SOW Consultation
-              </Link>
-            </div>
-          </div>
+                <p className="t-eyebrow mb-2 flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-[#72C02C] animate-pulse" />
+                  Enterprise Digital Engineering · KGS Global
+                </p>
+                <h1 className="t-headline text-3xl sm:text-5xl lg:text-[54px] font-extrabold text-white tracking-tight leading-[1.04]">
+                  <span className="text-slate-400 block">Not just software squads.</span>
+                  <span className="text-white block mt-1">Systems that scale.</span>
+                </h1>
+                <p className="beat__body text-slate-300 text-sm sm:text-base leading-relaxed mt-4 max-w-lg">
+                  We engineer mission-critical platforms, deploy autonomous AI systems, manage multi-cloud infrastructure, and assemble elite engineering squads in <strong className="text-white font-semibold">under 48 hours</strong>.
+                </p>
+                <div className="beat__cta mt-6 flex flex-wrap items-center gap-3">
+                  <Link
+                    href="/business/contact"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-blue-500/25 transition-all hover:scale-105 active:scale-95"
+                  >
+                    <span>Request SOW Proposal</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => scrollToBeat(0)}
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/15 text-white font-semibold text-xs border border-white/15 backdrop-blur-md transition-all hover:scale-105"
+                  >
+                    <span>Explore The 5 Systems</span>
+                    <ChevronRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
 
-          {/* B. STICKY NARRATIVE BEATS (Left Column on Desktop, morphs on scroll) */}
-          <div
-            className="story__copy transition-all duration-500 pointer-events-auto"
-            style={{
-              opacity: isHeroVisible ? 0 : 1,
-              transform: isHeroVisible ? "translateY(20px)" : "translateY(-50%)",
-              visibility: isHeroVisible ? "hidden" : "visible",
-            }}
-          >
-            <div className="relative h-[280px]">
+              {/* 5 NARRATIVE BEATS (Active at scrollProgress >= 0.10) */}
               {beats.map((beat, idx) => {
-                const isActive = activeBeatIndex === idx && !isHeroVisible;
+                const isActive = !isHero && activeBeatIndex === idx;
                 return (
                   <div
                     key={beat.index}
@@ -363,17 +368,22 @@ export default function BusinessEnterpriseHomepage() {
                       opacity: isActive ? 1 : 0,
                       transform: isActive
                         ? "translateY(-50%)"
-                        : idx < activeBeatIndex
-                        ? "translateY(-70%)"
-                        : "translateY(-30%)",
+                        : isHero || idx > activeBeatIndex
+                        ? "translateY(-25%) scale(0.97)"
+                        : "translateY(-75%) scale(0.97)",
                       pointerEvents: isActive ? "auto" : "none",
                       visibility: isActive ? "visible" : "hidden",
+                      transition: "opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)",
                     }}
                   >
                     <p className="beat__eyebrow">{beat.eyebrow}</p>
-                    <h2 className="beat__title">{beat.title}</h2>
-                    <p className="beat__body">{beat.body}</p>
-                    <div className="beat__cta">
+                    <h2 className="beat__title text-3xl sm:text-4xl lg:text-[44px] font-bold text-white tracking-tight leading-[1.06]">
+                      {beat.title}
+                    </h2>
+                    <p className="beat__body text-slate-300 text-sm sm:text-base leading-relaxed mt-4 max-w-lg">
+                      {beat.body}
+                    </p>
+                    <div className="beat__cta mt-6 flex flex-wrap items-center gap-3">
                       <Link
                         href={beat.ctaHref}
                         className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-blue-500/25 transition-all hover:scale-105 active:scale-95"
@@ -381,36 +391,29 @@ export default function BusinessEnterpriseHomepage() {
                         <span>{beat.ctaText}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </Link>
+                      <button
+                        type="button"
+                        onClick={scrollToHero}
+                        className="px-5 py-3 rounded-full bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white font-semibold text-xs border border-white/10 transition-all"
+                      >
+                        Back to Top ↑
+                      </button>
                     </div>
                   </div>
                 );
               })}
             </div>
+
+            {/* B. RIGHT COLUMN: 3D TITANIUM PHONE MOCKUP (ZERO OVERLAP, AMBIENT GLOW) */}
+            <div className="story__device">
+              <SvayamPhoneMockup activeBeatIndex={isHero ? 0 : activeBeatIndex} />
+            </div>
           </div>
 
-          {/* C. THE 3D PHONE MOVER (Right side on Desktop, centers on mobile) */}
-          <div
-            className="story__device"
-            style={{
-              transform: isHeroVisible
-                ? `translateY(${scrollProgress * 40}px) scale(${1 - scrollProgress * 0.15})`
-                : "translateY(0) scale(1)",
-            }}
-          >
-            <SvayamPhoneMockup activeBeatIndex={activeBeatIndex} />
-          </div>
-
-          {/* D. BOTTOM INTERACTIVE STEP PROGRESS BAR */}
-          <div
-            className="story__progress transition-all duration-500"
-            style={{
-              opacity: isHeroVisible ? 0 : 1,
-              transform: isHeroVisible ? "translateX(-50%) translateY(20px)" : "translateX(-50%) translateY(0)",
-              visibility: isHeroVisible ? "hidden" : "visible",
-            }}
-          >
+          {/* C. BOTTOM INTERACTIVE STEP PROGRESS BAR (01 to 05 PILLS) */}
+          <div className="story__progress">
             {beats.map((beat, idx) => {
-              const isActive = activeBeatIndex === idx && !isHeroVisible;
+              const isActive = !isHero && activeBeatIndex === idx;
               return (
                 <button
                   key={beat.index}
@@ -418,8 +421,8 @@ export default function BusinessEnterpriseHomepage() {
                   className="sp"
                   data-active={isActive ? "true" : "false"}
                 >
-                  <span className="font-mono text-[11px]">{`0${idx + 1}`}</span>
-                  <span className="hidden sm:inline">{beat.tag}</span>
+                  <span className="font-mono text-[11px] font-bold">{`0${idx + 1}`}</span>
+                  <span className="hidden sm:inline font-semibold">{beat.tag}</span>
                 </button>
               );
             })}
