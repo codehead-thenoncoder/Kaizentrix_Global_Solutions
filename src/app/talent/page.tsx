@@ -98,7 +98,7 @@ export default function TalentPage() {
 
                   <div className="mt-8 pt-4 border-t border-slate-800">
                     <Link
-                      href="/business/requests"
+                      href="/business/contact"
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-400 hover:underline"
                     >
                       <span>Submit Requisition for this Model</span>

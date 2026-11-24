@@ -33,7 +33,7 @@ export default function BusinessServicesPage() {
         </div>
 
         <Link
-          href="/business/requests"
+          href="/business/contact"
           className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-kgs-blue-600 to-sky-600 text-white font-bold text-xs shadow-md transition-all self-start sm:self-auto"
         >
           Submit Custom Requisition &rarr;
@@ -70,7 +70,7 @@ export default function BusinessServicesPage() {
 
               <div className="mt-6 pt-4 border-t border-slate-800">
                 <Link
-                  href="/business/requests"
+                  href="/business/contact"
                   className="w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-400 font-semibold text-xs flex items-center justify-center gap-1 transition-colors"
                 >
                   <span>Build Staffing Requisition</span>
@@ -117,7 +117,7 @@ export default function BusinessServicesPage() {
 
               <div className="pt-4 border-t border-slate-800">
                 <Link
-                  href="/business/requests"
+                  href="/business/contact"
                   className="w-full py-2.5 rounded-xl bg-kgs-blue-600 hover:bg-kgs-blue-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors shadow-md"
                 >
                   <span>Request Platform Proposal / Demo</span>

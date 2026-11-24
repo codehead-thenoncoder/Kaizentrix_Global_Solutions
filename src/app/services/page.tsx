@@ -213,7 +213,7 @@ export default function ServicesPage() {
                           <p className="text-xs sm:text-sm text-slate-400 font-mono mt-0.5">{p.tagline}</p>
                         </div>
                         <Link
-                          href="/business/requests"
+                          href="/business/contact"
                           className="px-4 py-2 rounded-xl bg-kgs-blue-600 hover:bg-kgs-blue-500 text-white text-xs font-bold transition-all shadow-md"
                         >
                           Request Product Demo & RFP
