@@ -40,3 +40,4 @@ scripts/
 *.html
 scratch_*.py
 dhee_*.js
+/Recording*.mp4

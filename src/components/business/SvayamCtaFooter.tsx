@@ -1,0 +1,156 @@
+"use client";
+
+import React, { useLayoutEffect, useRef } from "react";
+import Link from "next/link";
+import gsap from "gsap";
+import { KGS_SVAYAM_DATA } from "./svayamBusinessData";
+import { ensureGsapPlugins } from "./SvayamControllers";
+import { FileText, MessageCircle } from "lucide-react";
+
+export function SvayamCtaFooter() {
+  const secRef = useRef<HTMLElement | null>(null);
+  const { brand, hero } = KGS_SVAYAM_DATA;
+
+  useLayoutEffect(() => {
+    ensureGsapPlugins();
+    const sec = secRef.current;
+    if (!sec) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const ctx = gsap.context(() => {
+      gsap.from(sec.querySelectorAll(".cta__line > span"), {
+        yPercent: 118,
+        duration: 1.3,
+        ease: "expo",
+        stagger: 0.12,
+        scrollTrigger: {
+          trigger: sec.querySelector(".cta__title")!,
+          start: "top 84%",
+          once: true,
+        },
+      });
+      gsap.fromTo(
+        sec.querySelector(".cta__light")!,
+        { scale: 0.75, autoAlpha: 0 },
+        {
+          scale: 1,
+          autoAlpha: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sec,
+            start: "top 80%",
+            end: "top 10%",
+            scrub: true,
+          },
+        }
+      );
+    }, sec);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section id="contact" className="cta" data-theme="dark" ref={secRef}>
+      <div className="cta__main">
+        <div className="cta__light" aria-hidden="true" />
+        <div className="wrap cta__inner">
+          <p className="t-eyebrow" data-reveal="true">
+            Free architecture audit
+          </p>
+          <h2 className="cta__title t-hero">
+            <span className="cta__line">
+              <span className="t-muted">Let’s build</span>
+            </span>
+            <span className="cta__line">
+              <span>your system.</span>
+            </span>
+          </h2>
+          <p className="t-intro cta__lede" data-reveal="true">
+            Send us your <strong>SOW or technical scope</strong>. We’ll review your architecture, cloud spend and squad roadmap, and assemble elite engineers in 48 hours.
+          </p>
+          <div className="cta__actions" data-reveal="true">
+            <Link className="btn btn--lg btn--light" href="/business/contact">
+              <FileText className="w-5 h-5" />
+              Request SOW Proposal
+            </Link>
+            <a
+              className="btn btn--lg btn--glass"
+              href={brand.whatsapp.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle className="w-5 h-5" />
+              WhatsApp Advisory
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* LIGHT EDITORIAL FOOTER WITH GIANT WATERMARK */}
+      <footer className="footer">
+        <div className="footer__frame">
+          <div className="footer__top">
+            <div className="footer__brand">
+              <a
+                href="#top"
+                className="footer__mark"
+                aria-label="Kaizentrix Global Solutions, back to top"
+              >
+                {brand.name}
+                <span>{brand.subName}</span>
+              </a>
+              <p>
+                {hero.title[0]}
+                <br />
+                {hero.title[1]}
+              </p>
+            </div>
+
+            <nav className="footer__col" aria-label="Enterprise Suite">
+              <p className="footer__h">Enterprise</p>
+              <Link href="/business/services">Services &amp; Solutions</Link>
+              <Link href="/business/talent">Talent &amp; Squads</Link>
+              <Link href="/business/industries">Industries</Link>
+              <Link href="/business/case-studies">Case Studies</Link>
+            </nav>
+
+            <div className="footer__col">
+              <p className="footer__h">Advisory</p>
+              <a href={`mailto:${brand.email}`}>
+                Email<span>{brand.email}</span>
+              </a>
+              <a
+                href={brand.whatsapp.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp<span>{brand.whatsapp.display}</span>
+              </a>
+            </div>
+
+            <div className="footer__col">
+              <p className="footer__h">Headquarters</p>
+              <p>{brand.city}</p>
+              <button
+                type="button"
+                className="footer__cta"
+                data-contact="true"
+              >
+                Request SOW audit
+              </button>
+            </div>
+          </div>
+
+          <div className="footer__legal">
+            <span>© 2026 Kaizentrix Global Solutions Pvt. Ltd. All rights reserved.</span>
+            <span>Enterprise Digital Engineering &amp; Talent · Bengaluru</span>
+          </div>
+        </div>
+
+        <p className="footer__giant" aria-hidden="true">
+          Kaizentrix
+        </p>
+      </footer>
+    </section>
+  );
+}
