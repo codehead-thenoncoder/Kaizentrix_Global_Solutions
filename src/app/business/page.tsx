@@ -1,311 +1,746 @@
 "use client";
 
-import React, { useState } from "react";
-import Image from "next/image";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { KGS_PRODUCTS, KGS_TALENT_MODELS, KGS_VERIFIED_CLIENTS, KGS_COMPANY_INFO } from "@/lib/kgsData";
+import { SvayamPhoneMockup } from "@/components/business/SvayamPhoneMockup";
+import "@/styles/svayam-portal.css";
 import {
-  Building2,
-  ShieldCheck,
-  Server,
-  Users,
   ArrowRight,
-  CheckCircle2,
-  Cpu,
-  Layers,
-  Sparkles,
+  ShieldCheck,
+  Users,
   BarChart3,
-  Globe2,
+  CheckCircle2,
   ChevronRight,
-  ExternalLink,
+  Sparkles,
+  Zap,
+  Globe2,
+  Lock,
+  Pause,
+  Play,
   Briefcase,
+  Layers,
+  Cpu,
+  Server,
+  ExternalLink,
+  ChevronLeft,
 } from "lucide-react";
 
 export default function BusinessEnterpriseHomepage() {
-  const [selectedProduct, setSelectedProduct] = useState(KGS_PRODUCTS[0].id);
-  const activeProduct = KGS_PRODUCTS.find((p) => p.id === selectedProduct) || KGS_PRODUCTS[0];
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const carouselRef = useRef<HTMLDivElement | null>(null);
+
+  // Scroll-driven animation state
+  const [scrollProgress, setScrollProgress] = useState<number>(0);
+  const [activeBeatIndex, setActiveBeatIndex] = useState<number>(0);
+  const [isHeroVisible, setIsHeroVisible] = useState<boolean>(true);
+  const [selectedWorkTab, setSelectedWorkTab] = useState<number>(0);
+
+  // 5 Strategic Narrative Beats (Tailored for KGS Business Enterprise)
+  const beats = [
+    {
+      index: 0,
+      eyebrow: "01 / Custom Product Engineering",
+      title: "Not just software squads. Systems that scale.",
+      body: "High-throughput distributed backends, fault-tolerant microservices, and reactive web platforms tailored to your business operations. Production architectures engineered from ground zero.",
+      tag: "Product Engineering",
+      ctaText: "Explore Engineering Services",
+      ctaHref: "/business/services",
+    },
+    {
+      index: 1,
+      eyebrow: "02 / Dedicated Client Admin Portal",
+      title: "Your own enterprise admin console.",
+      body: "Track live sprint velocity, burn-down telemetry, git commits, code reviews, and cloud cost burn in one unified client console with single-sign-on. Complete visibility, zero guesswork.",
+      tag: "Client Admin Console",
+      ctaText: "Explore Client Console",
+      ctaHref: "/business/products",
+    },
+    {
+      index: 2,
+      eyebrow: "03 / Autonomous AI Systems & Agents",
+      title: "Autonomous AI agents built into workflows.",
+      body: "Deploy custom LLM pipelines, autonomous reasoning agents, and zero-trust inference meshes without enterprise data leakage. From document intelligence to automated customer triage.",
+      tag: "Enterprise AI & LLM",
+      ctaText: "Consult AI Architect",
+      ctaHref: "/business/contact",
+    },
+    {
+      index: 3,
+      eyebrow: "04 / Multi-Cloud & DevOps Telemetry",
+      title: "Multi-cloud architecture that never sleeps.",
+      body: "Kubernetes, Terraform, AWS, Azure, and GCP setups backed by guaranteed 99.99% uptime SLAs. Automated continuous delivery pipelines and sub-second failover clusters.",
+      tag: "Cloud & DevOps Mesh",
+      ctaText: "Review Infrastructure SLA",
+      ctaHref: "/business/services",
+    },
+    {
+      index: 4,
+      eyebrow: "05 / Enterprise ROI & Velocity",
+      title: "More velocity. Lower burn. Zero tech debt.",
+      body: "Cut software delivery cycles by 60% and reduce operational costs with SLA guarantees. Dedicated senior engineering squads assembled and deployed within 48 hours.",
+      tag: "Measurable Impact & ROI",
+      ctaText: "Request SOW Proposal",
+      ctaHref: "/business/contact",
+    },
+  ];
+
+  // Scroll-driven calculation
+  useEffect(() => {
+    const handleScroll = () => {
+      if (!containerRef.current) return;
+      const rect = containerRef.current.getBoundingClientRect();
+      const totalScrollable = rect.height - window.innerHeight;
+      if (totalScrollable <= 0) return;
+
+      const currentScroll = -rect.top;
+      const progress = Math.max(0, Math.min(1, currentScroll / totalScrollable));
+      setScrollProgress(progress);
+
+      // Hero transition zone (0 to 0.14)
+      if (progress < 0.14) {
+        setIsHeroVisible(true);
+        setActiveBeatIndex(0);
+      } else {
+        setIsHeroVisible(false);
+        // Map remaining progress (0.14 to 1.0) into 5 beat slots
+        const beatProgress = (progress - 0.14) / 0.86;
+        const index = Math.min(4, Math.max(0, Math.floor(beatProgress * 5)));
+        setActiveBeatIndex(index);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Jump to specific beat by scrolling
+  const scrollToBeat = (index: number) => {
+    if (!containerRef.current) return;
+    const containerTop = containerRef.current.offsetTop;
+    const totalScrollable = containerRef.current.offsetHeight - window.innerHeight;
+    const targetProgress = 0.16 + (index / 5) * 0.82;
+    const targetY = containerTop + targetProgress * totalScrollable;
+    window.scrollTo({ top: targetY, behavior: "smooth" });
+  };
+
+  const currentBeat = beats[activeBeatIndex];
+
+  // Client Stories Carousel Data (Exact Svayam AI styling)
+  const clientStories = [
+    {
+      no: "01",
+      tint: "#161b26",
+      quote: "“KGS scaled our core payment engine to 40,000 TPS with zero transaction drops. Deployed 12 senior engineers in under 48 hours.”",
+      author: "Arjun Venkat",
+      role: "VP of Engineering",
+      company: "FinTech Scale-Up",
+      metric: "40k TPS · 48h Deploy",
+      tag: "BFSI & Core Banking",
+    },
+    {
+      no: "02",
+      tint: "#1a1e29",
+      quote: "“Warehouse turnaround dropped by 42% in the first 90 days of deploying KGS WMS across 14 regional distribution hubs.”",
+      author: "Sarah Lindqvist",
+      role: "Chief Supply Chain Officer",
+      company: "Apex Global Logistics",
+      metric: "-42% Turnaround Time",
+      tag: "Supply Chain & IoT",
+    },
+    {
+      no: "03",
+      tint: "#162420",
+      quote: "“HIPAA compliance, automated clinical pipelines, and sub-second patient record queries. Exceptional engineering rigor.”",
+      author: "Dr. Rajiv Menon",
+      role: "Chief Information Officer",
+      company: "CureHealth Technologies",
+      metric: "99.99% Compliance Score",
+      tag: "Healthcare Cloud",
+    },
+    {
+      no: "04",
+      tint: "#24191a",
+      quote: "“Handled 10x Black Friday traffic with 100% uptime and automated failover across AWS and Azure multi-cloud zones.”",
+      author: "Elena Rostov",
+      role: "VP of Technology",
+      company: "OmniRetail Global",
+      metric: "10x Flash Sale Scale",
+      tag: "E-Commerce Infrastructure",
+    },
+    {
+      no: "05",
+      tint: "#211b2b",
+      quote: "“The autonomous agent pipelines built by KGS reduced our manual operations overhead by 70% in under four months.”",
+      author: "Marcus Chen",
+      role: "Head of AI & Data",
+      company: "Quantix Intelligence",
+      metric: "70% Manual Ops Cut",
+      tag: "Enterprise AI & LLM",
+    },
+  ];
+
+  // Work Showcase Platforms Data (Exact Dual Device Presentation)
+  const workPlatforms = [
+    {
+      id: "wms",
+      name: "KGS Nexus WMS",
+      kind: "Proprietary Supply Chain & Warehouse Intelligence",
+      url: "wms.kaizentrix.com",
+      tag: "Logistics & Supply Chain",
+      stats: "14 Hubs Live · 2.8M Items Tracked · 99.9% RFID Accuracy",
+      description: "Enterprise warehouse operating platform featuring dynamic slotting, automated forklift dispatch, and real-time RFID inventory tracking.",
+      browserUI: {
+        title: "Warehouse Distribution Matrix · Hub #04",
+        metric1: { label: "Daily Pallets Dispatched", value: "14,820", change: "+24% YoY" },
+        metric2: { label: "Pick-Pack Accuracy", value: "99.94%", change: "Zero Errors" },
+        metric3: { label: "Dock Turnaround Time", value: "18.4 min", change: "-42% SLA" },
+        rows: [
+          { code: "BAY-12A", sku: "SKU-99214 Electronic Sensors", qty: "4,200 units", status: "Loaded", carrier: "KGS Express" },
+          { code: "BAY-08C", sku: "SKU-33810 Microcontroller Boards", qty: "1,850 units", status: "Staging", carrier: "BlueDart Air" },
+          { code: "BAY-03F", sku: "SKU-81920 Industrial Power Cells", qty: "920 units", status: "Inbound", carrier: "DHL Global" },
+        ],
+      },
+      mobileUI: {
+        screenTitle: "Forklift Scanner Pod",
+        action: "Scan Bay Barcode",
+        activeOrder: "Order #8841-A",
+        assignedBay: "Bay 12-A",
+        status: "Ready for Dispatch",
+      },
+    },
+    {
+      id: "sentinel",
+      name: "Kaizen Defense Sentinel",
+      kind: "AI-Powered Cyber Threat & API Mesh",
+      url: "sentinel.kaizentrix.com",
+      tag: "Cybersecurity & API Mesh",
+      stats: "40M Threats Blocked · < 1ms Latency · Zero False Positives",
+      description: "Real-time perimeter defense system with automated packet inspection, DDoS absorption, and LLM-driven threat hunting.",
+      browserUI: {
+        title: "Threat Telemetry & Security Mesh Monitor",
+        metric1: { label: "Perimeter Packets/sec", value: "1.82M", change: "Normal Peak" },
+        metric2: { label: "Automated Mitigations", value: "482/hr", change: "100% Blocked" },
+        metric3: { label: "Average Edge Latency", value: "0.85 ms", change: "Sub-millisecond" },
+        rows: [
+          { code: "RULE-99", sku: "SQL Injection Probe Blocked", qty: "184.22.91.x", status: "Isolated", carrier: "Edge Firewall" },
+          { code: "RULE-42", sku: "Distributed SYN Flood Absorbed", qty: "3.2 Gbps", status: "Absorbed", carrier: "Cloud Shield" },
+          { code: "RULE-17", sku: "OAuth Token Forgery Attempt", qty: "JWT Tamper", status: "Blacklisted", carrier: "Zero-Trust Mesh" },
+        ],
+      },
+      mobileUI: {
+        screenTitle: "SOC Sentinel Alert",
+        action: "Threat Auto-Neutralized",
+        activeOrder: "Incident #9921",
+        assignedBay: "Edge US-East",
+        status: "Zero Breach Risk",
+      },
+    },
+    {
+      id: "finops",
+      name: "Cloud FinOps Telemetry",
+      kind: "Multi-Cloud Cost Reduction & K8s Autopilot",
+      url: "finops.kaizentrix.com",
+      tag: "Cloud Infrastructure",
+      stats: "$2.4M Saved · AWS & Azure · Automated Downscaling",
+      description: "Automated cost intelligence engine that eliminates orphan volumes, rightsizes Kubernetes workloads, and optimizes spot instances in real time.",
+      browserUI: {
+        title: "Multi-Cloud Cost Governance & Reclamation",
+        metric1: { label: "Monthly Cloud Run-Rate", value: "$84,200", change: "-38% Saved" },
+        metric2: { label: "Reclaimed Idle Compute", value: "128 Nodes", change: "Autopilot" },
+        metric3: { label: "Kubernetes Rightsizing", value: "98.2%", change: "Zero OOM" },
+        rows: [
+          { code: "AWS-EKS", sku: "us-east-1 Production Cluster", qty: "48 Pods", status: "Optimized", carrier: "-$4,800/mo" },
+          { code: "AZURE-AKS", sku: "West Europe Analytics Mesh", qty: "32 Pods", status: "Optimized", carrier: "-$3,200/mo" },
+          { code: "GCP-GKE", sku: "asia-south1 Microservices", qty: "24 Pods", status: "Optimized", carrier: "-$2,100/mo" },
+        ],
+      },
+      mobileUI: {
+        screenTitle: "FinOps Spend Radar",
+        action: "Idle Compute Purged",
+        activeOrder: "Batch #4102",
+        assignedBay: "AWS us-east-1",
+        status: "$14.2k Saved",
+      },
+    },
+    {
+      id: "talentx",
+      name: "TalentX Squad Matcher",
+      kind: "AI-Powered Technical Assessment & SOW Engine",
+      url: "talent.kaizentrix.com",
+      tag: "Talent & Capability",
+      stats: "< 48h Turnaround · 99.2% Retention · Top 1% Engineers",
+      description: "Rigorous algorithmic candidate evaluation engine that pairs enterprise teams with pre-vetted full-stack squads in under 48 hours.",
+      browserUI: {
+        title: "Engineering Squad Dispatch & Verification",
+        metric1: { label: "Squad Assembly Time", value: "36 Hours", change: "Record Speed" },
+        metric2: { label: "First-Time Match Rate", value: "96.4%", change: "Vetted Rigor" },
+        metric3: { label: "Active Enterprise SOWs", value: "142 Contracts", change: "100% SLA" },
+        rows: [
+          { code: "SQUAD-1", sku: "React + Golang Enterprise Pod", qty: "6 Engineers", status: "Active", carrier: "FinTech Global" },
+          { code: "SQUAD-2", sku: "Data Engineering & Snowflake", qty: "4 Architects", status: "Deployed", carrier: "Healthcare Corp" },
+          { code: "SQUAD-3", sku: "DevOps & K8s Site Reliability", qty: "3 Engineers", status: "Active", carrier: "OmniRetail Group" },
+        ],
+      },
+      mobileUI: {
+        screenTitle: "Squad Match Active",
+        action: "Candidate Pod Ready",
+        activeOrder: "Req #7712",
+        assignedBay: "Golang / React",
+        status: "Deployed in 48h",
+      },
+    },
+  ];
+
+  const currentWork = workPlatforms[selectedWorkTab];
+
+  // Carousel scroll helpers
+  const scrollCarousel = (direction: "left" | "right") => {
+    if (carouselRef.current) {
+      const scrollAmount = direction === "left" ? -380 : 380;
+      carouselRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
+    }
+  };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 overflow-x-hidden">
+    <div className="svayam-root min-h-screen">
       {/* ========================================================================= */}
-      {/* 1. ENTERPRISE HERO SECTION */}
+      {/* 1. APPLE-LEVEL SCROLL-DRIVEN STICKY STORY SECTION (#top / .story)        */}
       {/* ========================================================================= */}
-      <section className="relative pt-8 pb-20 md:pt-14 md:pb-28 overflow-hidden border-b border-slate-800/80">
-        <div className="absolute top-0 right-1/4 w-[600px] h-[500px] bg-gradient-to-br from-sky-500/20 via-kgs-blue-500/10 to-transparent rounded-full blur-3xl pointer-events-none -z-10" />
-        <div className="absolute bottom-0 left-10 w-96 h-96 bg-kgs-green/10 rounded-full blur-3xl pointer-events-none -z-10" />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            {/* Left Content */}
-            <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-400 text-xs font-bold shadow-sm">
-                <span className="w-2 h-2 rounded-full bg-kgs-green animate-ping" />
-                <span>ENTERPRISE TECHNOLOGY & TALENT SUITE</span>
-                <span className="hidden sm:inline">&bull; +896 Clients Worldwide</span>
-              </div>
-
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-white leading-[1.12]">
-                Scale Digital Platforms With{" "}
-                <span className="bg-gradient-to-r from-sky-400 via-kgs-cyan to-kgs-green bg-clip-text text-transparent">
-                  Verified Engineering Squads & Proprietary Software.
-                </span>
-              </h1>
-
-              <p className="text-sm sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                Kaizentrix Global Solutions empowers global enterprises across BFSI, Telecom, Healthcare, and Logistics with turnkey software builds, proprietary platforms (WMS, Kaizen Defense, AI Gateway), and SLA-backed talent contracts.
-              </p>
-
-              {/* Metric Chips */}
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-1">
-                <div className="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-200 flex items-center gap-1.5 shadow-sm">
-                  <ShieldCheck className="w-4 h-4 text-kgs-green" />
-                  <span>11+ Years Group Legacy</span>
-                </div>
-                <div className="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-200 flex items-center gap-1.5 shadow-sm">
-                  <Users className="w-4 h-4 text-sky-400" />
-                  <span>&lt; 48-Hour Talent Matching</span>
-                </div>
-                <div className="px-3.5 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-200 flex items-center gap-1.5 shadow-sm">
-                  <BarChart3 className="w-4 h-4 text-orange-400" />
-                  <span>99.8% SLA Adherence</span>
-                </div>
-              </div>
-
-              {/* CTAs */}
-              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-3">
-                <Link
-                  href="/business/requests"
-                  className="flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-kgs-blue-600 to-sky-600 hover:from-kgs-blue-500 hover:to-sky-500 text-white font-bold text-sm shadow-xl shadow-kgs-blue-500/25 transition-all hover:scale-105"
-                >
-                  <Briefcase className="w-4 h-4" />
-                  <span>Submit Staffing / SOW Requisition</span>
-                </Link>
-
-                <Link
-                  href="/business/dashboard"
-                  className="flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 border-2 border-sky-500/40 text-sky-400 hover:text-white font-bold text-sm transition-all"
-                >
-                  <Sparkles className="w-4 h-4 text-yellow-300" />
-                  <span>Client Dashboard (Nexus Digital Demo)</span>
-                </Link>
-              </div>
-            </div>
-
-            {/* Right: Rich Enterprise Composition */}
-            <div className="lg:col-span-5 relative">
-              <div className="relative rounded-3xl bg-slate-900/90 border-2 border-sky-500/30 p-4 shadow-2xl overflow-hidden group">
-                <div className="relative w-full h-80 sm:h-96 rounded-2xl overflow-hidden border border-slate-800">
-                  <Image
-                    src="/images/product_development.jpeg"
-                    alt="KGS Proprietary Active Products"
-                    fill
-                    priority
-                    className="object-cover object-top group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent" />
-                </div>
-
-                {/* Floating Metric Card */}
-                <div className="absolute bottom-6 left-6 right-6 p-4 rounded-2xl bg-slate-950/95 border border-slate-700 shadow-2xl backdrop-blur-md flex items-center justify-between">
-                  <div>
-                    <span className="text-[10px] font-mono text-slate-400 uppercase font-bold block">
-                      DEPLOYED ENTERPRISE SOFTWARE
-                    </span>
-                    <span className="text-sm font-bold text-white">WMS &bull; Kaizen Defense &bull; AI Gateway</span>
-                  </div>
-                  <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-kgs-green/15 text-kgs-green border border-kgs-green/30">
-                    Active
-                  </span>
-                </div>
-              </div>
+      <div ref={containerRef} className="story-scroll-container">
+        <section id="top" className="story__stage">
+          {/* A. HERO INTRO OVERLAY (Dissolves smoothly as user begins scrolling) */}
+          <div
+            className="story__hero transition-all duration-700 pointer-events-none"
+            style={{
+              opacity: isHeroVisible ? Math.max(0, 1 - scrollProgress * 7) : 0,
+              transform: `translateY(${scrollProgress * -120}px)`,
+              visibility: scrollProgress > 0.16 ? "hidden" : "visible",
+            }}
+          >
+            <p className="sh__eyebrow">Enterprise Technology &amp; Talent Suite</p>
+            <h1 className="sh__title">
+              <span className="t-muted">Not just software squads.</span>
+              <br />
+              <span>Systems that scale.</span>
+            </h1>
+            <p className="sh__sub">
+              A high-velocity engineering engine for modern enterprises: turnkey product builds, dedicated engineering pods, and battle-tested platforms. <strong>Scroll down to explore how it works.</strong>
+            </p>
+            <div className="mt-8 flex items-center justify-center gap-4 pointer-events-auto">
+              <Link
+                href="/business/services"
+                className="px-7 py-3.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-bold text-sm shadow-xl shadow-blue-500/25 transition-all hover:scale-105"
+              >
+                Explore Enterprise Services
+              </Link>
+              <Link
+                href="/business/contact"
+                className="px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/15 text-white font-semibold text-sm border border-white/15 backdrop-blur-md transition-all hover:scale-105"
+              >
+                Request SOW Consultation
+              </Link>
             </div>
           </div>
+
+          {/* B. STICKY NARRATIVE BEATS (Left Column on Desktop, morphs on scroll) */}
+          <div
+            className="story__copy transition-all duration-500 pointer-events-auto"
+            style={{
+              opacity: isHeroVisible ? 0 : 1,
+              transform: isHeroVisible ? "translateY(20px)" : "translateY(-50%)",
+              visibility: isHeroVisible ? "hidden" : "visible",
+            }}
+          >
+            <div className="relative h-[280px]">
+              {beats.map((beat, idx) => {
+                const isActive = activeBeatIndex === idx && !isHeroVisible;
+                return (
+                  <div
+                    key={beat.index}
+                    className="beat"
+                    style={{
+                      opacity: isActive ? 1 : 0,
+                      transform: isActive
+                        ? "translateY(-50%)"
+                        : idx < activeBeatIndex
+                        ? "translateY(-70%)"
+                        : "translateY(-30%)",
+                      pointerEvents: isActive ? "auto" : "none",
+                      visibility: isActive ? "visible" : "hidden",
+                    }}
+                  >
+                    <p className="beat__eyebrow">{beat.eyebrow}</p>
+                    <h2 className="beat__title">{beat.title}</h2>
+                    <p className="beat__body">{beat.body}</p>
+                    <div className="beat__cta">
+                      <Link
+                        href={beat.ctaHref}
+                        className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-blue-500/25 transition-all hover:scale-105 active:scale-95"
+                      >
+                        <span>{beat.ctaText}</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* C. THE 3D PHONE MOVER (Right side on Desktop, centers on mobile) */}
+          <div
+            className="story__device"
+            style={{
+              transform: isHeroVisible
+                ? `translateY(${scrollProgress * 40}px) scale(${1 - scrollProgress * 0.15})`
+                : "translateY(0) scale(1)",
+            }}
+          >
+            <SvayamPhoneMockup activeBeatIndex={activeBeatIndex} />
+          </div>
+
+          {/* D. BOTTOM INTERACTIVE STEP PROGRESS BAR */}
+          <div
+            className="story__progress transition-all duration-500"
+            style={{
+              opacity: isHeroVisible ? 0 : 1,
+              transform: isHeroVisible ? "translateX(-50%) translateY(20px)" : "translateX(-50%) translateY(0)",
+              visibility: isHeroVisible ? "hidden" : "visible",
+            }}
+          >
+            {beats.map((beat, idx) => {
+              const isActive = activeBeatIndex === idx && !isHeroVisible;
+              return (
+                <button
+                  key={beat.index}
+                  onClick={() => scrollToBeat(idx)}
+                  className="sp"
+                  data-active={isActive ? "true" : "false"}
+                >
+                  <span className="font-mono text-[11px]">{`0${idx + 1}`}</span>
+                  <span className="hidden sm:inline">{beat.tag}</span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      </div>
+
+      {/* ========================================================================= */}
+      {/* 2. CLIENT STORIES CAROUSEL SECTION (#stories / .stories)                  */}
+      {/* ========================================================================= */}
+      <section id="stories" className="stories-section">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <header className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+            <div>
+              <p className="t-eyebrow">Client stories</p>
+              <h2 className="t-headline text-white mt-1">Hear it from them.</h2>
+              <p className="t-intro mt-2">
+                Real enterprise leaders. <strong>In their own words.</strong>
+              </p>
+            </div>
+
+            {/* Carousel Navigation Arrows */}
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => scrollCarousel("left")}
+                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all"
+                title="Previous story"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <button
+                onClick={() => scrollCarousel("right")}
+                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all"
+                title="Next story"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          </header>
+        </div>
+
+        {/* Horizontal Carousel Track */}
+        <div ref={carouselRef} className="stories__stage">
+          {clientStories.map((story) => (
+            <div
+              key={story.no}
+              className="scard group cursor-pointer"
+              style={{ "--tint": story.tint } as React.CSSProperties}
+            >
+              {/* Card Header */}
+              <div className="flex items-center justify-between">
+                <span className="scard__no text-white/60">{story.no}</span>
+                <span className="px-2.5 py-1 rounded-full bg-white/10 text-[10px] font-bold text-white/90 border border-white/10">
+                  {story.tag}
+                </span>
+              </div>
+
+              {/* Quote Content */}
+              <blockquote className="scard__quote">
+                {story.quote}
+              </blockquote>
+
+              {/* Card Meta Footer */}
+              <div className="scard__meta">
+                <div className="flex items-baseline justify-between mb-1">
+                  <span className="font-bold text-sm text-white">{story.author}</span>
+                  <span className="text-[11px] font-mono font-bold text-[#72C02C]">
+                    {story.metric}
+                  </span>
+                </div>
+                <p className="text-xs text-slate-400">
+                  {story.role} &bull; <span className="text-slate-300">{story.company}</span>
+                </p>
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 2. PROPRIETARY PRODUCT SUITE (WMS, KAIZEN DEFENSE, CLOUD, AI) */}
+      {/* 3. DUAL-DEVICE WORK SHOWCASE (#work / .work)                              */}
       {/* ========================================================================= */}
-      <section className="py-20 border-b border-slate-800/80 bg-slate-900/30">
+      <section id="work" className="work-section">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="text-xs font-mono uppercase tracking-widest text-kgs-cyan font-bold px-3 py-1 rounded-full bg-kgs-blue-500/10 border border-kgs-blue-500/30 inline-block mb-2">
-              BATTLE-TESTED SOFTWARE
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white">
-              Proprietary Enterprise Software Platforms
-            </h2>
-            <p className="text-slate-400 text-sm sm:text-base mt-2">
-              Ready-to-deploy platforms engineered and maintained by Kaizentrix Global Solutions.
+          <header className="mb-10 text-center md:text-left">
+            <p className="t-eyebrow">Our work</p>
+            <h2 className="t-headline text-white mt-1">Platforms that perform.</h2>
+            <p className="t-intro max-w-2xl mt-2">
+              Real enterprise software and proprietary platforms powering live industries. <strong>Select any platform</strong> to explore.
             </p>
-          </div>
+          </header>
 
-          {/* Product Selector Tabs */}
-          <div className="flex flex-wrap justify-center gap-2 mb-10">
-            {KGS_PRODUCTS.map((prod) => (
+          {/* Product Switcher Tabs */}
+          <div className="flex flex-wrap gap-2 mb-8">
+            {workPlatforms.map((plat, idx) => (
               <button
-                key={prod.id}
-                onClick={() => setSelectedProduct(prod.id)}
-                className={`px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold transition-all ${
-                  selectedProduct === prod.id
-                    ? "bg-gradient-to-r from-kgs-blue-600 to-sky-600 text-white shadow-lg shadow-kgs-blue-500/25"
-                    : "bg-slate-900 text-slate-400 hover:text-white border border-slate-800"
+                key={plat.id}
+                onClick={() => setSelectedWorkTab(idx)}
+                className={`px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 ${
+                  selectedWorkTab === idx
+                    ? "bg-[#0071e3] text-white shadow-lg shadow-blue-500/25 scale-102"
+                    : "bg-white/5 text-slate-400 hover:text-white hover:bg-white/10 border border-white/5"
                 }`}
               >
-                {prod.name}
+                <span>{plat.name}</span>
+                <span className="text-[10px] px-2 py-0.5 rounded-full bg-black/30 font-mono">
+                  {plat.tag.split(" ")[0]}
+                </span>
               </button>
             ))}
           </div>
 
-          {/* Active Product Deep Dive */}
-          <div className="p-8 sm:p-12 rounded-3xl bg-slate-900 border-2 border-sky-500/40 shadow-2xl">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-7 space-y-4">
-                <span className="px-3 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-400 border border-sky-500/30">
-                  {activeProduct.badge}
+          {/* Dual-Device Stage Presentation */}
+          <div className="wk__stage">
+            {/* Desktop Browser Mockup (.wk__win) */}
+            <div className="wk__win">
+              {/* Browser Header Bar */}
+              <div className="wk__bar">
+                <span className="wk__dots">
+                  <i />
+                  <i />
+                  <i />
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-bold font-display text-white">
-                  {activeProduct.name}
-                </h3>
-                <p className="text-sm font-semibold text-slate-400 italic">
-                  &ldquo;{activeProduct.tagline}&rdquo;
-                </p>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  {activeProduct.description}
-                </p>
+                <span className="wk__url">
+                  <Lock className="w-3 h-3 text-[#72C02C]" />
+                  <span>{currentWork.url}</span>
+                </span>
+              </div>
 
-                <div className="space-y-2 pt-2">
-                  <h4 className="text-xs font-bold font-mono uppercase tracking-wider text-slate-400">
-                    Capabilities:
-                  </h4>
-                  {activeProduct.features.map((feat, idx) => (
-                    <div key={idx} className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-200">
-                      <CheckCircle2 className="w-4 h-4 text-kgs-green flex-shrink-0" />
-                      <span>{feat}</span>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="pt-4 flex flex-wrap gap-2">
-                  <span className="text-xs font-mono text-slate-500">BUILT FOR:</span>
-                  {activeProduct.builtFor.map((user, i) => (
-                    <span key={i} className="text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300">
-                      {user}
+              {/* Inside Browser Window Dashboard Preview */}
+              <div className="p-5 sm:p-7 overflow-y-auto flex-1 bg-[#101116] text-white space-y-5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-white/10 gap-2">
+                  <div>
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-sky-400 font-bold">
+                      {currentWork.kind}
                     </span>
-                  ))}
+                    <h3 className="text-lg sm:text-xl font-bold text-white mt-0.5">
+                      {currentWork.browserUI.title}
+                    </h3>
+                  </div>
+                  <span className="text-xs font-mono px-3 py-1 rounded-full bg-[#72C02C]/15 text-[#72C02C] border border-[#72C02C]/30 self-start sm:self-auto">
+                    {currentWork.stats}
+                  </span>
                 </div>
-              </div>
 
-              <div className="lg:col-span-5 p-6 rounded-2xl bg-slate-950 border border-slate-800 text-center space-y-4">
-                <div className="w-16 h-16 rounded-2xl bg-sky-500/20 text-sky-400 flex items-center justify-center mx-auto">
-                  <Server className="w-8 h-8" />
+                {/* 3 Live Metric Tiles */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div className="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                    <span className="text-xs text-slate-400 block font-medium">
+                      {currentWork.browserUI.metric1.label}
+                    </span>
+                    <div className="flex items-baseline justify-between mt-1">
+                      <span className="text-xl font-bold text-white font-mono">
+                        {currentWork.browserUI.metric1.value}
+                      </span>
+                      <span className="text-[10px] text-[#72C02C] font-semibold">
+                        {currentWork.browserUI.metric1.change}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                    <span className="text-xs text-slate-400 block font-medium">
+                      {currentWork.browserUI.metric2.label}
+                    </span>
+                    <div className="flex items-baseline justify-between mt-1">
+                      <span className="text-xl font-bold text-white font-mono">
+                        {currentWork.browserUI.metric2.value}
+                      </span>
+                      <span className="text-[10px] text-sky-400 font-semibold">
+                        {currentWork.browserUI.metric2.change}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                    <span className="text-xs text-slate-400 block font-medium">
+                      {currentWork.browserUI.metric3.label}
+                    </span>
+                    <div className="flex items-baseline justify-between mt-1">
+                      <span className="text-xl font-bold text-white font-mono">
+                        {currentWork.browserUI.metric3.value}
+                      </span>
+                      <span className="text-[10px] text-purple-400 font-semibold">
+                        {currentWork.browserUI.metric3.change}
+                      </span>
+                    </div>
+                  </div>
                 </div>
-                <h4 className="text-base font-bold text-white">Enterprise Demonstration</h4>
-                <p className="text-xs text-slate-400">
-                  Schedule an architectural walkthrough with our product engineering team.
-                </p>
-                <Link
-                  href="/business/requests"
-                  className="w-full py-3 rounded-xl bg-kgs-blue-600 hover:bg-kgs-blue-500 text-white font-bold text-xs flex items-center justify-center gap-2 transition-all shadow-md"
-                >
-                  <span>Request Proposal / Live Demo</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* ========================================================================= */}
-      {/* 3. STAFFING ENGAGEMENT MODELS */}
-      {/* ========================================================================= */}
-      <section className="py-20 border-b border-slate-800/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-14">
-            <span className="text-xs font-mono uppercase tracking-widest text-sky-400 font-bold px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 inline-block mb-2">
-              TECHNICAL TALENT SOLUTIONS
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-display font-extrabold text-white">
-              Flexible Staffing Models Tailored to Your Velocity
-            </h2>
-            <p className="text-slate-400 text-sm mt-2">
-              De-risk hiring with pre-screened developers deployed under compliant KGS payroll.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {KGS_TALENT_MODELS.map((model) => (
-              <div
-                key={model.id}
-                className="p-8 rounded-3xl bg-slate-900 border border-slate-800 hover:border-sky-500/50 transition-all flex flex-col justify-between shadow-xl"
-              >
-                <div>
-                  <h3 className="text-xl font-bold text-white">{model.title}</h3>
-                  <p className="text-xs font-semibold text-sky-400 mt-1">{model.tagline}</p>
-                  <p className="text-xs sm:text-sm text-slate-300 mt-4 leading-relaxed">{model.description}</p>
-
-                  <div className="mt-6 space-y-2">
-                    {model.benefits.map((b, i) => (
-                      <div key={i} className="flex items-center gap-2 text-xs text-slate-300">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-kgs-green flex-shrink-0" />
-                        <span>{b}</span>
+                {/* Live Data Table Rows */}
+                <div className="rounded-xl border border-white/10 overflow-hidden bg-black/30">
+                  <div className="px-4 py-2 bg-white/5 border-b border-white/10 text-[11px] font-bold text-slate-400 uppercase tracking-wider grid grid-cols-12">
+                    <span className="col-span-3">Identifier</span>
+                    <span className="col-span-5">Resource Description</span>
+                    <span className="col-span-2">Throughput</span>
+                    <span className="col-span-2 text-right">Status</span>
+                  </div>
+                  <div className="divide-y divide-white/5 text-xs">
+                    {currentWork.browserUI.rows.map((row, rIdx) => (
+                      <div key={rIdx} className="px-4 py-2.5 grid grid-cols-12 items-center">
+                        <span className="col-span-3 font-mono font-bold text-slate-200">
+                          {row.code}
+                        </span>
+                        <span className="col-span-5 text-slate-300 truncate">
+                          {row.sku}
+                        </span>
+                        <span className="col-span-2 font-mono text-slate-400">
+                          {row.qty}
+                        </span>
+                        <span className="col-span-2 text-right">
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#72C02C]/20 text-[#72C02C]">
+                            {row.status}
+                          </span>
+                        </span>
                       </div>
                     ))}
                   </div>
                 </div>
+              </div>
+            </div>
 
-                <div className="mt-8 pt-4 border-t border-slate-800">
-                  <Link
-                    href="/business/requests"
-                    className="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-400 hover:text-white font-bold text-xs flex items-center justify-center gap-1.5 transition-colors"
-                  >
-                    <span>Request Candidates</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
+            {/* Overlapping Mobile Phone Mockup (.wk__phone) */}
+            <div className="wk__phone hidden md:flex flex-col">
+              <span className="wk__phone-island" />
+              <div className="pt-8 px-3.5 pb-4 text-white flex-1 flex flex-col justify-between">
+                <div>
+                  <span className="text-[10px] font-mono text-slate-400 uppercase block">
+                    Mobile Dispatch App
+                  </span>
+                  <h4 className="text-xs font-bold text-white mt-0.5">
+                    {currentWork.mobileUI.screenTitle}
+                  </h4>
+                  <div className="mt-3 p-2.5 rounded-xl bg-white/10 border border-white/10 text-center">
+                    <span className="text-[10px] text-slate-300 block">Active Assignment</span>
+                    <span className="text-xs font-bold text-sky-400 block mt-0.5">
+                      {currentWork.mobileUI.activeOrder}
+                    </span>
+                    <span className="text-[9px] font-mono text-emerald-400 block mt-1">
+                      {currentWork.mobileUI.status}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="p-2.5 rounded-xl bg-blue-600 text-white text-center text-xs font-bold shadow-md">
+                  {currentWork.mobileUI.action}
                 </div>
               </div>
-            ))}
+            </div>
+          </div>
+
+          {/* Description & Link Bar */}
+          <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between p-5 rounded-2xl bg-white/5 border border-white/10 gap-4">
+            <div>
+              <h4 className="text-sm font-bold text-white">{currentWork.name}</h4>
+              <p className="text-xs text-slate-300 mt-1 max-w-2xl">
+                {currentWork.description}
+              </p>
+            </div>
+            <Link
+              href="/business/products"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition-all whitespace-nowrap self-start sm:self-auto"
+            >
+              <span>Explore Platform Suite</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </Link>
           </div>
         </div>
       </section>
 
       {/* ========================================================================= */}
-      {/* 4. VERIFIED CLIENT PORTFOLIO (+896 CLIENTS) */}
+      {/* 4. HIGH-IMPACT DARK CTA SECTION (#contact / .cta)                         */}
       {/* ========================================================================= */}
-      <section className="py-20 bg-slate-900/40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-12 gap-4">
-            <div>
-              <span className="text-xs font-mono uppercase tracking-widest text-kgs-green font-bold px-3 py-1 rounded-full bg-kgs-green/10 border border-kgs-green/30 inline-block mb-2">
-                PROVEN TRACK RECORD
-              </span>
-              <h2 className="text-3xl font-display font-extrabold text-white">
-                Over +896 Global Clients Powered by KGS
-              </h2>
-            </div>
-            <span className="text-xs font-mono px-3.5 py-1.5 rounded-full bg-slate-900 border border-kgs-green/40 text-kgs-green font-bold self-start sm:self-auto">
-              100% VERIFIED COMMERCIAL CLIENTS
-            </span>
-          </div>
+      <section id="contact" className="cta-section">
+        {/* Ambient Bottom Light Radial Sheen (.cta__light) */}
+        <div className="cta__light" />
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-4">
-            {KGS_VERIFIED_CLIENTS.map((client, idx) => (
-              <div key={idx} className="p-4 rounded-2xl bg-slate-950 border border-slate-800/80 hover:border-slate-700 transition-colors">
-                <div className="text-sm font-bold text-white">{client.name}</div>
-                <div className="text-[11px] text-slate-400 mt-0.5">{client.industry}</div>
-              </div>
-            ))}
-          </div>
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
+          <p className="t-eyebrow">Enterprise Advisory</p>
 
-          <div className="mt-14 text-center">
+          <h2 className="t-hero text-white">
+            <span className="t-muted">Let's build</span>
+            <br />
+            <span>your enterprise system.</span>
+          </h2>
+
+          <p className="t-intro max-w-xl mx-auto text-slate-300">
+            Send us your technical requirements. We will assess your architecture, draft an SLA-backed execution roadmap, and deploy dedicated senior engineering squads within <strong>48 hours</strong>.
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <Link
-              href="/business/requests"
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-kgs-blue-600 to-sky-600 text-white font-bold text-sm shadow-xl shadow-kgs-blue-500/25 hover:scale-105 transition-all"
+              href="/business/contact"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white hover:bg-slate-100 text-slate-950 font-bold text-sm shadow-2xl transition-all hover:scale-105 active:scale-95"
             >
-              <Briefcase className="w-4 h-4" />
-              <span>Initiate Enterprise Requisition / RFP</span>
+              <Briefcase className="w-4 h-4 text-[#0052CC]" />
+              <span>Schedule Architecture Consultation</span>
             </Link>
+
+            <Link
+              href="/business/services"
+              className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white/10 hover:bg-white/15 text-white font-bold text-sm border border-white/20 backdrop-blur-md transition-all hover:scale-105 active:scale-95"
+            >
+              <Sparkles className="w-4 h-4 text-yellow-300" />
+              <span>Explore Enterprise Services</span>
+            </Link>
+          </div>
+
+          <div className="pt-8 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400">
+            <span className="flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 text-[#72C02C]" />
+              Strict Non-Disclosure (NDA)
+            </span>
+            <span className="flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 text-[#72C02C]" />
+              SLA-Guaranteed Delivery
+            </span>
+            <span className="flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4 text-[#72C02C]" />
+              Zero Lock-In Contracts
+            </span>
           </div>
         </div>
       </section>

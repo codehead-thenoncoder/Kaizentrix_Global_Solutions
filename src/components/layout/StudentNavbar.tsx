@@ -1,170 +1,120 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
-  GraduationCap,
-  LayoutDashboard,
-  User,
-  BookOpen,
-  FileCheck,
-  Award,
-  LogOut,
-  Sparkles,
   Menu,
   X,
-  Building2,
-  Globe2,
+  ArrowRight,
 } from "lucide-react";
-import { getStudentProfile, StudentProfile } from "@/lib/mockStorage";
 
 export const StudentNavbar = () => {
   const pathname = usePathname();
-  const [profile, setProfile] = useState<StudentProfile | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  useEffect(() => {
-    setProfile(getStudentProfile());
-  }, []);
-
-  const links = [
-    { label: "Dashboard", href: "/student/dashboard", icon: LayoutDashboard },
-    { label: "Programmes", href: "/student/programmes", icon: BookOpen },
-    { label: "My Applications", href: "/student/applications", icon: FileCheck },
-    { label: "My Profile", href: "/student/profile", icon: User },
+  // KGS Student Navigation Links (Clean, No Clutter!)
+  const navLinks = [
+    { label: "HOME", href: "/student" },
+    { label: "PROGRAMS", href: "/student/programmes" },
+    { label: "ABOUT US", href: "/about" },
+    { label: "STUDENT PORTAL", href: "/student/dashboard" },
+    { label: "ONLINE-LEARNING", href: "/learning" },
+    { label: "SUCCESS STORIES", href: "/talent" },
+    { label: "NEW BATCHES", href: "/student/programmes#batches" },
+    { label: "NEWS & INSIGHTS", href: "/about#insights" },
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-slate-950/95 backdrop-blur-md border-b border-orange-500/30 shadow-md">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        {/* Brand & Portal Badge */}
+    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-xs">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
+        {/* Left: KGS Logo */}
         <div className="flex items-center gap-3">
-          <Link href="/" className="relative w-32 sm:w-40 h-9">
+          <Link href="/student" className="relative w-40 sm:w-48 h-10">
             <Image
               src="/images/kgs_logo_transparent.png"
-              alt="KGS Logo"
+              alt="KGS Kaizentrix Global Solutions"
               fill
-              className="object-contain"
+              className="object-contain object-left"
+              priority
             />
           </Link>
-          <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-orange-500/15 border border-orange-500/40 text-orange-400 text-xs font-bold">
-            <GraduationCap className="w-3.5 h-3.5" />
-            <span>CAMPUS PORTAL</span>
-          </div>
         </div>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-1">
-          {links.map((link) => {
-            const Icon = link.icon;
+        {/* Center: Desktop Navigation Links (Clean, Uncluttered KGS Style) */}
+        <nav className="hidden xl:flex items-center gap-7">
+          {navLinks.map((link) => {
             const isActive = pathname === link.href;
             return (
               <Link
-                key={link.href}
+                key={link.label}
                 href={link.href}
-                className={`flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all ${
+                className={`text-[12px] font-bold tracking-wider transition-colors uppercase ${
                   isActive
-                    ? "bg-orange-500/20 text-orange-400 border border-orange-500/40 font-semibold shadow-sm"
-                    : "text-slate-300 hover:text-white hover:bg-slate-900"
+                    ? "text-[#72C02C]"
+                    : "text-slate-700 hover:text-[#72C02C]"
                 }`}
               >
-                <Icon className="w-4 h-4" />
-                <span>{link.label}</span>
+                {link.label}
               </Link>
             );
           })}
         </nav>
 
-        {/* User Status / XP Counter / Quick Actions */}
+        {/* Right: Brand Green Pill Button (Matching KGS Logo Arrow Green) */}
         <div className="hidden sm:flex items-center gap-3">
-          {profile && (
-            <div className="flex items-center gap-2 px-3 py-1 rounded-xl bg-slate-900 border border-slate-800 text-xs">
-              <Sparkles className="w-3.5 h-3.5 text-yellow-400" />
-              <span className="font-bold text-white">{profile.xpPoints} XP</span>
-              <span className="text-slate-500">&bull;</span>
-              <span className="text-orange-400 font-medium">Stage {profile.currentStage}/6</span>
-            </div>
-          )}
-
-          {/* Switch to Business */}
           <Link
-            href="/business"
-            title="Switch to Business Portal"
-            className="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-sky-400 border border-slate-800 transition-colors"
+            href="/student/programmes"
+            className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-[#72C02C] hover:bg-[#60a823] text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-[#72C02C]/30 transition-all hover:scale-105"
           >
-            <Building2 className="w-4 h-4" />
-          </Link>
-
-          {/* Return to Corporate */}
-          <Link
-            href="/"
-            title="Return to Corporate Website"
-            className="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-800 transition-colors"
-          >
-            <Globe2 className="w-4 h-4" />
-          </Link>
-
-          {/* Student Avatar */}
-          <Link
-            href="/student/profile"
-            className="flex items-center gap-2 pl-2 border-l border-slate-800 group"
-          >
-            <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-orange-500 to-amber-400 p-0.5">
-              <div className="w-full h-full rounded-full bg-slate-900 flex items-center justify-center text-orange-400 text-xs font-bold group-hover:scale-105 transition-transform">
-                {profile ? profile.name.charAt(0) : "S"}
-              </div>
-            </div>
+            <span>ENROLL NOW</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
         {/* Mobile Hamburger */}
-        <div className="flex md:hidden items-center gap-2">
-          {profile && (
-            <span className="text-xs px-2 py-0.5 rounded bg-orange-500/20 text-orange-400 font-bold">
-              {profile.xpPoints} XP
-            </span>
-          )}
+        <div className="flex xl:hidden items-center gap-2">
+          <Link
+            href="/student/programmes"
+            className="px-3 py-1.5 rounded-full bg-[#72C02C] text-white font-bold text-[11px] shadow-sm"
+          >
+            ENROLL
+          </Link>
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300"
+            className="p-2 rounded-lg text-slate-700 hover:bg-slate-100"
+            aria-label="Toggle menu"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Nav Drawer */}
+      {/* Mobile Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-slate-950 border-b border-orange-500/30 px-4 py-4 space-y-2">
-          {links.map((link) => {
-            const Icon = link.icon;
-            const isActive = pathname === link.href;
-            return (
+        <div className="xl:hidden border-t border-slate-100 bg-white px-4 pt-3 pb-6 space-y-2 shadow-lg">
+          <div className="space-y-1">
+            {navLinks.map((link) => (
               <Link
-                key={link.href}
+                key={link.label}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium ${
-                  isActive
-                    ? "bg-orange-500/20 text-orange-400 font-bold"
-                    : "text-slate-300 hover:bg-slate-900"
-                }`}
+                className="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#72C02C]"
               >
-                <Icon className="w-4 h-4" />
-                <span>{link.label}</span>
+                {link.label}
               </Link>
-            );
-          })}
-          <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-            <Link href="/business" className="flex items-center gap-1 text-sky-400">
-              <Building2 className="w-3.5 h-3.5" />
-              <span>Business Portal</span>
-            </Link>
-            <Link href="/" className="flex items-center gap-1 text-slate-300">
-              <Globe2 className="w-3.5 h-3.5" />
-              <span>Corporate Website</span>
+            ))}
+          </div>
+
+          <div className="pt-3 border-t border-slate-100">
+            <Link
+              href="/student/programmes"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full py-3 rounded-full bg-[#72C02C] hover:bg-[#60a823] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-md shadow-[#72C02C]/25"
+            >
+              <span>ENROLL IN NEXT BATCH</span>
+              <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { Volume2, VolumeX, RotateCcw, Sparkles } from "lucide-react";
+import { Volume2, VolumeX, RotateCcw, Sparkles, Play, GraduationCap, Building2 } from "lucide-react";
 
 interface LobbyVoiceGuideProps {
   onHighlightSide?: (side: "left" | "right" | "both") => void;
@@ -11,54 +11,70 @@ export const LobbyVoiceGuide: React.FC<LobbyVoiceGuideProps> = ({ onHighlightSid
   const [isMuted, setIsMuted] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [currentStep, setCurrentStep] = useState<number>(0);
+  const [hasStartedAudio, setHasStartedAudio] = useState(false);
   const hasSpokenRef = useRef(false);
 
   // The sequential script for Kaizen
   const scriptSteps = [
     {
-      text: "Welcome to Kaizentrix Global Solutions! I am Kaizen, your digital guide.",
+      text: "Welcome to Kaizentrix Global Solutions! I am Kaizen, your virtual guide. Please look at both portals ahead.",
+      highlight: "both" as const,
+      duration: 4000,
+      badge: "BOTH PORTALS",
+    },
+    {
+      text: "To your LEFT is the Student Portal — for internships, corporate training in CWDP and CSAP, and global tech career placements!",
+      highlight: "left" as const,
+      duration: 5600,
+      badge: "LEFT DOOR: STUDENT PORTAL",
+    },
+    {
+      text: "To your RIGHT is the Business Portal — for enterprise product engineering, cloud governance, and hiring pre-vetted tech squads!",
+      highlight: "right" as const,
+      duration: 5800,
+      badge: "RIGHT DOOR: BUSINESS PORTAL",
+    },
+    {
+      text: "Click on either doorway now to step directly into your dedicated portal!",
       highlight: "both" as const,
       duration: 3800,
-    },
-    {
-      text: "On the LEFT is the Student Portal — for internships, corporate training in CWDP & CSAP, and global tech placements!",
-      highlight: "left" as const,
-      duration: 5200,
-    },
-    {
-      text: "On the RIGHT is the Business Portal — for enterprise product engineering, cloud governance, and hiring pre-vetted tech squads!",
-      highlight: "right" as const,
-      duration: 5400,
-    },
-    {
-      text: "Click whichever portal matches your destination to step inside!",
-      highlight: "both" as const,
-      duration: 3500,
+      badge: "SELECT YOUR DESTINATION",
     },
   ];
 
   const speakText = (text: string) => {
     if (typeof window === "undefined" || !("speechSynthesis" in window) || isMuted) return;
 
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.rate = 1.0;
-    utterance.pitch = 1.1; // Friendly slightly higher pitch for mascot
-    utterance.volume = isMuted ? 0 : 0.95;
+    try {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 1.0;
+      utterance.pitch = 1.1; // Friendly slightly higher pitch for Kaizen mascot
+      utterance.volume = isMuted ? 0 : 1.0;
 
-    // Try to choose an English voice
-    const voices = window.speechSynthesis.getVoices();
-    const naturalVoice = voices.find(
-      (v) => (v.name.includes("Google") || v.name.includes("Natural") || v.name.includes("Samantha") || v.name.includes("David")) && v.lang.startsWith("en")
-    );
-    if (naturalVoice) utterance.voice = naturalVoice;
+      // Select an English voice
+      const voices = window.speechSynthesis.getVoices();
+      const naturalVoice = voices.find(
+        (v) =>
+          (v.name.includes("Google") ||
+            v.name.includes("Natural") ||
+            v.name.includes("Samantha") ||
+            v.name.includes("David") ||
+            v.name.includes("Zira")) &&
+          v.lang.startsWith("en")
+      );
+      if (naturalVoice) utterance.voice = naturalVoice;
 
-    window.speechSynthesis.speak(utterance);
+      window.speechSynthesis.speak(utterance);
+    } catch (e) {
+      console.warn("Speech synthesis error:", e);
+    }
   };
 
   const playSequence = () => {
     if (typeof window === "undefined") return;
 
+    setHasStartedAudio(true);
     setIsSpeaking(true);
     setCurrentStep(0);
     speakText(scriptSteps[0].text);
@@ -105,12 +121,11 @@ export const LobbyVoiceGuide: React.FC<LobbyVoiceGuideProps> = ({ onHighlightSid
   };
 
   useEffect(() => {
-    // Attempt auto-play on first load (user interaction might be needed in some browsers)
     if (!hasSpokenRef.current) {
       hasSpokenRef.current = true;
       const initialTimer = setTimeout(() => {
         playSequence();
-      }, 800);
+      }, 700);
       return () => clearTimeout(initialTimer);
     }
   }, []);
@@ -131,60 +146,94 @@ export const LobbyVoiceGuide: React.FC<LobbyVoiceGuideProps> = ({ onHighlightSid
     playSequence();
   };
 
-  const currentScript = scriptSteps[currentStep] || scriptSteps[0];
-
   return (
-    <div className="flex flex-col items-center max-w-2xl mx-auto w-full px-4">
-      {/* Synchronized Subtitles / Speech Bubble (Crucial for people on mute!) */}
+    <div className="flex flex-col items-center max-w-3xl mx-auto w-full px-4">
+      {/* Prominent Synchronized Subtitles / Speech Bubble (Crucial for people on mute!) */}
       <div className="relative w-full mb-3 animate-fade-in">
-        <div className="relative rounded-2xl bg-slate-900/95 border-2 border-kgs-cyan/80 p-4 sm:p-5 shadow-2xl backdrop-blur-xl text-center">
-          {/* Glowing pulse indicator */}
-          <div className="flex items-center justify-between gap-2 mb-2 pb-2 border-b border-slate-800">
+        <div className="relative rounded-3xl bg-slate-900/95 border-2 border-cyan-400/70 p-4 sm:p-6 shadow-2xl backdrop-blur-2xl text-center">
+          {/* Header Bar */}
+          <div className="flex items-center justify-between gap-2 mb-3 pb-2.5 border-b border-slate-800">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-kgs-green animate-ping" />
-              <span className="text-[11px] font-mono uppercase tracking-wider text-kgs-cyan font-bold">
-                KAIZEN AUDIO GUIDE &bull; LIVE INSTRUCTIONS
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
+              <span className="text-[11px] font-mono uppercase tracking-wider text-cyan-300 font-bold">
+                KAIZEN SPOKEN INSTRUCTIONS &bull; LIVE AUDIO & SUBTITLES
               </span>
             </div>
+
             <div className="flex items-center gap-2">
               <button
                 onClick={toggleMute}
-                className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors text-xs flex items-center gap-1"
+                className="px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors text-xs flex items-center gap-1.5 border border-slate-700"
                 title={isMuted ? "Unmute Kaizen Voice" : "Mute Kaizen Voice"}
               >
-                {isMuted ? <VolumeX className="w-3.5 h-3.5 text-red-400" /> : <Volume2 className="w-3.5 h-3.5 text-kgs-green" />}
-                <span className="hidden sm:inline text-[10px]">{isMuted ? "Muted" : "Voice On"}</span>
+                {isMuted ? <VolumeX className="w-3.5 h-3.5 text-red-400" /> : <Volume2 className="w-3.5 h-3.5 text-emerald-400" />}
+                <span className="text-[11px] font-semibold">{isMuted ? "Unmute" : "Mute Voice"}</span>
               </button>
               <button
                 onClick={handleReplay}
-                className="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors text-xs flex items-center gap-1"
+                className="px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition-colors text-xs flex items-center gap-1.5 border border-slate-700"
                 title="Replay Voice Instructions"
               >
-                <RotateCcw className="w-3.5 h-3.5 text-yellow-400" />
-                <span className="hidden sm:inline text-[10px]">Replay</span>
+                <RotateCcw className="w-3.5 h-3.5 text-amber-400" />
+                <span className="text-[11px] font-semibold">Replay</span>
               </button>
             </div>
           </div>
 
-          {/* Subtitle Text */}
-          <p className="text-sm sm:text-base font-semibold text-white leading-relaxed tracking-wide">
+          {/* Explicit Side Indicator Banner */}
+          <div className="mb-3 flex items-center justify-center gap-3">
+            <span
+              className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${
+                currentStep === 1
+                  ? "bg-orange-500 text-white ring-2 ring-orange-300 scale-105"
+                  : "bg-orange-500/15 text-orange-400 border border-orange-500/30"
+              }`}
+            >
+              👈 LEFT DOOR: STUDENTS & CANDIDATES
+            </span>
+            <span
+              className={`px-3 py-1 rounded-full text-xs font-bold transition-all ${
+                currentStep === 2
+                  ? "bg-sky-500 text-white ring-2 ring-sky-300 scale-105"
+                  : "bg-sky-500/15 text-sky-400 border border-sky-500/30"
+              }`}
+            >
+              👉 RIGHT DOOR: BUSINESSES & CLIENTS
+            </span>
+          </div>
+
+          {/* Subtitle Dialogue (Clear, Large, High Contrast for Mute Users) */}
+          <p className="text-sm sm:text-lg font-bold text-white leading-relaxed tracking-wide min-h-[3.2rem] flex items-center justify-center">
             {currentStep === 1 ? (
               <span>
-                👉 On the <span className="text-orange-400 font-extrabold underline decoration-orange-500">LEFT</span> is the{" "}
-                <span className="text-orange-400 font-bold">Student Portal</span>: Internships, CWDP & CSAP training, and direct placement into top global partner networks!
+                👉 To your <span className="text-orange-400 font-extrabold underline decoration-orange-500 text-xl">LEFT</span> is the{" "}
+                <span className="text-orange-400 font-black">STUDENT PORTAL</span> — For internships, CWDP & CSAP live customer sprints, and direct placements into top tech companies!
               </span>
             ) : currentStep === 2 ? (
               <span>
-                👉 On the <span className="text-sky-400 font-extrabold underline decoration-sky-500">RIGHT</span> is the{" "}
-                <span className="text-sky-400 font-bold">Business Portal</span>: Turnkey product development, cloud posture audits, and hiring pre-screened technical squads!
+                👉 To your <span className="text-sky-400 font-extrabold underline decoration-sky-500 text-xl">RIGHT</span> is the{" "}
+                <span className="text-sky-400 font-black">BUSINESS PORTAL</span> — For custom enterprise software development, cloud infrastructure audits, and hiring pre-vetted tech squads!
               </span>
             ) : (
-              <span>{currentScript.text}</span>
+              <span>{scriptSteps[currentStep].text}</span>
             )}
           </p>
 
-          {/* Bubble down pointer */}
-          <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-4 h-4 bg-slate-900 border-r-2 border-b-2 border-kgs-cyan/80 rotate-45" />
+          {/* Browser Autoplay Prompt if audio restricted */}
+          {!hasStartedAudio && (
+            <div className="mt-3 pt-3 border-t border-slate-800">
+              <button
+                onClick={playSequence}
+                className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-xs uppercase tracking-wider shadow-lg shadow-cyan-500/30 transition-all hover:scale-105"
+              >
+                <Play className="w-3.5 h-3.5 fill-slate-950" />
+                <span>Click to Listen with Voice Guide</span>
+              </button>
+            </div>
+          )}
+
+          {/* Pointer tail */}
+          <div className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 w-5 h-5 bg-slate-900 border-r-2 border-b-2 border-cyan-400/70 rotate-45" />
         </div>
       </div>
     </div>

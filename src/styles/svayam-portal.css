@@ -1,0 +1,546 @@
+/* ========================================================================= */
+/* SVAYAM AI APPLE-GRADE DESIGN SYSTEM & SCROLL-DRIVEN STAGE                 */
+/* ========================================================================= */
+
+.svayam-root {
+  --bg: #000000;
+  --fg: #f5f5f7;
+  --fg-2: #86868b;
+  --fg-3: #6e6e73;
+  --card: #161617;
+  --card-2: #1d1d1f;
+  --hair: rgba(255, 255, 255, 0.12);
+  --link: #2997ff;
+  --blue: #0071e3;
+  --blue-hover: #0077ed;
+  --brand-green: #72C02C;
+  --brand-blue: #0052CC;
+  --brand-cyan: #00A3BF;
+  --r-card: 28px;
+  --r-sm: 18px;
+  --gutter: clamp(20px, 5vw, 48px);
+  --nav-h: 60px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography Hierarchy */
+.t-hero {
+  letter-spacing: -0.04em;
+  font-size: clamp(40px, 8.2vw, 96px);
+  font-weight: 700;
+  line-height: 1.02;
+}
+
+.t-headline {
+  letter-spacing: -0.035em;
+  font-size: clamp(32px, 5vw, 60px);
+  font-weight: 700;
+  line-height: 1.06;
+}
+
+.t-eyebrow {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-green);
+  font-size: clamp(11px, 1.1vw, 13px);
+  font-weight: 700;
+}
+
+.t-intro {
+  letter-spacing: -0.015em;
+  color: var(--fg-2);
+  font-size: clamp(16px, 1.5vw, 20px);
+  font-weight: 400;
+  line-height: 1.48;
+}
+
+.t-intro strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.t-muted {
+  color: var(--fg-2);
+}
+
+/* ------------------------------------------------------------------------- */
+/* 1. SCROLL-DRIVEN STICKY STORY SECTION (.story & .story__stage)            */
+/* ------------------------------------------------------------------------- */
+.story-scroll-container {
+  height: 480vh;
+  position: relative;
+  background-color: var(--bg);
+}
+
+.story__stage {
+  height: 100vh;
+  height: 100svh;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  --copy-top: calc(12px + var(--nav-h) + 16px);
+  --copy-h: 180px;
+  --phone-top: calc(var(--copy-top) + var(--copy-h) + 24px);
+  --pw: min(78vw, 320px, calc((100svh - var(--phone-top)) / 1.3));
+}
+
+@media (min-width: 900px) {
+  .story__stage {
+    --pw: clamp(250px, calc(72svh / 2.05), 350px);
+    --frame: min(calc(100% - 48px), 1180px);
+    --frame-l: calc((100% - var(--frame)) / 2);
+  }
+
+  .story__hero {
+    position: absolute;
+    top: clamp(90px, 13svh, 150px);
+    left: 0;
+    right: 0;
+    text-align: center;
+    z-index: 10;
+    padding-inline: var(--gutter);
+  }
+
+  .story__copy {
+    position: absolute;
+    left: calc(var(--frame-l) + 16px);
+    width: min(calc(var(--frame) * 0.46), 480px);
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+  }
+
+  .story__device {
+    position: absolute;
+    left: calc(var(--frame-l) + var(--frame) * 0.74 - var(--pw) / 2);
+    top: calc(50% - var(--pw) * 1.025);
+    z-index: 5;
+  }
+}
+
+/* Hero Overlay State */
+.sh__eyebrow {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brand-green);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.sh__title {
+  letter-spacing: -0.04em;
+  font-size: clamp(38px, 6.8vw, 84px);
+  font-weight: 700;
+  line-height: 1.03;
+  color: #fff;
+  text-wrap: balance;
+}
+
+.sh__sub {
+  color: var(--fg-2);
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.45;
+  max-width: 34em;
+  margin: 18px auto 0;
+  text-wrap: balance;
+}
+
+.sh__sub strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Beat Component in Left Column */
+.beat {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  text-align: left;
+  transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+}
+
+.beat__eyebrow {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-green);
+  font-size: clamp(12px, 1.1vw, 14px);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.beat__title {
+  letter-spacing: -0.038em;
+  color: #fff;
+  font-size: clamp(32px, 3.6vw, 54px);
+  font-weight: 700;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.beat__body {
+  letter-spacing: -0.012em;
+  color: var(--fg-2);
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.5;
+  margin-top: 16px;
+  max-width: 32em;
+}
+
+.beat__cta {
+  margin-top: 24px;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 2. THE 3D PHONE MOVER & BEZEL (Apple-level realistic phone)               */
+/* ------------------------------------------------------------------------- */
+.story__device {
+  width: var(--pw);
+  height: calc(var(--pw) * 2.05);
+  perspective: calc(var(--pw) * 6.2);
+  perspective-origin: 50% 46%;
+  user-select: none;
+}
+
+.ph-mover {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Ambient Radial Glow */
+.ph-glow {
+  width: calc(var(--pw) * 2.8);
+  height: calc(var(--pw) * 2.8);
+  margin-top: calc(var(--pw) * -1.4);
+  margin-left: calc(var(--pw) * -1.4);
+  background: radial-gradient(closest-side, rgba(0, 113, 227, 0.22), rgba(114, 192, 44, 0.12), transparent 70%);
+  pointer-events: none;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  filter: blur(52px);
+}
+
+/* Titanium Phone Frame */
+.ph__frame {
+  border-radius: calc(var(--pw) * 0.172);
+  background: linear-gradient(135deg, #d2d2d7 0%, #6e6e73 12%, #26262a 30%, #1c1c1e 52%, #3a3a3e 70%, #8e8e93 86%, #e5e5ea 100%);
+  position: absolute;
+  inset: 0;
+  box-shadow: 0 44px 110px -20px rgba(0, 0, 0, 0.9), 0 24px 50px -15px rgba(0, 0, 0, 0.7);
+  z-index: 1;
+}
+
+.ph__frame:before {
+  content: "";
+  inset: calc(var(--pw) * 0.011);
+  border-radius: calc(var(--pw) * 0.161);
+  box-shadow: inset 0 0 0 calc(var(--pw) * 0.003) rgba(255, 255, 255, 0.15);
+  background: #030305;
+  position: absolute;
+}
+
+/* Phone Screen */
+.ph__screen {
+  inset: calc(var(--pw) * 0.034);
+  border-radius: calc(var(--pw) * 0.136);
+  transform-style: preserve-3d;
+  position: absolute;
+  overflow: hidden;
+  background: #090a0f;
+  box-shadow: inset 0 0 1px 1px rgba(255, 255, 255, 0.08);
+}
+
+/* Dynamic Island */
+.ph__island {
+  background: #000;
+  border-radius: 9999px;
+  width: calc(var(--pw) * 0.32);
+  height: calc(var(--pw) * 0.08);
+  margin-left: calc(var(--pw) * -0.16);
+  position: absolute;
+  top: calc(var(--pw) * 0.032);
+  left: 50%;
+  z-index: 30;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+}
+
+.ph__island-cam {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #111a28;
+  border: 1px solid #1c2738;
+}
+
+/* Glass Glare Reflection */
+.ph__glare {
+  border-radius: inherit;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0.12) 48%, rgba(255, 255, 255, 0.02) 54%, rgba(255, 255, 255, 0) 60%);
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+}
+
+/* Screen Wrappers */
+.scr-wrap {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.scr-wrap::-webkit-scrollbar {
+  display: none;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 3. STEP PROGRESS DOCK (.story__progress & .sp)                             */
+/* ------------------------------------------------------------------------- */
+.story__progress {
+  position: absolute;
+  bottom: clamp(16px, 3vh, 32px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 20;
+}
+
+.sp {
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--fg-2);
+  font-size: 12px;
+  font-weight: 700;
+  transition: all 0.3s var(--ease);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sp:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+}
+
+.sp[data-active="true"] {
+  background: #fff;
+  color: #000;
+  border-color: #fff;
+  box-shadow: 0 4px 18px rgba(255, 255, 255, 0.25);
+  transform: scale(1.05);
+}
+
+/* ------------------------------------------------------------------------- */
+/* 4. CLIENT STORIES CAROUSEL (.stories & .scard)                            */
+/* ------------------------------------------------------------------------- */
+.stories-section {
+  position: relative;
+  background-color: #08090d;
+  padding: 120px 0 140px;
+  overflow: hidden;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+}
+
+.stories__stage {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  padding: 40px var(--gutter) 60px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.stories__stage::-webkit-scrollbar {
+  display: none;
+}
+
+.scard {
+  flex: 0 0 clamp(290px, 30vw, 380px);
+  aspect-ratio: 9 / 14;
+  border-radius: 28px;
+  background: var(--tint, #1d1d24);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -22px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 34px 30px;
+  scroll-snap-align: center;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s ease;
+}
+
+.scard:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 44px 85px -20px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.scard__no {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  opacity: 0.6;
+  text-transform: uppercase;
+}
+
+.scard__quote {
+  font-size: clamp(16px, 1.4vw, 20px);
+  font-weight: 600;
+  line-height: 1.42;
+  color: #fff;
+  margin: auto 0;
+}
+
+.scard__meta {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 18px;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 5. DUAL-DEVICE WORK SHOWCASE (.work, .wk__stage, .wk__win, .wk__phone)    */
+/* ------------------------------------------------------------------------- */
+.work-section {
+  position: relative;
+  background-color: var(--bg);
+  padding: 120px 0 140px;
+}
+
+.wk__stage {
+  aspect-ratio: 16 / 10;
+  min-height: 520px;
+  border-radius: 28px;
+  background: radial-gradient(90% 70% at 50% 0%, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 70%), linear-gradient(180deg, #141419 0%, #0d0d12 100%);
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 34px 85px -20px rgba(0, 0, 0, 0.9);
+}
+
+.wk__win {
+  position: absolute;
+  inset: 7% 10% -3% 7%;
+  background: #181920;
+  border-radius: 14px 14px 0 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 34px 70px -28px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.6s var(--ease);
+}
+
+.wk__bar {
+  height: 38px;
+  background: #111217;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  gap: 12px;
+}
+
+.wk__dots {
+  display: flex;
+  gap: 6px;
+}
+
+.wk__dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.wk__dots i:nth-child(1) { background: #ff5f56; }
+.wk__dots i:nth-child(2) { background: #ffbd2e; }
+.wk__dots i:nth-child(3) { background: #27c93f; }
+
+.wk__url {
+  background: #1c1d24;
+  border-radius: 6px;
+  padding: 3px 14px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--fg-2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.wk__phone {
+  position: absolute;
+  right: 5%;
+  bottom: -4%;
+  width: clamp(140px, 19vw, 220px);
+  height: calc(clamp(140px, 19vw, 220px) * 2.05);
+  border-radius: 28px;
+  background: #090a0f;
+  border: 4px solid #33343c;
+  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+  z-index: 10;
+}
+
+.wk__phone-island {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 12px;
+  border-radius: 8px;
+  background: #000;
+  z-index: 20;
+}
+
+/* ------------------------------------------------------------------------- */
+/* 6. HIGH-IMPACT DARK CTA SECTION (.cta, .cta__light)                       */
+/* ------------------------------------------------------------------------- */
+.cta-section {
+  position: relative;
+  background: #000;
+  padding: 140px 0 170px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.cta__light {
+  aspect-ratio: 2;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(0, 113, 227, 0.28), rgba(114, 192, 44, 0.14), rgba(255, 255, 255, 0.04) 60%, transparent);
+  border-radius: 50%;
+  width: min(1300px, 150vw);
+  position: absolute;
+  bottom: -40%;
+  left: 50%;
+  transform: translateX(-50%);
+  filter: blur(54px);
+}

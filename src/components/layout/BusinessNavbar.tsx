@@ -1,55 +1,53 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   Building2,
-  LayoutDashboard,
   Briefcase,
-  FileSpreadsheet,
-  Users,
-  Settings,
+  Layers,
+  FileText,
+  PhoneCall,
   GraduationCap,
   Globe2,
   Menu,
   X,
+  ArrowRight,
   ShieldCheck,
+  Sparkles,
 } from "lucide-react";
-import { getBusinessProfile, BusinessProfile } from "@/lib/mockStorage";
 
 export const BusinessNavbar = () => {
   const pathname = usePathname();
-  const [profile, setProfile] = useState<BusinessProfile | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  useEffect(() => {
-    setProfile(getBusinessProfile());
-  }, []);
-
   const links = [
-    { label: "Dashboard", href: "/business/dashboard", icon: LayoutDashboard },
-    { label: "Services & RFP", href: "/business/services", icon: Briefcase },
-    { label: "Service Requests", href: "/business/requests", icon: FileSpreadsheet },
-    { label: "Organisation Profile", href: "/business/profile", icon: Building2 },
+    { label: "Overview", href: "/business" },
+    { label: "Services", href: "/business/services" },
+    { label: "Products", href: "/business/products" },
+    { label: "Case Studies", href: "/business/case-studies" },
+    { label: "About Us", href: "/business/about" },
+    { label: "Contact & RFP", href: "/business/contact" },
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-slate-950/95 backdrop-blur-md border-b border-sky-500/30 shadow-md">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <header className="sticky top-0 z-50 bg-black/90 backdrop-blur-md border-b border-white/10 shadow-lg">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between">
         {/* Brand & Portal Badge */}
         <div className="flex items-center gap-3">
-          <Link href="/" className="relative w-32 sm:w-40 h-9">
+          <Link href="/business" className="relative w-36 sm:w-44 h-10">
             <Image
               src="/images/kgs_logo_transparent.png"
               alt="KGS Logo"
               fill
-              className="object-contain"
+              className="object-contain object-left"
+              priority
             />
           </Link>
-          <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-500/40 text-sky-400 text-xs font-bold">
-            <Building2 className="w-3.5 h-3.5" />
+          <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[#72C02C] text-[11px] font-bold font-mono">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#72C02C] animate-pulse" />
             <span>ENTERPRISE SUITE</span>
           </div>
         </div>
@@ -57,19 +55,17 @@ export const BusinessNavbar = () => {
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-1">
           {links.map((link) => {
-            const Icon = link.icon;
             const isActive = pathname === link.href;
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all ${
+                className={`px-3.5 py-2 rounded-full text-xs font-semibold tracking-wide transition-all ${
                   isActive
-                    ? "bg-sky-500/20 text-sky-400 border border-sky-500/40 font-semibold shadow-sm"
-                    : "text-slate-300 hover:text-white hover:bg-slate-900"
+                    ? "bg-white text-slate-950 font-bold shadow-md shadow-white/20"
+                    : "text-slate-300 hover:text-white hover:bg-white/10"
                 }`}
               >
-                <Icon className="w-4 h-4" />
                 <span>{link.label}</span>
               </Link>
             );
@@ -78,44 +74,28 @@ export const BusinessNavbar = () => {
 
         {/* Enterprise Status & Quick Actions */}
         <div className="hidden sm:flex items-center gap-3">
-          {profile && (
-            <div className="flex items-center gap-2 px-3 py-1 rounded-xl bg-slate-900 border border-slate-800 text-xs">
-              <ShieldCheck className="w-3.5 h-3.5 text-kgs-green" />
-              <span className="font-semibold text-white">{profile.companyName}</span>
-              <span className="text-slate-500">&bull;</span>
-              <span className="text-sky-400">{profile.activeContractorsCount} Active Engineers</span>
-            </div>
-          )}
-
-          {/* Switch to Student */}
           <Link
-            href="/student"
-            title="Switch to Student Campus"
-            className="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-orange-400 border border-slate-800 transition-colors"
+            href="/business/contact"
+            className="px-5 py-2.5 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-bold text-xs tracking-wider uppercase shadow-md shadow-blue-500/20 transition-all hover:scale-105 active:scale-95"
           >
-            <GraduationCap className="w-4 h-4" />
+            Request SOW Proposal
           </Link>
 
-          {/* Return to Corporate */}
+          {/* Switch to Student Campus */}
           <Link
-            href="/"
-            title="Return to Corporate Website"
-            className="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-800 transition-colors"
+            href="/student"
+            title="Switch to Student Technology Academy"
+            className="p-2.5 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 hover:text-[#72C02C] border border-white/10 transition-colors"
           >
-            <Globe2 className="w-4 h-4" />
+            <GraduationCap className="w-4 h-4" />
           </Link>
         </div>
 
         {/* Mobile Hamburger */}
         <div className="flex md:hidden items-center gap-2">
-          {profile && (
-            <span className="text-xs px-2 py-0.5 rounded bg-sky-500/20 text-sky-400 font-bold truncate max-w-[120px]">
-              {profile.companyName}
-            </span>
-          )}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300"
+            className="p-2.5 rounded-xl bg-white/5 border border-white/10 text-slate-300"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -124,34 +104,39 @@ export const BusinessNavbar = () => {
 
       {/* Mobile Nav Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-slate-950 border-b border-sky-500/30 px-4 py-4 space-y-2">
+        <div className="md:hidden bg-black border-b border-white/10 px-4 py-5 space-y-2">
           {links.map((link) => {
-            const Icon = link.icon;
             const isActive = pathname === link.href;
             return (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium ${
+                className={`block px-4 py-2.5 rounded-xl text-sm font-semibold ${
                   isActive
-                    ? "bg-sky-500/20 text-sky-400 font-bold"
-                    : "text-slate-300 hover:bg-slate-900"
+                    ? "bg-white text-slate-950 font-bold"
+                    : "text-slate-300 hover:bg-white/10"
                 }`}
               >
-                <Icon className="w-4 h-4" />
                 <span>{link.label}</span>
               </Link>
             );
           })}
-          <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
-            <Link href="/student" className="flex items-center gap-1 text-orange-400">
-              <GraduationCap className="w-3.5 h-3.5" />
-              <span>Student Portal</span>
+          <div className="pt-3 border-t border-white/10 flex flex-col gap-2">
+            <Link
+              href="/business/contact"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full py-3 rounded-full bg-[#0071e3] text-white text-center font-bold text-xs uppercase"
+            >
+              Request SOW Proposal
             </Link>
-            <Link href="/" className="flex items-center gap-1 text-slate-300">
-              <Globe2 className="w-3.5 h-3.5" />
-              <span>Corporate Website</span>
+            <Link
+              href="/student"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center justify-center gap-1.5 py-2 text-xs text-[#72C02C]"
+            >
+              <GraduationCap className="w-4 h-4" />
+              <span>Switch to Student Technology Academy</span>
             </Link>
           </div>
         </div>
