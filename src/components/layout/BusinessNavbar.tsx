@@ -88,7 +88,7 @@ export const BusinessNavbar = () => {
             className="svayam-nav__cta"
             data-contact="true"
           >
-            Request SOW
+            Get Proposal
           </button>
         </div>
 

@@ -212,7 +212,7 @@ export const LobbyVoiceGuide: React.FC<LobbyVoiceGuideProps> = ({ onHighlightSid
             ) : currentStep === 2 ? (
               <span>
                 👉 To your <span className="text-sky-400 font-extrabold underline decoration-sky-500 text-xl">RIGHT</span> is the{" "}
-                <span className="text-sky-400 font-black">BUSINESS PORTAL</span> — For custom enterprise software development, cloud infrastructure audits, and hiring pre-vetted tech squads!
+                <span className="text-sky-400 font-black">BUSINESS PORTAL</span> — For enterprise software development, multi-cloud posture, cybersecurity, AI Gateway, and hiring engineering talent!
               </span>
             ) : (
               <span>{scriptSteps[currentStep].text}</span>

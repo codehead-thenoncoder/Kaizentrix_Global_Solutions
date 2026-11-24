@@ -72,10 +72,10 @@ export function SvayamContactSheet() {
 
         <p className="sheet__eyebrow">Enterprise Advisory Desk</p>
         <h2 className="sheet__title" id="sheet-title">
-          Request your <strong>SOW Audit</strong>.
+          Request a <strong>Project Proposal</strong>.
         </h2>
         <p className="sheet__sub">
-          We’ll review your software scope, cloud spend and squad roadmap, and share a fixed-SLA execution plan.
+          We’ll review your software, cloud posture, cybersecurity, AI Gateway, or staffing scope and follow up promptly.
         </p>
 
         <div className="sheet__options">

@@ -250,7 +250,7 @@ export const PreloaderModal: React.FC<PreloaderModalProps> = ({
                     Digital & Technology Portal
                   </h3>
                   <p className="text-slate-300 text-xs sm:text-sm mt-1.5 leading-relaxed">
-                    Professional enterprise suite for hiring verified tech talent, commissioning product builds, and managing cloud security audits.
+                    Professional enterprise suite for product engineering, Cloud Posture &amp; Kaizen Defense, AI Gateway, and technical talent solutions.
                   </p>
 
                   <div className="mt-4 space-y-1.5">

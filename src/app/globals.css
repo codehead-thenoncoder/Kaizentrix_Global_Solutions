@@ -19,22 +19,22 @@
   }
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
+/* Custom Scrollbar (scoped off business Svayam portal so no dark navy edge gap appears) */
+html:not(.svayam-active)::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 
-::-webkit-scrollbar-track {
+html:not(.svayam-active)::-webkit-scrollbar-track {
   background: #0b132b;
 }
 
-::-webkit-scrollbar-thumb {
+html:not(.svayam-active)::-webkit-scrollbar-thumb {
   background: #1e293b;
   border-radius: 4px;
 }
 
-::-webkit-scrollbar-thumb:hover {
+html:not(.svayam-active)::-webkit-scrollbar-thumb:hover {
   background: #1266be;
 }
 

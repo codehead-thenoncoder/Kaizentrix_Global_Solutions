@@ -44,7 +44,7 @@ export default function BusinessContactPage() {
           Request an Architecture Consultation &amp; SOW Proposal
         </h1>
         <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-          Submit your technical specifications or staffing requisition. An enterprise engineering director evaluates your stack and delivers an SLA-backed execution roadmap within 24 hours.
+          Submit your software, cloud, cybersecurity, AI Gateway, or staffing requirements. Our engineering team reviews your goals and responds with next steps.
         </p>
       </div>
 
@@ -109,7 +109,7 @@ export default function BusinessContactPage() {
                   <input
                     type="text"
                     required
-                    placeholder="e.g. Acme Financial Group"
+                    placeholder="e.g. Organization Name"
                     value={formData.companyName}
                     onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
                     className="w-full px-4 py-3 rounded-xl bg-slate-950 border border-white/10 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-sky-500"
@@ -143,7 +143,7 @@ export default function BusinessContactPage() {
                   >
                     <option value="Product Engineering">Turnkey Product Engineering</option>
                     <option value="Dedicated Squads">Dedicated Staffing / Engineering Squads</option>
-                    <option value="Proprietary License">Proprietary Platform (WMS / Sentinel / FinOps)</option>
+                    <option value="Proprietary License">KGS Products (WMS / Kaizen Defense / Cloud Posture / AI Gateway)</option>
                     <option value="Cloud Architecture">Cloud, DevOps & SRE Modernization</option>
                     <option value="AI Integration">Autonomous AI Systems & LLM Workflows</option>
                   </select>
@@ -235,7 +235,7 @@ export default function BusinessContactPage() {
               <div className="flex items-start gap-3">
                 <Clock className="w-4 h-4 text-purple-400 flex-shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-bold text-white block">SLA Response Guarantee</span>
+                  <span className="font-bold text-white block">Enterprise Consultation</span>
                   <span className="text-slate-300">&lt; 24 business hours for enterprise RFPs</span>
                 </div>
               </div>
@@ -246,14 +246,14 @@ export default function BusinessContactPage() {
                   <span className="font-bold text-white block">Global Headquarters</span>
                   <span className="text-slate-300">
                     Kaizentrix Global Solutions Pvt Ltd<br />
-                    Outer Ring Road Tech Corridor, Bellandur, Bengaluru 560103
+                    100, DC Complex, 80 Feet Rd, Nagarbhavi 1st Stage, Chandra Layout, Vijayanagar, Bengaluru, 560040
                   </span>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* SLA Guarantees */}
+          {/* Engagement Governance */}
           <div className="p-6 rounded-3xl bg-white/5 border border-white/10 space-y-3">
             <h4 className="text-sm font-bold text-white flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-[#72C02C]" />
@@ -266,7 +266,7 @@ export default function BusinessContactPage() {
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#72C02C]" />
-                <span>Contractual SLA with sprint velocity penalty clauses</span>
+                <span>Dedicated project &amp; engineering governance</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#72C02C]" />
@@ -274,7 +274,7 @@ export default function BusinessContactPage() {
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#72C02C]" />
-                <span>ISO 27001 & SOC2 Type II audited development pods</span>
+                <span>Structured NDA &amp; enterprise delivery governance</span>
               </div>
             </div>
           </div>

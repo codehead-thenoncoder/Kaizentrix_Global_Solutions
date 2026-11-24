@@ -48,7 +48,7 @@ export default function ArchitecturalLobbyGateway() {
       duration: 5600,
     },
     {
-      text: "To your RIGHT is the Business Portal — for enterprise product engineering, cloud infrastructure audits, and hiring pre-vetted tech squads!",
+      text: "To your RIGHT is the Business Portal — for enterprise software development, Cloud Posture & Kaizen Defense, AI Gateway, and hiring technical talent!",
       side: "right" as const,
       duration: 5800,
     },
@@ -283,7 +283,7 @@ export default function ArchitecturalLobbyGateway() {
               ) : currentStep === 2 ? (
                 <span className="text-sky-300">
                   👉 To your <strong className="text-white underline decoration-sky-400 font-black text-xs sm:text-base">RIGHT</strong> is the{" "}
-                  <strong className="text-sky-400 font-black">BUSINESS PORTAL</strong> — Enterprise software development, cloud audits, and tech squads!
+                  <strong className="text-sky-400 font-black">BUSINESS PORTAL</strong> — Enterprise software development, Cloud Posture &amp; AI Gateway platforms, and engineering talent!
                 </span>
               ) : (
                 <span className="text-slate-100">{guideScript[currentStep].text}</span>

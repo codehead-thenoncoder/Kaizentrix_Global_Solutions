@@ -23,16 +23,16 @@ export default function BusinessAboutPage() {
       desc: "Founded on the core philosophy of Kaizen (continuous, incremental improvement), KGS has grown from an agile engineering collective into a global technology powerhouse serving 896+ enterprise clients.",
     },
     {
-      title: "Top 1% Senior Engineering Talent",
+      title: "Software, Cloud & AI Specialization",
       desc: "Our rigorous evaluation methodology tests architects and full-stack squads on live distributed systems, guaranteeing day-one commit velocity and zero learning curves.",
     },
     {
-      title: "Guaranteed SLA Delivery",
+      title: "Enterprise Delivery Governance",
       desc: "Every contract is backed by rigorous contractual Service Level Agreements (SLAs), including sprint velocity targets, uptime guarantees, and dedicated technical accountability.",
     },
     {
       title: "Enterprise Security & Compliance",
-      desc: "ISO 27001, ISO 9001, SOC2 Type II, and HIPAA compliant. Strict confidentiality, zero data leakage, and air-gapped development pods for sensitive IP.",
+      desc: "Strict enterprise confidentiality, NDA protection, and dedicated engineering governance across software, cloud posture, and AI workflows.",
     },
   ];
 
@@ -40,20 +40,20 @@ export default function BusinessAboutPage() {
     {
       city: "Bengaluru, India",
       role: "Global Technology & AI Innovation Hub",
-      address: "Outer Ring Road Tech Corridor, Bellandur, Bengaluru 560103",
-      focus: "Distributed Cloud Systems, Large Language Model Pipelines, Nexus WMS Lab",
+      address: "100, DC Complex, 80 Feet Rd, Nagarbhavi 1st Stage, Chandra Layout, Vijayanagar, Bengaluru, 560040",
+      focus: "Software / Product Development, AI Gateway, Kaizen Defense, WMS Application & CWDP/CSAP",
     },
     {
-      city: "Singapore",
+      city: "EMEA & Africa Presence",
       role: "APAC Regional Headquarters",
-      address: "Marina Bay Financial Centre, Tower 2, Singapore 018983",
+      address: "UAE · Egypt · Ethiopia · Kenya · Nigeria · Angola · Botswana · South Africa",
       focus: "FinTech Architecture, Banking & Wealth Platforms, Cross-Border Telemetry",
     },
     {
-      city: "San Francisco, USA",
+      city: "North America, Europe & APAC",
       role: "North American Enterprise Delivery",
-      address: "Market Street Technology Center, San Francisco, CA 94105",
-      focus: "Enterprise SaaS Partnerships, Cloud FinOps, Cyber Defense Architectures",
+      address: "United States · Canada · Germany · Australia · India",
+      focus: "Multi-Cloud Strategy (AWS, Azure, GCP), Data Engineering, Global Delivery",
     },
   ];
 
@@ -87,14 +87,14 @@ export default function BusinessAboutPage() {
         </div>
 
         <div className="p-5 rounded-2xl bg-slate-900 border border-white/10 text-center">
-          <span className="text-3xl font-extrabold text-white font-mono block">&lt; 48h</span>
+          <span className="text-3xl font-extrabold text-white font-mono block">13 Countries</span>
           <span className="text-xs text-purple-400 font-bold block mt-1">Squad Deployment</span>
           <span className="text-[10px] text-slate-400 mt-0.5 block">Record Assembly Speed</span>
         </div>
 
         <div className="p-5 rounded-2xl bg-slate-900 border border-white/10 text-center">
           <span className="text-3xl font-extrabold text-white font-mono block">99.8%</span>
-          <span className="text-xs text-amber-400 font-bold block mt-1">SLA Adherence</span>
+          <span className="text-xs text-amber-400 font-bold block mt-1">10 Core Principles</span>
           <span className="text-[10px] text-slate-400 mt-0.5 block">Contractual Guarantee</span>
         </div>
       </div>
@@ -158,7 +158,7 @@ export default function BusinessAboutPage() {
         <div>
           <h3 className="text-xl font-bold text-white">Enterprise Compliance Frameworks</h3>
           <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-xl">
-            KGS operates under strict internationally audited compliance standards: ISO 27001 (Information Security), ISO 9001 (Quality Management), SOC2 Type II, and HIPAA.
+            KGS operates under strict NDA confidentiality, structured quality governance, and cloud compliance readiness aligned with enterprise standards.
           </p>
         </div>
         <Link

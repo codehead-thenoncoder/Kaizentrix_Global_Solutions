@@ -55,7 +55,7 @@ export function SvayamCtaFooter() {
         <div className="cta__light" aria-hidden="true" />
         <div className="wrap cta__inner">
           <p className="t-eyebrow" data-reveal="true">
-            Free architecture audit
+            Project &amp; Engineering Proposal
           </p>
           <h2 className="cta__title t-hero">
             <span className="cta__line">
@@ -66,7 +66,7 @@ export function SvayamCtaFooter() {
             </span>
           </h2>
           <p className="t-intro cta__lede" data-reveal="true">
-            Send us your <strong>SOW or technical scope</strong>. We’ll review your architecture, cloud spend and squad roadmap, and assemble elite engineers in 48 hours.
+            Send us your <strong>technical scope or requirement</strong>. Connect with KGS on software engineering, Cloud Posture, Kaizen Defense, AI Gateway, or talent solutions.
           </p>
           <div className="cta__actions" data-reveal="true">
             <Link className="btn btn--lg btn--light" href="/business/contact">
@@ -136,7 +136,7 @@ export function SvayamCtaFooter() {
                 className="footer__cta"
                 data-contact="true"
               >
-                Request SOW audit
+                Request proposal
               </button>
             </div>
           </div>
