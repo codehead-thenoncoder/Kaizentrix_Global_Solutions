@@ -1,10 +1,16 @@
 "use client";
 
 import React, { useLayoutEffect, useRef } from "react";
+import dynamic from "next/dynamic";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { KGS_SVAYAM_DATA } from "./svayamBusinessData";
 import { ensureGsapPlugins, smoothScrollTo } from "./SvayamControllers";
+
+const KgsHeroEcosystemCanvas = dynamic(
+  () => import("./KgsHeroEcosystemCanvas").then((m) => m.KgsHeroEcosystemCanvas),
+  { ssr: false }
+);
 
 interface EdgeSpec {
   x: number;
@@ -234,11 +240,22 @@ const WhatsAppSvg = ({ className }: { className?: string }) => (
 
 const StillStage = ({ tall = false, ad = false }: { tall?: boolean; ad?: boolean }) => (
   <div className={["still", tall && "still--tall", ad && "still--ad"].filter(Boolean).join(" ")} aria-hidden="true">
-    <i className="still__arch" />
-    <i className="still__floor" />
-    <i className="still__shadow" />
-    <i className="still__plinth"><b /></i>
-    <i className="still__ball" />
+    <svg className="still__svg" viewBox="0 0 320 220" fill="none">
+      <defs>
+        <radialGradient id={ad ? "kgsStillAd" : "kgsStillMain"} cx="68%" cy="42%" r="62%">
+          <stop offset="0%" stopColor={ad ? "#72c02c" : "#38bdf8"} stopOpacity="0.45" />
+          <stop offset="55%" stopColor="#0071e3" stopOpacity="0.16" />
+          <stop offset="100%" stopColor="#050b16" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect width="320" height="220" fill={`url(#${ad ? "kgsStillAd" : "kgsStillMain"})`} />
+      <ellipse cx="216" cy="108" rx="92" ry="44" stroke="rgba(125,211,252,0.28)" strokeWidth="1" transform="rotate(-12 216 108)" />
+      <ellipse cx="216" cy="108" rx="64" ry="28" stroke="rgba(114,192,44,0.34)" strokeWidth="1" strokeDasharray="3 5" transform="rotate(14 216 108)" />
+      <circle cx="216" cy="108" r="14" fill="rgba(56,189,248,0.22)" stroke="rgba(224,242,254,0.6)" strokeWidth="1.2" />
+      <circle cx="136" cy="96" r="4" fill="#38bdf8" />
+      <circle cx="272" cy="72" r="3.5" fill="#72c02c" />
+      <circle cx="268" cy="144" r="3.5" fill="#818cf8" />
+    </svg>
   </div>
 );
 
@@ -285,6 +302,7 @@ export function SvayamPhoneStage() {
         const stage = root.querySelector<HTMLElement>(".story__stage");
         const device = root.querySelector<HTMLElement>(".story__device");
         const heroEl = root.querySelector<HTMLElement>(".story__hero");
+        const heroEcoEl = root.querySelector<HTMLElement>(".hero-eco-wrap");
         const mover = root.querySelector<HTMLElement>(".ph-mover");
         const phone = root.querySelector<HTMLElement>(".ph");
         const face = root.querySelector<HTMLElement>(".ph__face");
@@ -394,8 +412,8 @@ export function SvayamPhoneStage() {
             heroX: sw / 2 - dx,
             heroY:
               Math.min(
-                hBot + (wide ? 0.055 * sh : 26),
-                sh - dh * scaleHero * (wide ? 0.36 : 0.24)
+                hBot + (wide ? 0.04 * sh : 18),
+                sh - dh * scaleHero * (wide ? 0.3 : 0.22)
               ) +
               (dh * scaleHero) / 2 -
               dy,
@@ -474,6 +492,7 @@ export function SvayamPhoneStage() {
 
         // Reset Initial State
         gsap.set(heroEl, { autoAlpha: 1, y: 0 });
+        if (heroEcoEl) gsap.set(heroEcoEl, { autoAlpha: 1, scale: 1 });
         gsap.set(
           [...qAll(".beat > *"), ...sysChildren, progressEl, capC, capY, siriEl, flowEl],
           { autoAlpha: 0 }
@@ -801,6 +820,14 @@ export function SvayamPhoneStage() {
           { autoAlpha: 0, y: -70, duration: 0.36, ease: "power1.in", immediateRender: false },
           0.12
         );
+        if (heroEcoEl) {
+          tl.fromTo(
+            heroEcoEl,
+            { autoAlpha: 1, scale: 1 },
+            { autoAlpha: 0, scale: 1.06, duration: 0.42, ease: "power1.inOut", immediateRender: false },
+            0.12
+          );
+        }
         tweenPose(POSES.hero, POSES.s1, 0.12, SEGMENTS.toS1[1]);
         tweenGlow("hero", "s1", 0.3, 0.8);
         beatIn(beatChildren("s1"), 0.46);
@@ -1058,43 +1085,48 @@ export function SvayamPhoneStage() {
           intro.y = 1;
           introTl = gsap
             .timeline({
-              delay: 0.15,
+              delay: 0.02,
               onComplete: () => {
                 introPlayedOnce = true;
               },
             })
-            .to(intro, { y: 0, duration: 2.5, ease: "expo" }, 0.1)
+            .to(intro, { y: 0, duration: 1.4, ease: "expo" }, 0.02)
             .from(
               root.querySelector(".sh__eyebrow")!,
-              { autoAlpha: 0, y: 12, duration: 1 },
-              0.3
+              { autoAlpha: 0, y: 8, duration: 0.55 },
+              0.04
             )
             .from(
               qAll(".sh__line > span"),
-              { yPercent: 118, duration: 1.3, ease: "expo", stagger: 0.12 },
-              0.4
+              { yPercent: 108, duration: 0.85, ease: "expo", stagger: 0.08 },
+              0.08
             )
             .from(
               root.querySelector(".sh__sub")!,
-              { autoAlpha: 0, y: 18, duration: 1.1 },
-              1
+              { autoAlpha: 0, y: 12, duration: 0.7 },
+              0.22
             )
             .from(
               root.querySelector(".sh__actions")!,
-              { autoAlpha: 0, y: 18, duration: 1.1 },
-              1.15
+              { autoAlpha: 0, y: 12, duration: 0.7 },
+              0.3
+            )
+            .from(
+              root.querySelector(".sh__metrics")!,
+              { autoAlpha: 0, y: 10, duration: 0.65 },
+              0.36
             )
             .fromTo(
               powerScreen,
               { autoAlpha: 1 },
-              { autoAlpha: 0, duration: 1.1, ease: "power2.inOut" },
-              1.1
+              { autoAlpha: 0, duration: 0.9, ease: "power2.inOut" },
+              0.35
             )
             .fromTo(
               face,
               { "--sweep": -1.2 },
-              { "--sweep": 1.4, duration: 1.9, ease: "power2.inOut" },
-              1
+              { "--sweep": 1.4, duration: 1.5, ease: "power2.inOut" },
+              0.4
             );
         }
 
@@ -1154,6 +1186,11 @@ export function SvayamPhoneStage() {
       />
 
       <div className="story__stage" data-live="hero" data-step="0">
+        {/* INTEGRATED 3D CONNECTED ECOSYSTEM */}
+        <div className="hero-eco-wrap" aria-hidden="true">
+          <KgsHeroEcosystemCanvas />
+        </div>
+
         {/* HERO CENTERED BLOCK */}
         <div className="story__hero">
           <p className="sh__eyebrow">{hero.eyebrow}</p>
@@ -1168,13 +1205,21 @@ export function SvayamPhoneStage() {
           </h1>
           <p className="sh__sub">{renderStrongCopy(hero.sub)}</p>
           <div className="sh__actions">
-            <button type="button" className="btn btn--lg" data-contact="true">
+            <a href="#how" className="btn btn--lg">
               {hero.cta}
-            </button>
-            <a href="#how" className="btn btn--lg btn--outline">
-              {hero.link}
             </a>
+            <button type="button" className="btn btn--lg btn--outline" data-contact="true">
+              {hero.secondaryCta}
+            </button>
           </div>
+          <ul className="sh__metrics" aria-label="Key Kaizentrix company metrics">
+            {hero.metrics.map((m) => (
+              <li key={m.label}>
+                <strong>{m.value}</strong>
+                <span>{m.label}</span>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* ACCESSIBLE SCREEN-READER SEMANTIC SUMMARY */}
@@ -1278,7 +1323,7 @@ export function SvayamPhoneStage() {
                           <Monogram />
                           <span className="site__name">{demo.business}</span>
                           <span className="site__book">
-                            Request SOW<i className="tap" data-tap="book" />
+                            Consult<i className="tap" data-tap="book" />
                           </span>
                           <svg className="site__menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <path d="M4 8h16M4 16h16" />
@@ -1295,7 +1340,7 @@ export function SvayamPhoneStage() {
                             <div className="site__hero">
                               <StillStage />
                               <div className="site__hero-copy">
-                                <p>AWS · Microsoft Azure · GCP</p>
+                                <p>Cloud · Security · AI</p>
                                 <h4>
                                   Welcome to
                                   <br />
@@ -1304,7 +1349,7 @@ export function SvayamPhoneStage() {
                               </div>
                             </div>
                             <div className="site__ctas">
-                              <span className="site__btn">Deploy Squad</span>
+                              <span className="site__btn">Explore Scope</span>
                               <span className="site__btn site__btn--ghost">
                                 <WhatsAppSvg />
                                 WhatsApp
@@ -1312,7 +1357,7 @@ export function SvayamPhoneStage() {
                             </div>
                             <p className="site__rating">
                               <StarRow />
-                              11+ Years · +896 Clients
+                              80+ Projects · 98% Security Score
                             </p>
                             <p className="site__h">Core architecture</p>
                             <div className="site__list">
@@ -1352,20 +1397,20 @@ export function SvayamPhoneStage() {
                                 <ChevRight className="site__chev" />
                               </div>
                             </div>
-                            <p className="site__h">Enterprise focus</p>
+                            <p className="site__h">The Kaizentrix Way</p>
                             <div className="site__review">
                               <StarRow />
-                              <p>“Inventory visibility, workflow control, and smarter warehouse dispatch.”</p>
-                              <span className="site__src">KGS Product Engineering</span>
+                              <p>“We plan changes carefully, communicate progress and review results with the teams who use what we build.”</p>
+                              <span className="site__src">Kaizentrix Global Solutions</span>
                             </div>
-                            <p className="site__h">Global delivery presence</p>
+                            <p className="site__h">Bengaluru headquarters</p>
                             <div className="site__map">
                               <svg viewBox="0 0 24 24" aria-hidden="true">
                                 <path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12Z" fill="#0071e3" />
                                 <circle cx="12" cy="10" r="2.6" fill="#fff" />
                               </svg>
                             </div>
-                            <p className="site__hours">Bengaluru HQ · 13 Countries</p>
+                            <p className="site__hours">Chandra Layout · Bengaluru 560056</p>
                           </div>
                         </div>
                         <div className="safari">
@@ -1425,7 +1470,7 @@ export function SvayamPhoneStage() {
                                     <path d="m21 16-5-5-9 8.5" />
                                   </svg>
                                 </span>
-                                <span className="adm__label">Active squads</span>
+                                <span className="adm__label">Managed IT</span>
                                 <ChevRight className="adm__chev" />
                               </div>
                               <div className="adm__row">
@@ -1448,7 +1493,7 @@ export function SvayamPhoneStage() {
                                     <path d="M3.5 13.5H8l1.5 2.5h5l1.5-2.5h4.5" />
                                   </svg>
                                 </span>
-                                <span className="adm__label">PR deployments</span>
+                                <span className="adm__label">Release reviews</span>
                                 <span className="adm__badge">3</span>
                                 <ChevRight className="adm__chev" />
                               </div>
@@ -1466,7 +1511,7 @@ export function SvayamPhoneStage() {
                               <span className="adm__typed" data-text={demo.offer} />
                               <i className="caret" />
                             </div>
-                            <p className="adm__hint">Updates your live enterprise banner in seconds.</p>
+                            <p className="adm__hint">Updates your live platform announcement cleanly.</p>
                             <div className="adm__group adm__group--gap">
                               <div className="adm__row adm__row--toggle">
                                 <span className="adm__label">Publish to cluster</span>
@@ -1477,7 +1522,7 @@ export function SvayamPhoneStage() {
                               </div>
                             </div>
                             <div className="adm__publish">
-                              <span>Deploy Release</span>
+                              <span>Publish Update</span>
                               <span className="adm__published">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round">
                                   <path d="m5 12.5 4.5 4.5L19 7.5" />
@@ -1498,8 +1543,8 @@ export function SvayamPhoneStage() {
                       <div className="g">
                         <StatusBar />
                         <p className="g__logo">
-                          <span className="gw" aria-label="Search">
-                            <b>K</b><b>G</b><b>S</b><b>·</b><b>S</b><b>E</b><b>O</b>
+                          <span className="gw" aria-label="Cloud">
+                            <b>K</b><b>G</b><b>S</b><b>·</b><b>O</b><b>P</b><b>S</b>
                           </span>
                         </p>
                         <div className="g__bar">
@@ -1515,11 +1560,11 @@ export function SvayamPhoneStage() {
                           </svg>
                         </div>
                         <div className="g__meta">
-                          <span>Latency &amp; throughput index</span>
+                          <span>Cloud readiness &amp; architecture</span>
                           <span className="g__month">
-                            <b>Sprint 1</b>
-                            <b>Sprint 2</b>
-                            <b>Sprint 3</b>
+                            <b>AWS</b>
+                            <b>Azure</b>
+                            <b>GCP</b>
                           </span>
                         </div>
                         <div className="g__list">
@@ -1543,11 +1588,11 @@ export function SvayamPhoneStage() {
                                 </span>
                               </span>
                               <p className="g__title">
-                                {demo.business} · WMS &amp; Product Systems
+                                {demo.business} · Cloud &amp; Infrastructure
                               </p>
                               <p className="g__desc">
                                 <StarRow />
-                                AWS · Microsoft Azure · Google Cloud
+                                Architecture · Migration · Cost Review
                               </p>
                             </div>
                           </div>
@@ -1583,7 +1628,7 @@ export function SvayamPhoneStage() {
                             <svg viewBox="0 0 24 24" fill="currentColor">
                               <path d="M9 17.5V6.2l10-2.2v11.2a2.8 2.8 0 1 1-1.8-2.6V7.3L10.8 8.7v8.8a2.8 2.8 0 1 1-1.8-2.6v2.6Z" />
                             </svg>
-                            <span>Security Posture Engine</span>
+                            <span>Zero-Trust &amp; Posture Controls</span>
                           </span>
                           <span className="ig__sound" aria-hidden="true">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
@@ -1599,9 +1644,9 @@ export function SvayamPhoneStage() {
                           <p className="ig__raw-top">
                             <ChevLeft />
                             <span>
-                              Legacy Monolith<small>from existing stack</small>
+                              Existing Systems<small>security assessment</small>
                             </span>
-                            <em>v1.0</em>
+                            <em>Audit</em>
                           </p>
                           <div className="ig__raw-bar"><i /></div>
                         </div>
@@ -1612,7 +1657,7 @@ export function SvayamPhoneStage() {
                             <Monogram ring />
                             <span className="ig__who">
                               <b>{demo.handle}</b>
-                              <small className="ig__spon">Cloud Security &amp; Posture</small>
+                              <small className="ig__spon">Security &amp; Compliance</small>
                             </span>
                             <svg className="ig__more" viewBox="0 0 24 24" fill="currentColor">
                               <circle cx="5.5" cy="12" r="1.7" />
@@ -1624,7 +1669,7 @@ export function SvayamPhoneStage() {
 
                         <div className="ig__below">
                           <div className="ig__cta">
-                            <span>See Threats Earlier</span>
+                            <span>Assess Security</span>
                             <ChevRight />
                           </div>
                           <div className="ig__actions">
@@ -1647,7 +1692,7 @@ export function SvayamPhoneStage() {
                             </svg>
                           </div>
                           <p className="ig__text">
-                            <b>{demo.handle}</b> Unified cloud security, threat detection &amp; compliance readiness.
+                            <b>{demo.handle}</b> Threat modelling, vulnerability monitoring and SOC 2, HIPAA, GDPR &amp; ISO 27001 readiness.
                           </p>
                           <div className="ig__next">
                             <i /><b />
@@ -1689,12 +1734,12 @@ export function SvayamPhoneStage() {
                             <span className="g__site">
                               <Monogram />
                               <span>
-                                <b>KGS Talent &amp; Academy</b>
-                                <small>CWDP &amp; CSAP Pipeline · Assessed</small>
+                                <b>KGS Talent &amp; Internships</b>
+                                <small>Python · Java · Data · AI / ML · CWDP</small>
                               </span>
                             </span>
-                            <p className="g__title">Talent Acquisition · {demo.business}</p>
-                            <p className="g__desc">Pre-Screened Engineers &amp; Live Project Readiness</p>
+                            <p className="g__title">Talent-as-a-Service · {demo.business}</p>
+                            <p className="g__desc">AI/ML, Cloud, DevOps &amp; Full-Stack Specialists</p>
                             <div className="g__btns">
                               <span>
                                 <PhoneSvg />Call
@@ -1757,9 +1802,9 @@ export function SvayamPhoneStage() {
                           </p>
                           <div className="wa__m wa__m--out" data-m="1">
                             <div className="wa__bub">
-                              Check multi-cloud posture &amp; route enterprise AI models ⚡
+                              Review cloud posture &amp; route multi-step AI workflows
                               <span className="wa__meta">
-                                11:47 pm
+                                11:47 am
                                 <svg className="wa__ticks" viewBox="0 0 18 11" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
                                   <path d="m1 6 3.2 3.2L11 2" />
                                   <path d="m7.4 9.2.4.4L14.6 2" />
@@ -1779,21 +1824,21 @@ export function SvayamPhoneStage() {
                                     <text x="11.8" y="17.6" textAnchor="middle" fontSize="5.4" fontWeight="700" fill="#fff">PDF</text>
                                   </svg>
                                   <span>
-                                    <b>Cloud_Posture_Report.pdf</b>
-                                    <small>AWS · Azure · GCP Readiness</small>
+                                    <b>Architecture_Brief.pdf</b>
+                                    <small>Data, Agentic AI &amp; AIOps</small>
                                   </span>
                                 </span>
-                                Posture assessment ready! AI Gateway guardrails enabled across all models.
-                                <span className="wa__meta">11:47 pm</span>
+                                Posture assessment ready. AI Gateway routing and guardrails enabled.
+                                <span className="wa__meta">11:47 am</span>
                               </div>
                             </div>
                           </div>
 
                           <div className="wa__m wa__m--out" data-m="3">
                             <div className="wa__bub">
-                              Looks great — schedule architecture review!
+                              Great — let&apos;s book an architecture discovery session.
                               <span className="wa__meta">
-                                11:48 pm
+                                11:48 am
                                 <svg className="wa__ticks" viewBox="0 0 18 11" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round">
                                   <path d="m1 6 3.2 3.2L11 2" />
                                   <path d="m7.4 9.2.4.4L14.6 2" />
@@ -1806,15 +1851,15 @@ export function SvayamPhoneStage() {
                             <div className="wa__typing"><i /><i /><i /></div>
                             <div className="wa__m wa__m--in">
                               <div className="wa__bub">
-                                Done ✅ Consultation booked with KGS Bengaluru engineering team!
-                                <span className="wa__meta">11:48 pm</span>
+                                Request received — KGS Bengaluru engineering team notified.
+                                <span className="wa__meta">11:48 am</span>
                               </div>
                             </div>
                           </div>
                         </div>
 
                         <div className="wa__input">
-                          <span className="wa__field">Query AI Gateway</span>
+                          <span className="wa__field">Ask AI Gateway</span>
                           <span className="wa__mic">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
                               <rect x="9" y="3" width="6" height="11" rx="3" />
@@ -1840,16 +1885,16 @@ export function SvayamPhoneStage() {
                           <svg className="lk__lock" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <path d="M7 10V7.5a5 5 0 0 1 10 0V10h.5A1.5 1.5 0 0 1 19 11.5v8a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-8A1.5 1.5 0 0 1 6.5 10H7Zm2 0h6V7.5a3 3 0 0 0-6 0V10Z" />
                           </svg>
-                          <p className="lk__date">Kaizentrix Global · 11+ Years</p>
-                          <p className="lk__time">+896</p>
+                          <p className="lk__date">Kaizentrix Global · Uptime SLA</p>
+                          <p className="lk__time">99.9%</p>
                         </div>
 
                         <div className="lk__stack">
                           {[
-                            { n: 1, kind: "wa", app: "WMS Application", when: "live", title: "Inventory Visibility Active", body: "Every item tracked, smarter dispatch", ic: <WhatsAppSvg /> },
-                            { n: 2, kind: "ig", app: "AI Gateway", when: "active", title: "Unified Model Routing", body: "Guardrails, routing & usage visibility", ic: <SparkleSvg /> },
-                            { n: 3, kind: "web", app: "Cloud Posture", when: "multi-cloud", title: "AWS · Azure · GCP Assessed", body: "Cloud & security readiness active", ic: <ChevRight /> },
-                            { n: 4, kind: "sec", app: "Kaizen Defense", when: "now", title: "Threat Visibility Connected", body: "See threats earlier, secure smarter", ic: <IconSignal /> },
+                            { n: 1, kind: "wa", app: "WMS Application", when: "showcase", title: "Inventory Visibility Active", body: "Every item tracked, smarter dispatch", ic: <WhatsAppSvg /> },
+                            { n: 2, kind: "ig", app: "AI Gateway", when: "AI & AIOps", title: "Agentic AI & Routing", body: "Unified models, guardrails & cost view", ic: <SparkleSvg /> },
+                            { n: 3, kind: "web", app: "Cloud Posture", when: "AWS · Azure · GCP", title: "Cloud Readiness Assessed", body: "Architecture, migration & compliance", ic: <ChevRight /> },
+                            { n: 4, kind: "sec", app: "Kaizen Defense", when: "98% score", title: "Threat Visibility Connected", body: "See threats earlier, secure smarter", ic: <IconSignal /> },
                           ].map((item) => (
                             <div className="lk__slot" data-n={item.n} key={item.n}>
                               <div className="lk__n">
@@ -1928,10 +1973,10 @@ export function SvayamPhoneStage() {
                       </span>
                     </div>
 
-                    <div className="pop pop--layer" data-pop="colour">Visibility</div>
-                    <div className="pop pop--layer" data-pop="captions">Detection</div>
-                    <div className="pop pop--layer" data-pop="logo">Posture</div>
-                    <div className="pop pop--layer" data-pop="music">Compliance</div>
+                    <div className="pop pop--layer" data-pop="colour">Threat Model</div>
+                    <div className="pop pop--layer" data-pop="captions">Zero-Trust</div>
+                    <div className="pop pop--layer" data-pop="logo">SOC 2</div>
+                    <div className="pop pop--layer" data-pop="music">ISO 27001</div>
 
                     <div className="pop" data-pop="adlive">
                       <span className="pop__ic pop__ic--green">
@@ -1950,7 +1995,7 @@ export function SvayamPhoneStage() {
                         </svg>
                       </span>
                       <span className="pop__t">
-                        <b>CWDP &amp; CSAP Talent</b>
+                        <b>Talent &amp; Internships</b>
                         <small>Contract · C2H · Permanent hiring</small>
                       </span>
                     </div>
@@ -1960,8 +2005,8 @@ export function SvayamPhoneStage() {
                         <SparkleSvg />
                       </span>
                       <span className="pop__t">
-                        <b>AI Gateway routing</b>
-                        <small>guardrails &amp; usage visibility</small>
+                        <b>Agentic AI &amp; AIOps</b>
+                        <small>AI Gateway routing &amp; guardrails</small>
                       </span>
                     </div>
 
@@ -1973,8 +2018,8 @@ export function SvayamPhoneStage() {
                         </svg>
                       </span>
                       <span className="pop__t">
-                        <b>Consultation scheduled</b>
-                        <small>KGS Bengaluru HQ</small>
+                        <b>Discovery call requested</b>
+                        <small>Bengaluru · 560056</small>
                       </span>
                     </div>
                   </div>

@@ -250,11 +250,11 @@ export const PreloaderModal: React.FC<PreloaderModalProps> = ({
                     Digital & Technology Portal
                   </h3>
                   <p className="text-slate-300 text-xs sm:text-sm mt-1.5 leading-relaxed">
-                    Professional enterprise suite for product engineering, Cloud Posture &amp; Kaizen Defense, AI Gateway, and technical talent solutions.
+                    Software engineering, multi-cloud infrastructure, cybersecurity, Agentic AI &amp; AIOps, and technology talent solutions.
                   </p>
 
                   <div className="mt-4 space-y-1.5">
-                    {["Contract & Contract-to-Hire Staffing", "WMS, AI Gateway & Kaizen Defense", "+896 Enterprise Clients Served"].map((feat, i) => (
+                    {["Cloud, Security & Product Engineering", "Agentic AI, AIOps & AI Gateway", "80+ Projects · 99.9% Uptime SLA"].map((feat, i) => (
                       <div key={i} className="flex items-center gap-2 text-xs text-slate-400">
                         <CheckCircle2 className="w-3.5 h-3.5 text-sky-400 flex-shrink-0" />
                         <span>{feat}</span>

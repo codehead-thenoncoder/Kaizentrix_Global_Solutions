@@ -6,6 +6,15 @@ export interface ProductItem {
   features: string[];
   builtFor: string[];
   badge: string;
+  source?: "official" | "brochure";
+}
+
+export interface OfficialServiceItem {
+  id: string;
+  title: string;
+  short: string;
+  details: string;
+  highlights: string[];
 }
 
 export interface ProgramTrack {
@@ -27,41 +36,129 @@ export interface ProgramTrack {
 }
 
 export const KGS_COMPANY_INFO = {
-  name: "Kaizentrix Global Solutions Pvt. Ltd.",
+  name: "Kaizentrix Global Solutions Private Limited",
   shortName: "KGS",
-  tagline: "Continuous Innovation, Global Impact",
-  motto: "LEARN. BUILD. INNOVATE. DEPLOY.",
-  coreTriad: ["People", "Technology", "Products"],
-  experienceYears: "11+",
+  tagline: "Continuous Innovation. Global Impact.",
+  motto: "Learn · Improve · Innovate",
+  coreTriad: ["Products", "People", "Technology"],
+  experienceYears: "10+",
+  officialStory:
+    'Our name combines "Kaizen", the Japanese philosophy of continuous improvement, with "-trix", an agent who achieves. We apply that approach to cloud infrastructure, cybersecurity, AI and software delivery, improving how technology supports day-to-day business.',
+  officialTeamNote:
+    "Our architects, security engineers and AI specialists work with clients to understand their systems and business priorities. We plan changes carefully, communicate progress and review results with the teams who use what we build.",
   aboutText:
-    "As a group of companies with over 11 years of technology expertise, Kaizentrix Global Solutions, InfyStrat and StratNex collaborate with industry partners to develop customer-centric products and innovative solutions globally. Additionally, our group's capabilities also extend to Power Infrastructure and Data Center Setup through GTV Power Pvt. Ltd., across India. Driven by collaboration and continuous improvement, we evolve with customer needs to deliver lasting value through technology and engineering excellence.",
+    "Kaizentrix Global Solutions collaborates across enterprise delivery and group technology capabilities — alongside InfyStrat, StratNex and GTV Power Pvt. Ltd. for specialized infrastructure initiatives — applying continuous improvement to cloud, security, AI and software engineering.",
+  // Verified Approved Homepage Metrics from https://www.kaizentrixglobal.com/
+  officialMetrics: [
+    { label: "Projects Delivered", value: "80+" },
+    { label: "Security Score", value: "98%" },
+    { label: "Uptime SLA", value: "99.9%" },
+    { label: "Clients Served", value: "50+" },
+  ],
+  // Verified 10 Principles ("The Kaizentrix Way") — exact official order and wording
   principles: [
-    { num: 1, title: "Customer First, Always", desc: "Prioritize client success and tangible ROI in every deliverable." },
-    { num: 2, title: "Own the Outcome", desc: "Accountability from initial blueprint through production release." },
-    { num: 3, title: "Stay Curious", desc: "Relentlessly explore next-generation tech, AI, and systems architecture." },
-    { num: 4, title: "Build Trust Through Transparency", desc: "Clear communication, honest milestones, and reliable execution." },
-    { num: 5, title: "Take Initiative", desc: "Proactively solve emerging technical bottlenecks before they impact users." },
-    { num: 6, title: "Strive for Excellence", desc: "Code quality, resilient design, and world-class craft standards." },
-    { num: 7, title: "Seek Better Ways", desc: "Continuous improvement (Kaizen) applied to engineering workflows." },
-    { num: 8, title: "Make Decisions with Data", desc: "Empirical benchmarking, telemetry, and metrics-driven architecture." },
-    { num: 9, title: "Focus on Solutions", desc: "Action-oriented problem solving over bureaucratic overhead." },
-    { num: 10, title: "Repeat What Works", desc: "Standardize best practices, modular components, and reusable patterns." },
+    {
+      num: 1,
+      title: "Customer First, Always",
+      tagline: "Begin every decision with the customer in mind.",
+      desc: "Start with the customer's needs. Check that each feature, process and commitment helps the people who use it. Ask for feedback and use it to improve the result.",
+    },
+    {
+      num: 2,
+      title: "Stay Curious",
+      tagline: "Ask questions before making assumptions.",
+      desc: "Understand why a problem exists before deciding how to solve it. Ask follow-up questions, test assumptions and make time to learn from colleagues and customers.",
+    },
+    {
+      num: 3,
+      title: "Take Initiative",
+      tagline: "Notice problems and propose a next step.",
+      desc: "Raise issues early and take responsibility for moving work forward. Propose a practical next step, involve the right people and follow through on what you agree.",
+    },
+    {
+      num: 4,
+      title: "Seek Better Ways",
+      tagline: "Review how the work gets done.",
+      desc: "Review established processes instead of assuming they are still the best option. Test small changes, compare the results and keep improvements that help the team.",
+    },
+    {
+      num: 5,
+      title: "Focus on Solutions",
+      tagline: "Turn a problem into an action plan.",
+      desc: "Describe the problem clearly, discuss possible solutions and agree on the next action. Make sure the plan has an owner and a way to check progress.",
+    },
+    {
+      num: 6,
+      title: "Own the Outcome",
+      tagline: "Follow through on your commitments.",
+      desc: "Stay involved from planning through delivery. Track commitments, communicate delays and help resolve issues rather than passing them on without a clear handover.",
+    },
+    {
+      num: 7,
+      title: "Build Trust Through Transparency",
+      tagline: "Share progress, risks and uncertainties.",
+      desc: "Be clear about what is working, what is not and what is still unknown. Share risks early so colleagues and customers have time to make informed decisions.",
+    },
+    {
+      num: 8,
+      title: "Strive for Excellence",
+      tagline: "Check the details before delivery.",
+      desc: "Review work against agreed requirements before handing it over. Test what matters, invite a second look and address issues that could affect the customer.",
+    },
+    {
+      num: 9,
+      title: "Make Decisions with Data",
+      tagline: "Use evidence alongside experience.",
+      desc: "Measure the things that matter and check whether changes improve results. Use experience to interpret the evidence, and be willing to revise an assumption.",
+    },
+    {
+      num: 10,
+      title: "Repeat What Works",
+      tagline: "Document and share useful practices.",
+      desc: "When a process works well, document the steps and share them with the team. Use that shared approach consistently and review it as requirements change.",
+    },
+  ],
+  officialValues: [
+    {
+      title: "Continuous Improvement",
+      desc: "We apply Kaizen through regular reviews, feedback and small improvements to our work and delivery processes.",
+    },
+    {
+      title: "Client-First Mindset",
+      desc: "We agree on your goals before choosing an approach and review progress against the outcomes that matter to your business.",
+    },
+    {
+      title: "Practical Innovation",
+      desc: "We evaluate AI, cloud-native tools and emerging technology against the problem at hand, rather than adopting tools for their own sake.",
+    },
+    {
+      title: "Security by Design",
+      desc: "We consider access controls, resilience, compliance and zero-trust principles during design, development and operations.",
+    },
+    {
+      title: "Transparency & Trust",
+      desc: "We share progress, risks and changes in scope openly so clients can make informed decisions throughout an engagement.",
+    },
+    {
+      title: "Global Thinking, Local Execution",
+      desc: "We consider the requirements of different markets while working closely with the people responsible for local delivery.",
+    },
   ],
   groupEcosystem: [
     {
       name: "Kaizentrix Global Solutions (KGS)",
-      role: "Core Technology, Digital Products & Capability Center",
-      badge: "Parent Entity",
+      role: "Product Development, Cloud, Cybersecurity, Data & AI, and Internships",
+      badge: "Core Company",
     },
     {
       name: "InfyStrat",
-      role: "Your IT Strategic Partner",
+      role: "IT Strategic Partner (Group Brochure Collaboration)",
       badge: "Strategic Partner",
     },
     {
       name: "StratNex",
       role: "An InfyStrat Company — Enterprise Advisory",
-      badge: "Enterprise Tech",
+      badge: "Group Partner",
     },
     {
       name: "GTV Power Pvt. Ltd.",
@@ -70,93 +167,205 @@ export const KGS_COMPANY_INFO = {
     },
   ],
   contact: {
-    phone: "+91 9187980031",
+    phone: "+91 91879 80031",
     tel: "080-23143355",
+    combinedPhone: "080-23143355 / +91 91879 80031",
+    hours: "Monday to Friday, 9am to 6pm",
     email: "enquiry@kaizentrixglobal.com",
     website: "www.kaizentrixglobal.com",
-    address: "100, DC Complex, 80 Feet Rd, Nagarbhavi 1st Stage, Chandra Layout, Vijayanagar, Bengaluru, 560040",
+    address: "100 DC Complex, Chandra Layout, Vijayanagar, Bengaluru, Karnataka 560056",
     socials: {
       instagram: "https://instagram.com/KAIZENTRIX_GLOBAL_SOLUTIONS",
       linkedin: "https://linkedin.com/company/kaizentrix-global-solutions",
     },
   },
   globalPresence: [
-    { country: "India", region: "Asia", role: "Global HQ & Technology Innovation Center (Bengaluru)" },
-    { country: "United States", region: "North America", role: "Enterprise Client Solutions" },
-    { country: "Canada", region: "North America", role: "Digital Engineering Operations" },
-    { country: "Germany", region: "Europe", role: "European Delivery & Industry 4.0 Hub" },
-    { country: "UAE", region: "Middle East", role: "MENA Regional Business Operations" },
-    { country: "Egypt", region: "Middle East & Africa", role: "Regional Cloud & Support Services" },
-    { country: "South Africa", region: "Africa", role: "Enterprise IT & Financial Services" },
-    { country: "Nigeria", region: "Africa", role: "Fintech & Telecom Solutions Hub" },
-    { country: "Kenya", region: "Africa", role: "East Africa Digital Transformation" },
-    { country: "Ethiopia", region: "Africa", role: "Public Sector & Infrastructure Services" },
-    { country: "Angola", region: "Africa", role: "Energy & Telecommunications Consulting" },
-    { country: "Botswana", region: "Africa", role: "Mining & Enterprise Solutions" },
-    { country: "Australia", region: "Oceania", role: "APAC Client Engagements" },
+    { country: "India", region: "Asia", role: "Bengaluru Headquarters & Delivery Hub" },
+    { country: "United States", region: "North America", role: "Client Technology Operations" },
+    { country: "Canada", region: "North America", role: "Digital Engineering Engagements" },
+    { country: "Germany", region: "Europe", role: "European Technology Collaboration" },
+    { country: "UAE", region: "Middle East", role: "MENA Regional Presence" },
+    { country: "Egypt", region: "Middle East & Africa", role: "Regional Cloud & IT Support" },
+    { country: "South Africa", region: "Africa", role: "Enterprise IT & BFSI Engagements" },
+    { country: "Nigeria", region: "Africa", role: "Regional Telecom & Technology Services" },
+    { country: "Kenya", region: "Africa", role: "East Africa Digital Projects" },
+    { country: "Ethiopia", region: "Africa", role: "Regional Systems & Advisory" },
+    { country: "Angola", region: "Africa", role: "Infrastructure & Enterprise Consulting" },
+    { country: "Botswana", region: "Africa", role: "Industrial & Enterprise Engagements" },
+    { country: "Australia", region: "Oceania", role: "APAC Client Collaboration" },
   ],
 };
 
+// Official /services catalog from https://www.kaizentrixglobal.com/services
+export const KGS_OFFICIAL_SERVICES: OfficialServiceItem[] = [
+  {
+    id: "cloud",
+    title: "Cloud & Infrastructure",
+    short: "Plan cloud architecture, migrate applications and manage infrastructure as your business grows.",
+    details:
+      "Our certified engineers work with AWS, Azure and Google Cloud. We plan architecture, migrate workloads, build serverless applications and review cloud costs so infrastructure aligns with capacity, reliability and budget requirements.",
+    highlights: ["AWS, Azure & GCP", "Workload Migration", "Serverless Architecture", "Cloud Cost Reviews"],
+  },
+  {
+    id: "security",
+    title: "Security & Compliance",
+    short: "Assess security risks, monitor threats and put compliance requirements into practice.",
+    details:
+      "We provide threat modelling, penetration testing, zero-trust architecture and vulnerability monitoring. Our team helps organizations address requirements for SOC 2, HIPAA, GDPR and ISO 27001 with clear remediation priorities.",
+    highlights: ["Threat Modelling", "Penetration Testing", "Zero-Trust Controls", "SOC 2 · ISO 27001 · GDPR"],
+  },
+  {
+    id: "data-ai",
+    title: "Data & AI Solutions",
+    short: "Build data pipelines, predictive models and AI workflows for business tasks.",
+    details:
+      "We build data warehouses using Snowflake and BigQuery, develop predictive models and deploy custom language models and Agentic AI workflows — connecting data sources to reporting, analysis and process automation.",
+    highlights: ["Snowflake & BigQuery", "Predictive Models", "Custom LLMs", "Agentic AI & AIOps"],
+  },
+  {
+    id: "managed",
+    title: "Managed IT Services",
+    short: "24/7 proactive monitoring and support for your operations.",
+    details:
+      "Our Network Operations Centre (NOC) and Security Operations Centre (SOC) monitor systems around the clock, handling patch management and incident response while internal teams focus on product priorities.",
+    highlights: ["24/7 NOC & SOC", "Patch Management", "Incident Response", "Operational Continuity"],
+  },
+  {
+    id: "consulting",
+    title: "Business Consulting",
+    short: "Plan technology investments around business priorities.",
+    details:
+      "Through fractional CIO and CTO services, we review your technology stack, identify operational bottlenecks and develop a practical multi-year roadmap covering applications, infrastructure and operations.",
+    highlights: ["Fractional CIO / CTO", "Architecture Reviews", "Bottleneck Analysis", "Technology Roadmaps"],
+  },
+  {
+    id: "product-engineering",
+    title: "Product Development & Engineering",
+    short: "Design, build and test software from concept to launch.",
+    details:
+      "Working across discovery, UX design, architecture, development, QA testing and launch, our product managers, full-stack engineers and QA specialists build SaaS platforms, mobile applications, APIs and enterprise software.",
+    highlights: ["Discovery & UX Design", "SaaS Platforms", "Mobile & Web APIs", "QA & Release Delivery"],
+  },
+];
+
+// Official /products lineup from https://www.kaizentrixglobal.com/products
+export const KGS_OFFICIAL_PRODUCTS = [
+  {
+    name: "Conversational AI",
+    category: "AI & Engagement",
+    desc: "Language-based assistants help support teams answer customer questions and make internal knowledge easier to find.",
+  },
+  {
+    name: "Agentic AI",
+    category: "Autonomous Systems",
+    desc: "AI agents carry out multi-step tasks for teams that need to automate connected business workflows.",
+  },
+  {
+    name: "SaaS Platforms",
+    category: "Software",
+    desc: "Custom software platforms support teams serving many users across locations, designed for concurrent use.",
+  },
+  {
+    name: "Cloud Monitoring Dashboards",
+    category: "Infrastructure",
+    desc: "Operations teams can view system health across hybrid and multi-cloud environments from a single dashboard.",
+  },
+  {
+    name: "Security Assessment Tools",
+    category: "Cybersecurity",
+    desc: "Security teams can scan for vulnerabilities and audit compliance to identify risks and prioritize corrective work.",
+  },
+  {
+    name: "API & Integration Platforms",
+    category: "Connectivity",
+    desc: "Secure API gateways connect separate applications so engineering teams can exchange data and coordinate workflows.",
+  },
+  {
+    name: "Subscription Managed Packages",
+    category: "Managed Services",
+    desc: "Tiered IT management packages give businesses a structured way to arrange ongoing technology support as needs evolve.",
+  },
+  {
+    name: "Digital Training Programs",
+    category: "Consulting",
+    desc: "Technical learning modules help business teams build practical fluency in modern tools and engineering practices.",
+  },
+  {
+    name: "AIOps",
+    category: "Ops Automation",
+    desc: "Machine learning helps IT operations teams detect, diagnose and respond to system events using operational telemetry.",
+  },
+];
+
+// Active Brochure Product Showcases (from KGS Product Development brochure slide)
 export const KGS_PRODUCTS: ProductItem[] = [
   {
     id: "wms",
     name: "WMS Application",
     tagline: "Warehouse Management System",
-    description: "Digital warehouse flow from inbound to dispatch with end-to-end operational traceability.",
+    description:
+      "Digital warehouse flow from receiving through dispatch — built for inventory visibility, structured workflow control and smarter fulfillment.",
     features: [
-      "Every Item Tracked with real-time barcode/RFID scanning",
-      "Every Move Connected across multi-warehouse logistics",
-      "Full Inventory Visibility with dynamic stock replenishment alerts",
-      "Automated Workflow Control & workforce task allocation",
-      "Smarter Dispatch optimization minimizing dwell times",
+      "Every Item Tracked across receiving and storage",
+      "Every Move Connected between warehouse stages",
+      "Inventory Visibility across active bins and lots",
+      "Workflow Control for putaway, picking and packing",
+      "Smarter Dispatch readiness and handoff",
     ],
-    builtFor: ["Logistics Teams", "Supply Chain Directors", "Warehouse Operators"],
-    badge: "Enterprise Logistics",
+    builtFor: ["Logistics Teams", "Supply Chain Managers", "Warehouse Operators"],
+    badge: "Brochure Showcase · Logistics",
+    source: "brochure",
   },
   {
     id: "kaizen-defense",
     name: "Kaizen Defense",
     tagline: "Unified Cloud Security & Threat Visibility",
-    description: "Security signals from your cloud environments in one place, so teams see threats early and act on them quickly.",
+    description:
+      "Brings cloud security signals together so engineering and security teams can spot risks earlier and respond clearly.",
     features: [
-      "See Threats Earlier with 24/7 autonomous telemetry monitoring",
-      "Secure Smarter with AI-prioritized risk scoring",
-      "Unified Visibility across multi-cloud tenant surfaces",
-      "Automated Threat Detection & zero-day anomaly triggers",
-      "Continuous Security Posture compliance hardening",
+      "See Threats Earlier across connected environments",
+      "Secure Smarter with prioritized security posture views",
+      "Unified Visibility across security controls",
+      "Threat Detection and event triage workflows",
+      "Continuous Security Posture review support",
     ],
-    builtFor: ["Security Operations (SOC)", "Cloud Platform Owners", "DevSecOps Teams"],
-    badge: "Cloud Cybersecurity",
+    builtFor: ["Security Teams", "Cloud Platform Owners", "Compliance Leads"],
+    badge: "Brochure Showcase · Cybersecurity",
+    source: "brochure",
   },
   {
     id: "cloud-posture",
     name: "Cloud Posture Management & Assessment",
     tagline: "Multi-Cloud Readiness & Compliance Checks",
-    description: "Evaluate your cloud foundation across AWS, Microsoft Azure, and Google Cloud. Identify gaps and get clear actionable recommendations.",
+    description:
+      "Evaluate cloud foundations across AWS, Microsoft Azure and Google Cloud to identify architectural gaps and prioritize improvements.",
     features: [
-      "Multi-Cloud Strategy & Architecture Adoption benchmarks",
-      "Smart Cloud Assessment with automated readiness scoring",
-      "Cloud Readiness Evaluation mapped to CIS & SOC2 frameworks",
-      "Compliance & Security Readiness with evidence-backed remediation",
-      "Cost Optimization & idle workload identification",
+      "Multi-Cloud Strategy & Adoption alignment",
+      "Smart Cloud Assessment across accounts and workloads",
+      "Cloud Readiness Evaluation prior to migration",
+      "Compliance & Security Readiness recommendations",
+      "Clear next actions organized by risk and effort",
     ],
-    builtFor: ["Enterprise Architects", "Migration Leads", "Risk & Compliance Teams"],
-    badge: "Multi-Cloud Governance",
+    builtFor: ["Cloud Architects", "Migration Leads", "Risk & Compliance Teams"],
+    badge: "Brochure Showcase · Multi-Cloud",
+    source: "brochure",
   },
   {
     id: "ai-gateway",
     name: "AI Gateway",
     tagline: "One Gateway for All Your AI Needs",
-    description: "Access multiple AI models and services through a single, secure, cost-controlled enterprise platform.",
+    description:
+      "Provide teams with unified access to enterprise AI models and services behind request routing, policy guardrails and usage visibility.",
     features: [
-      "One Gateway for AI with unified REST/gRPC API integration",
-      "Unified Model Access across OpenAI, Anthropic, Gemini & Open Source",
-      "Smart Request Routing based on latency, model capability & cost",
-      "Security & Guardrails with PII redaction and policy enforcement",
-      "Usage & Cost Visibility with granular token analytics & quota caps",
+      "One Gateway for AI across internal applications",
+      "Unified Model Access for engineering teams",
+      "Smart Request Routing across model providers",
+      "Security & Guardrails around data and prompts",
+      "Usage & Cost Visibility per team and workload",
     ],
-    builtFor: ["AI Engineers", "Product Engineering Teams", "Enterprise CTOs"],
-    badge: "Generative AI Platform",
+    builtFor: ["AI Engineers", "Product Teams", "Technology Leaders"],
+    badge: "Brochure Showcase · Generative AI",
+    source: "brochure",
   },
 ];
 
@@ -168,33 +377,33 @@ export const KGS_PROGRAMS: ProgramTrack[] = [
     duration: "6 Months",
     badge: "Structured Development Pathway",
     type: "Customer Projects Track",
-    subtitle: "A stronger technical foundation and live commercial project experience.",
+    subtitle: "Technical capability building through applied execution and mentor-guided project delivery.",
     pillars: [
       {
         title: "Technical Capability Building",
-        description: "Develop role-specific technical skills, modern design patterns, and industry-aligned competencies from ground up.",
+        description: "Develop role-specific technical skills across software engineering, cloud basics and structured coding practices.",
       },
       {
         title: "Applied Execution",
-        description: "Apply skills through practical weekly sprint assignments, code reviews, and real-world implementation challenges.",
+        description: "Apply concepts through practical assignments, code reviews and collaborative team workflows.",
       },
       {
         title: "End-to-End Project Delivery",
-        description: "Build, test, containerize, and deploy full commercial projects ready for client review and production release.",
+        description: "Build, test and document complete project implementations with mentor guidance.",
       },
     ],
     domainsOrModules: [
       {
         title: "Full-Stack Development",
-        items: ["Python Full Stack (Django, FastAPI, React)", "Java Full Stack (Spring Boot, Microservices, React/Next)"],
+        items: ["Python Full Stack (Django / Flask, REST APIs, Databases)", "Java Full Stack (Spring Boot, REST APIs, Databases)"],
       },
       {
         title: "AI / ML Engineering",
-        items: ["AI/ML Fundamentals & Math", "Deep Learning & NLP", "Transformers & LLMs", "Generative AI & Agent Workflows"],
+        items: ["Machine Learning Fundamentals", "Deep Learning & NLP", "Transformers & LLMs", "Generative AI Workflows"],
       },
       {
         title: "Data Engineering",
-        items: ["Data Processing & ETL Pipelines", "Database Management & SQL", "Database Querying & Optimization", "Business Intelligence (BI) & Dashboards"],
+        items: ["Data Processing & ETL Pipelines", "SQL & Relational Modeling", "Apache Spark Concepts", "Cloud Data Foundations (AWS / Azure / GCP)"],
       },
     ],
   },
@@ -205,19 +414,19 @@ export const KGS_PROGRAMS: ProgramTrack[] = [
     duration: "1 Month",
     badge: "Intensive Career Accelerator",
     type: "In-House Projects Track",
-    subtitle: "Stronger career positioning and accelerated job readiness for ambitious engineers.",
+    subtitle: "Focused career preparation and practical project refinement alongside technology mentors.",
     pillars: [
       {
-        title: "Advanced Industry Alignment",
-        description: "Refine existing developer skills against real-world technical expectations and target-role enterprise requirements.",
+        title: "Industry Alignment",
+        description: "Align existing technical foundations with engineering team expectations and delivery workflows.",
       },
       {
-        title: "High-Impact Project Execution",
-        description: "Apply skills to a focused, high-throughput industry project and demonstrate practical engineering problem-solving.",
+        title: "Focused Project Execution",
+        description: "Work through a scoped technical assignment that demonstrates clear architecture and clean code.",
       },
       {
-        title: "Career Acceleration & Professional Readiness",
-        description: "Strengthen technical portfolio, mock interview performance, system design communication, and professional positioning.",
+        title: "Career Readiness",
+        description: "Strengthen project walkthroughs, technical communication and interview readiness.",
       },
     ],
     domainsOrModules: [
@@ -225,10 +434,10 @@ export const KGS_PROGRAMS: ProgramTrack[] = [
         title: "Core Accelerator Modules",
         items: [
           "Agile Project Management & Blueprint Design",
-          "Secure & Scalable Software Architecture",
-          "Professional Coding Standards & QA Automation",
-          "Cloud, DevOps & Live System Reliability",
-          "Client Collaboration & Release Management",
+          "Secure Software Architecture Principles",
+          "Coding Standards & Testing Practices",
+          "Cloud, DevOps & Operational Reliability",
+          "Team Collaboration & Release Documentation",
         ],
       },
     ],
@@ -236,12 +445,12 @@ export const KGS_PROGRAMS: ProgramTrack[] = [
 ];
 
 export const KGS_PROGRESSION_LIFECYCLE = [
-  { step: 1, name: "Onboard as Intern", description: "Structured orientation, cohort matching, and tooling setup." },
-  { step: 2, name: "Role-based Training & Upskilling", description: "Deep-dive curriculum led by senior industry engineers." },
-  { step: 3, name: "Project Work & Real Exposure", description: "Hands-on participation in live customer or in-house sprint cycles." },
-  { step: 4, name: "Assessment & Industry Readiness", description: "System design evaluations, code audits, and behavioral reviews." },
-  { step: 5, name: "Certification Support", description: "Verified credential issuance and portfolio showcase verification." },
-  { step: 6, name: "Industry-Ready Professional", description: "Deployment into client partner networks or KGS engineering rosters." },
+  { step: 1, name: "Onboard as Intern", description: "Structured orientation, track alignment and development environment setup." },
+  { step: 2, name: "Role-based Training & Upskilling", description: "Core technical foundations guided by experienced practitioners." },
+  { step: 3, name: "Project Work & Real Exposure", description: "Practical implementation on customer or internal technology assignments." },
+  { step: 4, name: "Assessment & Industry Readiness", description: "Code reviews, technical feedback and project walkthroughs." },
+  { step: 5, name: "Certification Support", description: "Completion credentials and portfolio documentation support." },
+  { step: 6, name: "Industry-Ready Professional", description: "Prepared to discuss architecture and project outcomes in technical roles." },
 ];
 
 export const KGS_TALENT_MODELS = [
@@ -249,22 +458,52 @@ export const KGS_TALENT_MODELS = [
     id: "contract",
     title: "Contract Employment",
     tagline: "On Customer Assignments Under KGS Payroll",
-    description: "Work directly on high-impact customer assignments while fully employed under KGS payroll with full benefits, governance, and support.",
-    benefits: ["Compliant payroll & insurance", "Dedicated technical mentor", "Smooth transition between engagements"],
+    description:
+      "Add experienced technology professionals to active customer assignments while employed under KGS payroll and governance.",
+    benefits: ["Managed payroll & compliance", "Dedicated delivery coordination", "Flexible assignment duration"],
   },
   {
     id: "contract-to-hire",
     title: "Contract-to-Hire",
-    tagline: "Pathway to Permanent Client Employment",
-    description: "Start on a structured contract engagement with pre-agreed evaluation milestones to transition seamlessly to permanent customer payroll.",
-    benefits: ["De-risked mutual evaluation", "Continuous performance feedback", "Direct client sponsorship"],
+    tagline: "Pathway to Permanent Customer Employment",
+    description:
+      "Start on a contract engagement with the option to transition smoothly into permanent customer employment.",
+    benefits: ["Practical mutual evaluation", "Structured onboarding support", "Smooth permanent transition option"],
   },
   {
     id: "permanent",
     title: "Permanent Hiring & Referrals",
-    tagline: "Direct Access to Enterprise Roles",
-    description: "Access curated full-time positions across our prestigious network of enterprise customers through targeted referrals and direct placement.",
-    benefits: ["Pre-screened verified openings", "Fast-tracked interview loops", "Negotiation & onboarding guidance"],
+    tagline: "Direct Hiring & Candidate Matching",
+    description:
+      "Match pre-screened candidates to permanent technical roles across software, cloud, cybersecurity and data engineering.",
+    benefits: ["Skill-aligned screening", "Structured technical interviews", "Clear role & working-arrangement fit"],
+  },
+];
+
+export const KGS_TALENT_ROLES = [
+  {
+    title: "AI & ML Engineers",
+    desc: "Build and deploy custom LLMs, agentic workflows and predictive models tailored to business requirements.",
+  },
+  {
+    title: "Cloud & DevOps Engineers",
+    desc: "AWS, Azure and GCP specialists who architect, automate and manage cloud infrastructure.",
+  },
+  {
+    title: "Cybersecurity Experts",
+    desc: "Penetration testers, compliance specialists and SOC analysts helping protect digital assets.",
+  },
+  {
+    title: "Full-Stack Developers",
+    desc: "Frontend and backend engineers proficient in React, Node.js, Python, Java and modern SaaS platforms.",
+  },
+  {
+    title: "Data Engineers & Analysts",
+    desc: "Build data pipelines, organize warehouse data and create dashboards for reporting and analysis.",
+  },
+  {
+    title: "IT Support & NOC Staff",
+    desc: "Operations professionals monitoring systems, troubleshooting incidents and supporting uptime.",
   },
 ];
 
@@ -301,42 +540,42 @@ export const KGS_INDUSTRIES = [
     id: "bfsi",
     name: "Banking, Financial Services & Insurance (BFSI)",
     icon: "Landmark",
-    summary: "Secure digital banking channels, transaction routing, and compliance posture management.",
+    summary: "Secure digital banking channels, application modernization and compliance control alignment.",
   },
   {
     id: "telecom",
     name: "Telecommunications & Media",
     icon: "RadioTower",
-    summary: "High-throughput streaming, billing systems, subscriber portals, and infrastructure automation.",
+    summary: "Service portals, API integrations, cloud monitoring and operational infrastructure support.",
   },
   {
     id: "retail",
     name: "Retail & Distribution",
     icon: "ShoppingCart",
-    summary: "Omnichannel inventory synchronization, smart dispatch, and supply chain tracking.",
+    summary: "Inventory visibility, warehouse dispatch workflows and multi-location software systems.",
   },
   {
     id: "logistics",
     name: "Logistics, Travel & Hospitality",
     icon: "PlaneTakeoff",
-    summary: "Warehouse management systems, real-time freight monitoring, and booking engines.",
+    summary: "WMS Application workflows, receiving-to-dispatch tracking and system integrations.",
   },
   {
     id: "manufacturing",
     name: "Mining & Manufacturing",
     icon: "Factory",
-    summary: "Industrial IoT integration, predictive maintenance, and operational process control.",
+    summary: "Operational data pipelines, reporting dashboards and reliable core applications.",
   },
   {
     id: "energy",
     name: "Energy, Oil & Gas",
     icon: "Flame",
-    summary: "Grid monitoring, field asset tracking, and safety compliance platforms.",
+    summary: "Infrastructure monitoring, compliance readiness and group power infrastructure alignment.",
   },
   {
     id: "government",
     name: "Government & Public Services",
     icon: "Building2",
-    summary: "Citizen identity infrastructure, digital governance portals, and public registry modernization.",
+    summary: "Digital service platforms, data engineering and security-by-design architecture.",
   },
 ];

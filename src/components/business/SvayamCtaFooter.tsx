@@ -55,23 +55,23 @@ export function SvayamCtaFooter() {
         <div className="cta__light" aria-hidden="true" />
         <div className="wrap cta__inner">
           <p className="t-eyebrow" data-reveal="true">
-            Project &amp; Engineering Proposal
+            Discuss Your Needs
           </p>
           <h2 className="cta__title t-hero">
             <span className="cta__line">
-              <span className="t-muted">Let’s build</span>
+              <span className="t-muted">Technology that moves</span>
             </span>
             <span className="cta__line">
-              <span>your system.</span>
+              <span>businesses forward.</span>
             </span>
           </h2>
           <p className="t-intro cta__lede" data-reveal="true">
-            Send us your <strong>technical scope or requirement</strong>. Connect with KGS on software engineering, Cloud Posture, Kaizen Defense, AI Gateway, or talent solutions.
+            Talk to our team about <strong>product development, cloud, security, AI or staffing</strong>. We will help you evaluate the practical next steps.
           </p>
           <div className="cta__actions" data-reveal="true">
             <Link className="btn btn--lg btn--light" href="/business/contact">
               <FileText className="w-5 h-5" />
-              Request SOW Proposal
+              Discuss Your Requirements
             </Link>
             <a
               className="btn btn--lg btn--glass"
@@ -107,15 +107,16 @@ export function SvayamCtaFooter() {
             </div>
 
             <nav className="footer__col" aria-label="Enterprise Suite">
-              <p className="footer__h">Enterprise</p>
-              <Link href="/business/services">Services &amp; Solutions</Link>
-              <Link href="/business/talent">Talent &amp; Squads</Link>
+              <p className="footer__h">Capabilities</p>
+              <Link href="/business/services">Services &amp; Products</Link>
+              <Link href="/business/talent">Talent &amp; Internships</Link>
               <Link href="/business/industries">Industries</Link>
-              <Link href="/business/case-studies">Case Studies</Link>
+              <Link href="/business/case-studies">Capability Briefs</Link>
+              <Link href="/business/about">About KGS</Link>
             </nav>
 
             <div className="footer__col">
-              <p className="footer__h">Advisory</p>
+              <p className="footer__h">Connect</p>
               <a href={`mailto:${brand.email}`}>
                 Email<span>{brand.email}</span>
               </a>
@@ -126,24 +127,27 @@ export function SvayamCtaFooter() {
               >
                 WhatsApp<span>{brand.whatsapp.display}</span>
               </a>
+              <a href="tel:08023143355">
+                Telephone<span>{brand.tel}</span>
+              </a>
             </div>
 
             <div className="footer__col">
-              <p className="footer__h">Headquarters</p>
-              <p>{brand.city}</p>
+              <p className="footer__h">Bengaluru Office</p>
+              <p>{brand.address}</p>
               <button
                 type="button"
                 className="footer__cta"
                 data-contact="true"
               >
-                Request proposal
+                Book Consultation
               </button>
             </div>
           </div>
 
           <div className="footer__legal">
-            <span>© 2026 Kaizentrix Global Solutions Pvt. Ltd. All rights reserved.</span>
-            <span>Enterprise Digital Engineering &amp; Talent · Bengaluru</span>
+            <span>© 2026 {brand.fullName}. All rights reserved.</span>
+            <span>Products · People · Technology</span>
           </div>
         </div>
 

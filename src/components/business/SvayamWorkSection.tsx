@@ -153,15 +153,15 @@ export function SvayamWorkSection() {
         <header className="work__head">
           <div>
             <p className="t-eyebrow" data-reveal="true">
-              Our work
+              Products &amp; Capabilities
             </p>
             <h2 className="t-headline work__title" id="work-title" data-split="true">
-              Platforms that perform.
+              Technology in practice.
             </h2>
           </div>
           <p className="work__lede" data-reveal="true">
-            Real enterprise architectures for global organizations.{" "}
-            <strong>Open any deployment</strong> to review impact.
+            Explore active product platforms and core delivery practices.{" "}
+            <strong>Select any offering</strong> to review details.
           </p>
         </header>
 
@@ -169,7 +169,7 @@ export function SvayamWorkSection() {
         <Link
           className="wk wk--featured"
           href={featuredWork.href}
-          aria-label={`${featuredWork.name}: explore case study`}
+          aria-label={`${featuredWork.name}: explore product overview`}
           data-reveal="true"
         >
           <div
@@ -207,7 +207,7 @@ export function SvayamWorkSection() {
               <p className="wk__kind">{featuredWork.kind}</p>
             </div>
             <span className="wk__visit wk__visit--btn">
-              Review Case Study
+              Explore Capabilities
               <VisitArrow />
             </span>
           </div>
@@ -252,28 +252,28 @@ export function SvayamWorkSection() {
                       </div>
                       <div className="rounded-xl p-[6%] text-white bg-gradient-to-br from-slate-900 to-slate-800">
                         <p className="text-[8px] uppercase tracking-wider text-sky-400 font-bold">
-                          Production Deployment
+                          Capability Focus
                         </p>
                         <h4 className="text-[14px] font-bold mt-1 leading-tight">
                           {item.subtitle}
                         </h4>
                         <div className="mt-3 flex gap-2">
                           <span className="px-2.5 py-1 rounded-full bg-white text-slate-950 text-[8px] font-bold">
-                            Live Telemetry
+                            Review Scope
                           </span>
                           <span className="px-2.5 py-1 rounded-full bg-white/15 text-white text-[8px]">
-                            Active Readiness
+                            The Kaizentrix Way
                           </span>
                         </div>
                       </div>
                       <div className="grid grid-cols-2 gap-2">
                         <div className="p-2.5 rounded-lg bg-slate-50 border border-black/5">
-                          <span className="text-[8px] text-slate-500 block">Availability</span>
+                          <span className="text-[8px] text-slate-500 block">Environments</span>
                           <strong className="text-[12px] font-bold text-slate-900">AWS · Azure · GCP</strong>
                         </div>
                         <div className="p-2.5 rounded-lg bg-slate-50 border border-black/5">
-                          <span className="text-[8px] text-slate-500 block">Compliance</span>
-                          <strong className="text-[12px] font-bold text-[#36690b]">Security Ready</strong>
+                          <span className="text-[8px] text-slate-500 block">Standards</span>
+                          <strong className="text-[12px] font-bold text-[#36690b]">Security by Design</strong>
                         </div>
                       </div>
                       <div className="p-2.5 rounded-lg bg-slate-50 border border-black/5 space-y-1.5">

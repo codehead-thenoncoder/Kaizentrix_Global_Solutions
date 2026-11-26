@@ -70,12 +70,12 @@ export function SvayamContactSheet() {
           </svg>
         </button>
 
-        <p className="sheet__eyebrow">Enterprise Advisory Desk</p>
+        <p className="sheet__eyebrow">Kaizentrix Advisory Desk</p>
         <h2 className="sheet__title" id="sheet-title">
-          Request a <strong>Project Proposal</strong>.
+          Discuss your <strong>Requirements</strong>.
         </h2>
         <p className="sheet__sub">
-          We’ll review your software, cloud posture, cybersecurity, AI Gateway, or staffing scope and follow up promptly.
+          Talk to our team about product development, cloud infrastructure, cybersecurity, AI solutions or staffing.
         </p>
 
         <div className="sheet__options">
@@ -88,8 +88,8 @@ export function SvayamContactSheet() {
               <FileText className="w-5 h-5" />
             </span>
             <span className="sheet__text">
-              <strong>Build RFP / SOW Online</strong>
-              <span>Submit technical brief & timeline</span>
+              <strong>Submit Enquiry Online</strong>
+              <span>Share technical scope or staffing needs</span>
             </span>
             <span className="sheet__arrow" aria-hidden="true" />
           </Link>

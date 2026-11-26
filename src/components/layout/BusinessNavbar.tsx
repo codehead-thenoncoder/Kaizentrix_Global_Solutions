@@ -26,11 +26,11 @@ export const BusinessNavbar = () => {
   }, [isHome]);
 
   const links = [
-    ...(isHome ? [{ label: "How it works", href: "#how" }] : [{ label: "Overview", href: "/business" }]),
+    ...(isHome ? [{ label: "Capabilities", href: "#how" }] : [{ label: "Overview", href: "/business" }]),
     { label: "Services", href: "/business/services" },
     { label: "Talent", href: "/business/talent" },
     { label: "Industries", href: "/business/industries" },
-    { label: "Case Studies", href: "/business/case-studies" },
+    { label: "About", href: "/business/about" },
   ];
 
   return (
@@ -82,13 +82,13 @@ export const BusinessNavbar = () => {
             {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
 
-          {/* Primary Pill CTA -> Opens SOW Modal */}
+          {/* Primary Pill CTA -> Opens Consultation Modal */}
           <button
             type="button"
             className="svayam-nav__cta"
             data-contact="true"
           >
-            Get Proposal
+            Book Consultation
           </button>
         </div>
 
@@ -119,7 +119,7 @@ export const BusinessNavbar = () => {
               onClick={() => setMobileOpen(false)}
               className="px-4 py-2.5 rounded-xl text-sm font-semibold text-sky-400 hover:bg-white/10 transition-colors"
             >
-              SOW Proposal Builder &rarr;
+              Discuss Requirements &rarr;
             </Link>
           </div>
         )}

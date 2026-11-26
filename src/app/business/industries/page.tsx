@@ -2,83 +2,64 @@
 
 import React from "react";
 import Link from "next/link";
-import { KGS_INDUSTRIES, KGS_VERIFIED_CLIENTS } from "@/lib/kgsData";
-import {
-  Landmark,
-  RadioTower,
-  ShoppingCart,
-  PlaneTakeoff,
-  Factory,
-  Flame,
-  Building2,
-  CheckCircle2,
-  ArrowRight,
-  ShieldCheck,
-  Zap,
-  Globe2,
-  Server,
-  Lock,
-} from "lucide-react";
+import { KGS_VERIFIED_CLIENTS } from "@/lib/kgsData";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 
 export default function BusinessIndustriesPage() {
-  const iconMap: Record<string, any> = {
-    Landmark,
-    RadioTower,
-    ShoppingCart,
-    PlaneTakeoff,
-    Factory,
-    Flame,
-    Building2,
-  };
-
   const sectorDeepDives = [
     {
       name: "Banking, FinServ & Insurance",
-      metric: "Core Focus Sector",
+      metric: "BFSI Focus",
       clients: "Standard Bank, Nedbank Group, W1TTY, Old Mutual, Liberty, STANLIB",
       framework: "Software Engineering · Cloud Posture · Kaizen Defense",
-      description: "Digital engineering, resilient cloud governance, and unified security posture tailored to high-trust banking, financial services, and insurance environments.",
-      tech: "Software Engineering, Cloud & DevOps, Kaizen Defense",
+      description:
+        "Digital engineering, resilient cloud governance and security posture aligned with banking, financial services and insurance environments.",
+      tech: "Software Engineering · Cloud & DevOps",
     },
     {
       name: "Telecommunications & Media",
-      metric: "Carrier & Digital",
+      metric: "Telecom & Media",
       clients: "MTN, AirtelTigo, Ooredoo, Media City Qatar, SALAM Technology",
       framework: "Data Engineering · AI/ML · Multi-Cloud Infrastructure",
-      description: "High-scale digital platforms, automated data pipelines, and resilient cloud infrastructure supporting telecom networks and media operations.",
-      tech: "Data Engineering, Multi-Cloud AWS/Azure/GCP, IT Infrastructure",
+      description:
+        "Digital platforms, automated data pipelines and multi-cloud infrastructure operations supporting communications and media workloads.",
+      tech: "Data Engineering · AWS, Azure & GCP",
     },
     {
       name: "Retail, Distribution & Logistics",
       metric: "WMS Application",
-      clients: "Enterprise Retail, Supply Chain & Logistics Operators",
+      clients: "Supply Chain, Warehouse & Distribution Teams",
       framework: "Inventory Visibility · Workflow Control · Smarter Dispatch",
-      description: "Built around KGS WMS Application so every item is tracked and every movement connected across receiving, storage, fulfillment, and dispatch.",
-      tech: "WMS Application, Workflow Control, Analytics & ERP Integration",
+      description:
+        "Supported by KGS WMS Application so every item is tracked and movements stay connected across receiving, storage and dispatch.",
+      tech: "WMS Application · Workflow Control",
     },
     {
       name: "Government & Public Services",
-      metric: "Identity & Security",
-      clients: "MOSIP, Sequence Cyber, Public Digital Initiatives",
+      metric: "Security & Advisory",
+      clients: "MOSIP, Sequence Cyber",
       framework: "Compliance Readiness · Security Posture · IT Consulting",
-      description: "Structured IT consulting, compliance-ready cloud posture assessment, and cybersecurity capabilities for public-scale digital initiatives.",
-      tech: "Cloud Posture Assessment, Kaizen Defense, IT Consulting",
+      description:
+        "Technology advisory, security assessment and system architecture designed around compliance, auditability and access controls.",
+      tech: "Security Assessment · IT Consulting",
     },
     {
-      name: "Life Sciences, Mining & Energy",
-      metric: "Data & AI Gateway",
+      name: "Healthcare, Mining & Energy",
+      metric: "Data & AI Solutions",
       clients: "Syngene, American Hospital Clinics, RMS, Mind Stream",
       framework: "AI Gateway · Data Engineering · Product Development",
-      description: "Controlled enterprise AI access via AI Gateway alongside resilient data engineering and sector-specific software solutions.",
-      tech: "AI Gateway, Data Engineering, Software Product Development",
+      description:
+        "Guided AI workflows via AI Gateway alongside structured data warehouses, reporting pipelines and application support.",
+      tech: "AI Gateway · Data Engineering",
     },
     {
       name: "Power Infra & Data Centers",
-      metric: "GTV Power Ecosystem",
-      clients: "GTV Power Pvt. Ltd. (Group Partner · Across India)",
+      metric: "Group Ecosystem",
+      clients: "GTV Power Pvt. Ltd. (Group Partner · India)",
       framework: "Power Infrastructure · Data Center Setup · IT Infrastructure",
-      description: "Through our group company GTV Power Pvt. Ltd., we extend capabilities into power infrastructure and data center setup across India alongside enterprise IT management.",
-      tech: "Power Infrastructure, Data Center Setup, IT Infra Management",
+      description:
+        "Through our group partner GTV Power Pvt. Ltd., group capabilities extend to power infrastructure and data center setup across India alongside IT infrastructure services.",
+      tech: "Power Infrastructure · Data Center Setup",
     },
   ];
 
@@ -87,28 +68,29 @@ export default function BusinessIndustriesPage() {
       {/* 1. HERO HEADER */}
       <div className="max-w-4xl mx-auto text-center space-y-4">
         <span className="text-xs font-mono uppercase tracking-widest text-[#72C02C] font-bold px-3 py-1 rounded-full bg-[#72C02C]/10 border border-[#72C02C]/30 inline-block">
-          INDUSTRIES WE SERVE · +896 CLIENTS
+          INDUSTRIES WE SERVE · BROCHURE PORTFOLIO
         </span>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
-          Engineering &amp; Technology Solutions Across <span className="text-sky-400">7 Core Industries</span>
+          Technology Solutions Across{" "}
+          <span className="text-sky-400">7 Core Industries</span>
         </h1>
         <p className="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
-          From Banking, FinServ and Telecom to Logistics, Retail, Energy and Public Services, KGS partners with global organizations across 13 countries to deliver durable software, cloud, AI, security, and talent solutions.
+          From Banking and Telecommunications to Logistics, Retail, Energy and Public Services, KGS supports software, cloud, cybersecurity, data and talent initiatives.
         </p>
 
         <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/business/contact"
-            className="px-6 py-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-blue-500/20 transition-all hover:scale-105 active:scale-95 flex items-center gap-2"
+            className="px-6 py-3 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-semibold text-xs uppercase tracking-wider shadow-lg transition-all flex items-center gap-2"
           >
-            <span>Request Proposal</span>
+            <span>Discuss Your Sector</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
             href="/business/case-studies"
-            className="px-6 py-3 rounded-full bg-white/10 hover:bg-white/15 text-white font-semibold text-xs border border-white/15 backdrop-blur-md transition-all"
+            className="px-6 py-3 rounded-full bg-white/10 hover:bg-white/15 text-white font-semibold text-xs border border-white/15 transition-all"
           >
-            Explore Solution Blueprints
+            Explore Solution Showcases
           </Link>
         </div>
       </div>
@@ -123,7 +105,7 @@ export default function BusinessIndustriesPage() {
             Industry Verticals &amp; Solution Focus
           </h2>
           <p className="text-sm text-slate-400 mt-1">
-            Real enterprise capabilities mapped across KGS’s verified client sectors and active products.
+            Domain capabilities mapped across sectors highlighted in official KGS company materials.
           </p>
         </div>
 
@@ -147,18 +129,22 @@ export default function BusinessIndustriesPage() {
 
                 <div className="mt-4 space-y-2 text-xs">
                   <div>
-                    <span className="text-slate-400 block font-semibold text-[11px]">Verified Clients &amp; Ecosystem:</span>
+                    <span className="text-slate-400 block font-semibold text-[11px]">
+                      Brochure Clients &amp; Context:
+                    </span>
                     <span className="text-slate-200">{domain.clients}</span>
                   </div>
                   <div>
-                    <span className="text-slate-400 block font-semibold text-[11px]">Key Capabilities:</span>
+                    <span className="text-slate-400 block font-semibold text-[11px]">
+                      Key Capabilities:
+                    </span>
                     <span className="text-sky-300 font-mono text-[11px]">{domain.framework}</span>
                   </div>
                 </div>
               </div>
 
               <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-                <span className="text-[11px] text-slate-400 font-mono">{domain.tech.split(",")[0]}</span>
+                <span className="text-[11px] text-slate-400 font-mono">{domain.tech}</span>
                 <Link
                   href="/business/contact"
                   className="text-xs text-sky-400 hover:text-sky-300 font-bold flex items-center gap-1"
@@ -172,26 +158,26 @@ export default function BusinessIndustriesPage() {
         </div>
       </div>
 
-      {/* 3. VERIFIED GLOBAL ENTERPRISE CLIENTS ROSTER */}
+      {/* 3. CLIENTS REFERENCED IN OFFICIAL KGS BROCHURE */}
       <div className="space-y-6 pt-4 border-t border-white/10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <span className="text-xs font-mono uppercase tracking-widest text-[#72C02C] font-bold">
-              VERIFIED PORTFOLIO
+              BROCHURE CLIENT ROSTER
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-white mt-1">
-              Trusted by Leading Global Enterprises
+              Organizations &amp; Ecosystem Partners
             </h2>
             <p className="text-sm text-slate-400 mt-1">
-              Enterprises that rely on KGS for digital engineering, mission-critical infrastructure, and elite squads.
+              Clients and sector partners featured across Kaizentrix company credentials.
             </p>
           </div>
 
           <Link
-            href="/business/case-studies"
+            href="/business/services"
             className="text-xs font-bold text-sky-400 hover:text-sky-300 flex items-center gap-1 shrink-0"
           >
-            <span>Explore In-Depth Case Studies &rarr;</span>
+            <span>Explore Services &amp; Products &rarr;</span>
           </Link>
         </div>
 
@@ -213,25 +199,26 @@ export default function BusinessIndustriesPage() {
         </div>
       </div>
 
-      {/* 4. GTV POWER & DATA CENTER ECOSYSTEM CALLOUT */}
+      {/* 4. GTV POWER & GROUP ECOSYSTEM CALLOUT */}
       <div className="p-8 rounded-3xl bg-gradient-to-r from-amber-950/30 via-slate-900 to-slate-950 border border-amber-500/20 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div className="space-y-2 max-w-2xl">
           <span className="text-xs font-mono uppercase tracking-widest text-amber-400 font-bold">
             GROUP ECOSYSTEM CAPABILITY
           </span>
           <h3 className="text-xl sm:text-2xl font-bold text-white">
-            Data Center Setup & Power Infrastructure across India
+            Power Infrastructure &amp; Data Center Setup Across India
           </h3>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Through our group company <strong>GTV Power Pvt. Ltd.</strong>, we extend our enterprise capabilities beyond software to physical high-voltage electrical infrastructure, industrial substations, and Tier-3/4 data center facilities nationwide.
+            Alongside software, cloud and AI solutions, group partner{" "}
+            <strong>GTV Power Pvt. Ltd.</strong> extends capabilities into power infrastructure and data center setup across India.
           </p>
         </div>
 
         <Link
           href="/business/contact"
-          className="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider shadow-lg shadow-amber-500/20 transition-all shrink-0 self-start md:self-auto"
+          className="px-6 py-3 rounded-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-xs uppercase tracking-wider shadow-lg transition-all shrink-0 self-start md:self-auto"
         >
-          Inquire Infrastructure &rarr;
+          Discuss Infrastructure &rarr;
         </Link>
       </div>
     </div>

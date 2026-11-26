@@ -170,11 +170,11 @@ function StoryCinemaModal({
           <p>{story.quote}</p>
           <div className="pt-2">
             <Link
-              href="/business/case-studies"
+              href="/business/services"
               onClick={handleClose}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-slate-950 font-semibold text-xs hover:bg-slate-100 transition-colors"
             >
-              Read full case study &rarr;
+              Explore Services &amp; Capabilities &rarr;
             </Link>
           </div>
         </div>
@@ -416,7 +416,7 @@ export function SvayamStoriesDeck() {
       if (travel > 6 && !stage.hasPointerCapture(activePtr)) {
         try {
           stage.setPointerCapture(activePtr);
-        } catch {}
+        } catch { }
       }
       const now = performance.now();
       const stepX = e.clientX - lastX;
@@ -504,16 +504,16 @@ export function SvayamStoriesDeck() {
       data-theme="light"
       data-bg="rgba(255,255,255,1)"
       ref={sectionRef}
-      aria-label="Client stories"
+      aria-label="Practice briefings"
     >
       <div className="wrap">
         <header className="shead">
           <div className="shead__copy">
-            <p className="t-eyebrow" data-reveal="true">Client outcomes</p>
-            <h2 className="t-headline" data-split="true">Hear it from them.</h2>
+            <p className="t-eyebrow" data-reveal="true">Practice Briefs</p>
+            <h2 className="t-headline" data-split="true">Built for real operations.</h2>
           </div>
           <p className="t-intro stories__lede" data-reveal="true">
-            Real enterprise leaders. <strong>In their own words.</strong>
+            Five interconnected practices. <strong>Open any practice</strong> to review scope.
           </p>
         </header>
       </div>
@@ -523,7 +523,7 @@ export function SvayamStoriesDeck() {
         ref={stageRef}
         role="group"
         aria-roledescription="carousel"
-        aria-label="Enterprise case briefs"
+        aria-label="KGS practice briefings"
       >
         <canvas
           className="stories__ambient"

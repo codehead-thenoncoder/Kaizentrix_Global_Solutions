@@ -28,8 +28,8 @@ export default function BusinessLayout({
       {!isBusinessHome && (
         <footer className="border-t border-slate-900 bg-slate-950/80 py-6 text-center text-xs text-slate-500">
           <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-            <span>KGS Enterprise Business Suite &bull; Digital &amp; Technology Solutions</span>
-            <span>Enterprise Support Desk: enquiry@kaizentrixglobal.com &bull; +91 9187980031</span>
+            <span>Kaizentrix Global Solutions Private Limited &bull; Products · People · Technology</span>
+            <span>enquiry@kaizentrixglobal.com &bull; 080-23143355 / +91 91879 80031</span>
           </div>
         </footer>
       )}
