@@ -1,160 +1,198 @@
 "use client";
 
-import React, { useLayoutEffect, useRef } from "react";
+import React from "react";
 import Link from "next/link";
-import gsap from "gsap";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { ArrowRight, Globe, Instagram, Linkedin, MessageCircle } from "lucide-react";
 import { KGS_SVAYAM_DATA } from "./svayamBusinessData";
-import { ensureGsapPlugins } from "./SvayamControllers";
-import { FileText, MessageCircle } from "lucide-react";
 
-export function SvayamCtaFooter() {
-  const secRef = useRef<HTMLElement | null>(null);
-  const { brand, hero } = KGS_SVAYAM_DATA;
+export function BusinessFooter() {
+  const { brand } = KGS_SVAYAM_DATA;
+  const pathname = usePathname();
+  const isHome = pathname === "/business";
 
-  useLayoutEffect(() => {
-    ensureGsapPlugins();
-    const sec = secRef.current;
-    if (!sec) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const logoBadge = (
+    <Image
+      src="/images/kgs-logo-mark.png"
+      alt="Kaizentrix Global Solutions"
+      width={140}
+      height={80}
+      className="h-14 sm:h-16 w-auto object-contain"
+    />
+  );
 
-    const ctx = gsap.context(() => {
-      gsap.from(sec.querySelectorAll(".cta__line > span"), {
-        yPercent: 118,
-        duration: 1.3,
-        ease: "expo",
-        stagger: 0.12,
-        scrollTrigger: {
-          trigger: sec.querySelector(".cta__title")!,
-          start: "top 84%",
-          once: true,
-        },
-      });
-      gsap.fromTo(
-        sec.querySelector(".cta__light")!,
-        { scale: 0.75, autoAlpha: 0 },
-        {
-          scale: 1,
-          autoAlpha: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: sec,
-            start: "top 80%",
-            end: "top 10%",
-            scrub: true,
-          },
-        }
-      );
-    }, sec);
-
-    return () => ctx.revert();
-  }, []);
+  const logoWrapClass =
+    "inline-flex items-center rounded-2xl bg-white px-5 py-2.5 shadow-[0_12px_30px_-6px_rgba(255,255,255,0.22)] ring-1 ring-white/40 transition-transform duration-300 hover:scale-[1.03]";
 
   return (
-    <section id="contact" className="cta" data-theme="dark" ref={secRef}>
-      <div className="cta__main">
-        <div className="cta__light" aria-hidden="true" />
-        <div className="wrap cta__inner">
-          <p className="t-eyebrow" data-reveal="true">
-            Discuss Your Needs
-          </p>
-          <h2 className="cta__title t-hero">
-            <span className="cta__line">
-              <span className="t-muted">Technology that moves</span>
-            </span>
-            <span className="cta__line">
-              <span>businesses forward.</span>
-            </span>
-          </h2>
-          <p className="t-intro cta__lede" data-reveal="true">
-            Talk to our team about <strong>product development, cloud, security, AI or staffing</strong>. We will help you evaluate the practical next steps.
-          </p>
-          <div className="cta__actions" data-reveal="true">
-            <Link className="btn btn--lg btn--light" href="/business/contact">
-              <FileText className="w-5 h-5" />
-              Discuss Your Requirements
-            </Link>
-            <a
-              className="btn btn--lg btn--glass"
-              href={brand.whatsapp.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <MessageCircle className="w-5 h-5" />
-              WhatsApp Advisory
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* LIGHT EDITORIAL FOOTER WITH GIANT WATERMARK */}
-      <footer className="footer">
-        <div className="footer__frame">
-          <div className="footer__top">
-            <div className="footer__brand">
+    <footer className="footer" aria-label="Kaizentrix Global Solutions footer">
+      <div className="footer__frame">
+        <div className="footer__top">
+          <div className="footer__brand">
+            {isHome ? (
               <a
                 href="#top"
-                className="footer__mark"
-                aria-label="Kaizentrix Global Solutions, back to top"
+                className={logoWrapClass}
+                aria-label="Kaizentrix Global Solutions Business"
               >
-                {brand.name}
-                <span>{brand.subName}</span>
+                {logoBadge}
               </a>
-              <p>
-                {hero.title[0]}
-                <br />
-                {hero.title[1]}
-              </p>
-            </div>
+            ) : (
+              <Link
+                href="/business"
+                className={logoWrapClass}
+                aria-label="Kaizentrix Global Solutions Business"
+              >
+                {logoBadge}
+              </Link>
+            )}
+            <p>
+              {brand.tagline} Product engineering, cloud, security, AI &amp; data
+              systems, and industry-ready technology talent from Bengaluru.
+            </p>
+          </div>
 
-            <nav className="footer__col" aria-label="Enterprise Suite">
-              <p className="footer__h">Capabilities</p>
-              <Link href="/business/services">Services &amp; Products</Link>
-              <Link href="/business/talent">Talent &amp; Internships</Link>
-              <Link href="/business/industries">Industries</Link>
-              <Link href="/business/case-studies">Capability Briefs</Link>
-              <Link href="/business/about">About KGS</Link>
-            </nav>
+          <div className="footer__col">
+            <p className="footer__h">Enterprise Portal</p>
+            <Link href={isHome ? "#how" : "/business#how"}>Capabilities</Link>
+            <Link href={isHome ? "#work" : "/business#work"}>Our Products</Link>
+            <Link href="/business/services">Technology Services</Link>
+            <Link href="/business/products">Product Showcases</Link>
+            <Link href="/business/talent">Talent &amp; Internships</Link>
+            <Link href="/business/industries">Industries</Link>
+          </div>
 
-            <div className="footer__col">
-              <p className="footer__h">Connect</p>
-              <a href={`mailto:${brand.email}`}>
-                Email<span>{brand.email}</span>
+          <div className="footer__col">
+            <p className="footer__h">Contact Bengaluru HQ</p>
+            <a href={`mailto:${brand.email}`}>{brand.email}</a>
+            <a href={`tel:${brand.phone.replace(/[^+\d]/g, "")}`}>
+              {brand.phone}
+              <span>Tel: {brand.landline}</span>
+            </a>
+            <p>{brand.hours}</p>
+            <button
+              type="button"
+              className="footer__cta cursor-pointer"
+              data-contact="true"
+            >
+              Discuss Requirements
+            </button>
+          </div>
+
+          <div className="flex flex-col items-start gap-3">
+            <p className="footer__h">Connect &amp; Social</p>
+            <div className="flex flex-col gap-2.5 pt-0.5">
+              <a
+                href={brand.linkedin.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-3 text-[13px] text-[rgba(247,245,240,0.82)] hover:text-white transition-colors"
+              >
+                <span className="w-8 h-8 rounded-full bg-white/10 group-hover:bg-[#1266BE] flex items-center justify-center transition-colors shrink-0">
+                  <Linkedin className="w-4 h-4 text-white" />
+                </span>
+                <span className="group-hover:underline">LinkedIn</span>
               </a>
+
+              <a
+                href={brand.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-3 text-[13px] text-[rgba(247,245,240,0.82)] hover:text-white transition-colors"
+              >
+                <span className="w-8 h-8 rounded-full bg-white/10 group-hover:bg-[#1266BE] flex items-center justify-center transition-colors shrink-0">
+                  <Instagram className="w-4 h-4 text-white" />
+                </span>
+                <span className="group-hover:underline">Instagram</span>
+              </a>
+
               <a
                 href={brand.whatsapp.url}
                 target="_blank"
                 rel="noopener noreferrer"
+                className="group inline-flex items-center gap-3 text-[13px] text-[rgba(247,245,240,0.82)] hover:text-white transition-colors"
               >
-                WhatsApp<span>{brand.whatsapp.display}</span>
+                <span className="w-8 h-8 rounded-full bg-white/10 group-hover:bg-[#4E8A18] flex items-center justify-center transition-colors shrink-0">
+                  <MessageCircle className="w-4 h-4 text-white" />
+                </span>
+                <span className="group-hover:underline">WhatsApp</span>
               </a>
-              <a href="tel:08023143355">
-                Telephone<span>{brand.tel}</span>
+
+              <a
+                href={`https://${brand.domain}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-3 text-[13px] text-[rgba(247,245,240,0.82)] hover:text-white transition-colors"
+              >
+                <span className="w-8 h-8 rounded-full bg-white/10 group-hover:bg-[#1266BE] flex items-center justify-center transition-colors shrink-0">
+                  <Globe className="w-4 h-4 text-white" />
+                </span>
+                <span className="group-hover:underline">{brand.domain}</span>
               </a>
             </div>
-
-            <div className="footer__col">
-              <p className="footer__h">Bengaluru Office</p>
-              <p>{brand.address}</p>
-              <button
-                type="button"
-                className="footer__cta"
-                data-contact="true"
-              >
-                Book Consultation
-              </button>
-            </div>
-          </div>
-
-          <div className="footer__legal">
-            <span>© 2026 {brand.fullName}. All rights reserved.</span>
-            <span>Products · People · Technology</span>
           </div>
         </div>
 
-        <p className="footer__giant" aria-hidden="true">
-          Kaizentrix
-        </p>
-      </footer>
+        <div className="footer__legal">
+          <p>{brand.name} Private Limited · {brand.address}</p>
+          <p>{brand.domain}</p>
+        </div>
+      </div>
+
+      <p className="footer__giant" aria-hidden="true">
+        KAIZENTRIX
+      </p>
+    </footer>
+  );
+}
+
+export function SvayamCtaFooter() {
+  const { finalCta } = KGS_SVAYAM_DATA;
+
+  return (
+    <section
+      id="contact"
+      className="cta"
+      data-theme="deep"
+      aria-labelledby="cta-title"
+    >
+      {/* SECTION 05 — FINAL CTA */}
+      <div className="cta__main">
+        <div className="cta__light" aria-hidden="true" />
+        <div className="wrap cta__inner">
+          <p className="t-eyebrow" data-reveal="">
+            {finalCta.eyebrow}
+          </p>
+
+          <h2 className="t-hero cta__title" id="cta-title" data-reveal="">
+            <span className="cta__line">
+              <span>{finalCta.title[0]}</span>
+            </span>
+            <span className="cta__line">
+              <span className="t-muted">{finalCta.title[1]}</span>
+            </span>
+          </h2>
+
+          <p className="t-intro cta__lede" data-reveal="">
+            {finalCta.sub}
+          </p>
+
+          <div className="cta__actions" data-reveal="">
+            <button type="button" className="btn btn--lg" data-contact="true">
+              <span>{finalCta.primaryCta.label}</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+
+            <Link href={finalCta.secondaryCta.href} className="btn btn--lg btn--glass">
+              {finalCta.secondaryCta.label}
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* EDITORIAL FOOTER */}
+      <BusinessFooter />
     </section>
   );
 }

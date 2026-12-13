@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 265 60" fill="none">
+  <rect x="22" y="10" width="14" height="40" rx="5" fill="#1E7B34"/>
+  <rect x="9" y="23" width="40" height="14" rx="5" fill="#39A949"/>
+  <rect x="22" y="23" width="14" height="14" fill="#166429"/>
+  <text x="60" y="29" fill="#162038" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.3">American</text>
+  <text x="60" y="47" fill="#334155" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="15.5" font-weight="600" letter-spacing="-0.2">Hospital Clinics</text>
+</svg>

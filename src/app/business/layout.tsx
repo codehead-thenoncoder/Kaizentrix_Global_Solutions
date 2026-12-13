@@ -4,6 +4,7 @@ import React from "react";
 import { usePathname } from "next/navigation";
 import { BusinessNavbar } from "@/components/layout/BusinessNavbar";
 import { SvayamContactSheet } from "@/components/business/SvayamContactSheet";
+import { BusinessFooter } from "@/components/business/SvayamCtaFooter";
 import "@/styles/svayam-portal.css";
 
 export default function BusinessLayout({
@@ -18,21 +19,14 @@ export default function BusinessLayout({
     <div
       className={
         isBusinessHome
-          ? "min-h-screen selection:bg-[#0071e3]/30"
-          : "flex flex-col min-h-screen bg-slate-950 text-slate-100 selection:bg-sky-500 selection:text-white"
+          ? "min-h-screen bg-[#F7F5F0] text-[#162038] selection:bg-[#1266BE]/20"
+          : "kgs-business-subpage flex flex-col min-h-screen bg-[#F7F5F0] text-[#162038] selection:bg-[#1266BE]/20"
       }
     >
       <BusinessNavbar />
       <div className={isBusinessHome ? "" : "flex-1 pt-20"}>{children}</div>
 
-      {!isBusinessHome && (
-        <footer className="border-t border-slate-900 bg-slate-950/80 py-6 text-center text-xs text-slate-500">
-          <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
-            <span>Kaizentrix Global Solutions Private Limited &bull; Products · People · Technology</span>
-            <span>enquiry@kaizentrixglobal.com &bull; 080-23143355 / +91 91879 80031</span>
-          </div>
-        </footer>
-      )}
+      {!isBusinessHome && <BusinessFooter />}
 
       <SvayamContactSheet />
     </div>

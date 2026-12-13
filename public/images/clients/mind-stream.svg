@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 56" fill="none">
+  <g stroke="#D9A726" stroke-width="1.6">
+    <line x1="28" y1="28" x2="18" y2="15"/>
+    <line x1="28" y1="28" x2="34" y2="12"/>
+    <line x1="28" y1="28" x2="43" y2="23"/>
+    <line x1="28" y1="28" x2="36" y2="41"/>
+    <line x1="28" y1="28" x2="16" y2="39"/>
+    <line x1="28" y1="28" x2="11" y2="27"/>
+  </g>
+  <circle cx="28" cy="28" r="4.5" fill="#C48F17"/>
+  <circle cx="18" cy="15" r="3.4" fill="#E3B53C"/>
+  <circle cx="34" cy="12" r="4.8" fill="#C48F17"/>
+  <circle cx="43" cy="23" r="3.1" fill="#E3B53C"/>
+  <circle cx="36" cy="41" r="4.4" fill="#C48F17"/>
+  <circle cx="16" cy="39" r="3.8" fill="#E3B53C"/>
+  <circle cx="11" cy="27" r="4.2" fill="#C48F17"/>
+  <text x="56" y="35" fill="#1F2D5A" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="23" font-weight="700" letter-spacing="-0.4">Mind Stream</text>
+</svg>

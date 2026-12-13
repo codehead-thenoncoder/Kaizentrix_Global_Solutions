@@ -85,115 +85,114 @@ export default function BusinessCaseStudiesPage() {
   ];
 
   return (
-    <div className="py-10 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-      {/* Header */}
-      <div className="text-center max-w-3xl mx-auto space-y-3">
-        <span className="text-xs font-mono uppercase tracking-widest text-[#72C02C] font-bold px-3 py-1 rounded-full bg-[#72C02C]/10 border border-[#72C02C]/30 inline-block">
-          SOLUTION SHOWCASES &amp; CAPABILITY BRIEFS
-        </span>
-        <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
-          Platforms &amp; Solution Blueprints
-        </h1>
-        <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-          An overview of flagship Kaizentrix product capabilities and reference architectures across warehouse systems, cloud security, multi-cloud posture and AI workflows.
-        </p>
-      </div>
+    <div className="space-y-0">
+      {/* Header (Warm Cream) */}
+      <section className="bg-[#F7F5F0] py-12 sm:py-16 border-b border-[#DCD7CD]">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-3">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#3D6C8B] font-bold px-3.5 py-1 rounded-full bg-[#E9F0F7] border border-[#C7DCEB] inline-block">
+            SOLUTION SHOWCASES &amp; CAPABILITY BRIEFS
+          </span>
+          <h1 className="text-3xl sm:text-5xl font-extrabold text-[#162038] tracking-tight">
+            Platforms &amp; Solution Blueprints
+          </h1>
+          <p className="text-sm sm:text-base text-[#525B68] leading-relaxed">
+            An overview of flagship Kaizentrix product capabilities and reference architectures across warehouse systems, cloud security, multi-cloud posture and AI workflows.
+          </p>
+        </div>
+      </section>
 
-      {/* Blueprint Dossiers */}
-      <div className="space-y-8 pt-4">
-        {showcases.map((item) => (
-          <div
-            key={item.id}
-            className="p-6 sm:p-10 rounded-3xl bg-slate-900 border border-white/10 hover:border-white/20 transition-all shadow-2xl space-y-6"
-          >
-            {/* Top Badges */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
-              <div className="flex items-center gap-2">
-                <span className="px-3 py-1 rounded-full bg-blue-500/20 text-sky-400 font-bold text-xs">
-                  {item.industry}
-                </span>
-                <span className="text-xs text-slate-400 font-medium">&bull; {item.context}</span>
-              </div>
-              <span className="text-xs font-bold text-[#72C02C] flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4" />
-                Capability Overview
-              </span>
-            </div>
-
-            {/* Headline */}
-            <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug">
-              {item.headline}
-            </h2>
-
-            {/* Problem & Solution Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="p-4 rounded-2xl bg-black/40 border border-white/5 space-y-2">
-                <span className="text-xs font-mono uppercase tracking-wider text-rose-400 font-bold block">
-                  Operational Need
-                </span>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  {item.challenge}
-                </p>
-              </div>
-
-              <div className="p-4 rounded-2xl bg-black/40 border border-white/5 space-y-2">
-                <span className="text-xs font-mono uppercase tracking-wider text-emerald-400 font-bold block">
-                  KGS Architecture Approach
-                </span>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                  {item.solution}
-                </p>
-              </div>
-            </div>
-
-            {/* Capabilities Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              {item.pillars.map((res, i) => (
-                <div key={i} className="p-3.5 rounded-2xl bg-white/5 border border-white/10 text-center">
-                  <span className="text-lg sm:text-xl font-bold text-white font-mono block">
-                    {res.value}
+      {/* Dossiers (Warm Ivory backdrop with crisp White Cards + Soft Ice-Blue inner blocks) */}
+      <section className="bg-[#F2EFE8] py-14 sm:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          {showcases.map((item) => (
+            <div
+              key={item.id}
+              className="p-6 sm:p-10 rounded-3xl bg-white border border-[#DCD7CD] shadow-sm space-y-6"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#EAE7DF]">
+                <div className="flex items-center gap-2">
+                  <span className="px-3 py-1 rounded-full bg-[#E9F0F7] text-[#1266BE] font-bold text-xs">
+                    {item.industry}
                   </span>
-                  <span className="text-[11px] font-bold text-sky-400 block mt-0.5">
-                    {res.label}
-                  </span>
-                  <span className="text-[10px] text-slate-400 block mt-0.5">
-                    {res.sub}
-                  </span>
+                  <span className="text-xs text-[#525B68] font-medium">&bull; {item.context}</span>
                 </div>
-              ))}
-            </div>
+                <span className="text-xs font-bold text-[#4E8A18] flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4" />
+                  Capability Overview
+                </span>
+              </div>
 
-            {/* Practice Summary */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-blue-950/40 via-slate-900 to-slate-950 border border-blue-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <p className="text-xs sm:text-sm text-slate-200 font-medium">
-                {item.highlight}
-              </p>
-              <span className="text-xs font-bold text-sky-300 whitespace-nowrap self-end sm:self-auto">
-                {item.practice}
-              </span>
+              <h2 className="text-xl sm:text-2xl font-bold text-[#162038] tracking-tight leading-snug">
+                {item.headline}
+              </h2>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="p-5 rounded-2xl bg-[#F7F5F0] border border-[#EAE7DF] space-y-2">
+                  <span className="text-xs font-mono uppercase tracking-wider text-[#3D6C8B] font-bold block">
+                    Operational Need
+                  </span>
+                  <p className="text-xs sm:text-sm text-[#162038]/85 leading-relaxed">
+                    {item.challenge}
+                  </p>
+                </div>
+
+                <div className="p-5 rounded-2xl bg-[#E9F0F7] border border-[#C7DCEB] space-y-2">
+                  <span className="text-xs font-mono uppercase tracking-wider text-[#1266BE] font-bold block">
+                    KGS Architecture Approach
+                  </span>
+                  <p className="text-xs sm:text-sm text-[#162038] leading-relaxed">
+                    {item.solution}
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                {item.pillars.map((res, i) => (
+                  <div key={i} className="p-4 rounded-2xl bg-[#F7F5F0] border border-[#DCD7CD] text-center">
+                    <span className="text-lg sm:text-xl font-bold text-[#162038] font-mono block">
+                      {res.value}
+                    </span>
+                    <span className="text-[11px] font-bold text-[#1266BE] block mt-0.5">
+                      {res.label}
+                    </span>
+                    <span className="text-[10px] text-[#525B68] block mt-0.5">
+                      {res.sub}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="p-4 sm:p-5 rounded-2xl bg-[#E9F0F7]/70 border border-[#C7DCEB] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <p className="text-xs sm:text-sm text-[#162038] font-medium">
+                  {item.highlight}
+                </p>
+                <span className="text-xs font-bold text-[#3D6C8B] whitespace-nowrap self-end sm:self-auto">
+                  {item.practice}
+                </span>
+              </div>
+            </div>
+          ))}
+
+          {/* Bottom CTA */}
+          <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-[#1E2A58] to-[#1266BE] text-center space-y-4 shadow-md">
+            <h3 className="text-2xl sm:text-3xl font-bold text-white">
+              Discuss a solution for your environment
+            </h3>
+            <p className="text-sm text-[#C7DCEB] max-w-xl mx-auto">
+              Talk to the Kaizentrix team about product development, multi-cloud posture, security assessments or AI Gateway workflows.
+            </p>
+            <div className="pt-2">
+              <Link
+                href="/business/contact"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#F7F5F0] hover:bg-white text-[#162038] font-semibold text-sm shadow-sm transition-all"
+              >
+                <span>Book a Consultation</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           </div>
-        ))}
-      </div>
-
-      {/* Bottom CTA */}
-      <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-br from-[#0052CC]/30 via-slate-900 to-slate-950 border border-blue-500/30 text-center space-y-4">
-        <h3 className="text-2xl sm:text-3xl font-bold text-white">
-          Discuss a solution for your environment
-        </h3>
-        <p className="text-sm text-slate-300 max-w-xl mx-auto">
-          Talk to the Kaizentrix team about product development, multi-cloud posture, security assessments or AI Gateway workflows.
-        </p>
-        <div className="pt-2">
-          <Link
-            href="/business/contact"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-semibold text-sm shadow-xl transition-all hover:scale-105"
-          >
-            <span>Book a Consultation</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 245 58" fill="none">
+  <path d="M21 10C15 24 14 38 22 44C27 47 34 44 37 39C31 42 24 41 21 36C18 31 20 20 24 12L21 10Z" fill="#162038"/>
+  <circle cx="31" cy="36" r="2.6" fill="#65A30D"/>
+  <circle cx="36" cy="31" r="2.1" fill="#65A30D"/>
+  <text x="48" y="30" fill="#162038" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2.2">SALAM</text>
+  <text x="48" y="45" fill="#475569" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="12" font-weight="600" letter-spacing="0.6">Technology</text>
+</svg>

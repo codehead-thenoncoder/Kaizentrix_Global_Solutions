@@ -55,36 +55,66 @@ export function smoothScrollTo(
   });
 }
 
-// Theme token maps matching Svayam AI verbatim
-const DARK_TOKENS: Record<string, string> = {
-  bg: "rgba(0,0,0,1)",
-  fg: "rgba(245,245,247,1)",
-  "fg-2": "rgba(134,134,139,1)",
-  "fg-3": "rgba(110,110,115,1)",
-  card: "rgba(22,22,23,1)",
-  "card-2": "rgba(29,29,31,1)",
-  hair: "rgba(255,255,255,0.14)",
-  link: "rgba(41,151,255,1)",
-  "nav-bg": "rgba(18,18,18,0.8)",
-  "nav-hair": "rgba(255,255,255,0.1)",
-  chip: "rgba(255,255,255,0.1)",
-};
-
-const LIGHT_TOKENS: Record<string, string> = {
-  bg: "rgba(245,245,247,1)",
-  fg: "rgba(29,29,31,1)",
-  "fg-2": "rgba(110,110,115,1)",
-  "fg-3": "rgba(134,134,139,1)",
+// 60-30-10 KGS Light Editorial Color System Morph Stops
+const LIGHT_SHARED = {
+  fg: "rgba(22,32,56,1)",
+  "fg-2": "rgba(82,91,104,1)",
+  "fg-3": "rgba(109,117,128,1)",
   card: "rgba(255,255,255,1)",
-  "card-2": "rgba(250,250,252,1)",
-  hair: "rgba(0,0,0,0.1)",
-  link: "rgba(0,102,204,1)",
-  "nav-bg": "rgba(255,255,255,0.74)",
-  "nav-hair": "rgba(0,0,0,0.08)",
-  chip: "rgba(0,0,0,0.06)",
+  "card-2": "rgba(242,239,232,1)",
+  hair: "rgba(22,32,56,0.11)",
+  link: "rgba(18,102,190,1)",
+  "nav-bg": "rgba(247,245,240,0.84)",
+  "nav-hair": "rgba(22,32,56,0.09)",
+  chip: "rgba(18,102,190,0.09)",
 };
 
-const TOKEN_KEYS = Object.keys(DARK_TOKENS);
+const THEME_MAP: Record<string, Record<string, string>> = {
+  // 60% Warm Cream (Hero & Practice Briefs)
+  warm: {
+    ...LIGHT_SHARED,
+    bg: "rgba(247,245,240,1)",
+    "nav-bg": "rgba(247,245,240,0.84)",
+  },
+  // 60% Crisp White (Capabilities Steps 1-4)
+  light: {
+    ...LIGHT_SHARED,
+    bg: "rgba(255,255,255,1)",
+    "nav-bg": "rgba(255,255,255,0.84)",
+  },
+  // 30% Soft Pale Brand Ice-Blue (Step 5, 5-Screen Fan-Out & Result)
+  secondary: {
+    ...LIGHT_SHARED,
+    bg: "rgba(233,240,247,1)",
+    "card-2": "rgba(217,230,242,1)",
+    "nav-bg": "rgba(233,240,247,0.86)",
+  },
+  // 60% Warm Ivory Stone (Technology in Practice Grid)
+  ivory: {
+    ...LIGHT_SHARED,
+    bg: "rgba(242,239,232,1)",
+    "nav-bg": "rgba(242,239,232,0.86)",
+  },
+  // Deep Official Brand Navy (Final CTA Anchor + Footer)
+  deep: {
+    bg: "rgba(30,42,88,1)",
+    fg: "rgba(247,245,240,1)",
+    "fg-2": "rgba(199,220,235,1)",
+    "fg-3": "rgba(162,184,210,1)",
+    card: "rgba(19,29,58,1)",
+    "card-2": "rgba(28,42,82,1)",
+    hair: "rgba(255,255,255,0.16)",
+    link: "rgba(199,220,235,1)",
+    "nav-bg": "rgba(19,29,58,0.86)",
+    "nav-hair": "rgba(255,255,255,0.14)",
+    chip: "rgba(255,255,255,0.12)",
+  },
+};
+
+const DARK_TOKENS = THEME_MAP.deep;
+const LIGHT_TOKENS = THEME_MAP.warm;
+
+const TOKEN_KEYS = Object.keys(LIGHT_SHARED).concat(["bg"]);
 
 export function SvayamControllers({
   enableThemeMorph = true,
@@ -212,8 +242,10 @@ export function SvayamControllers({
         markers = Array.from(
           document.querySelectorAll<HTMLElement>("[data-theme]")
         ).map((el) => {
+          const key = el.dataset.theme || "warm";
           const base =
-            el.dataset.theme === "light" ? LIGHT_TOKENS : DARK_TOKENS;
+            THEME_MAP[key] ||
+            (key === "dark" ? DARK_TOKENS : LIGHT_TOKENS);
           return {
             top: el.getBoundingClientRect().top + window.scrollY,
             tokens: el.dataset.bg ? { ...base, bg: el.dataset.bg } : base,
@@ -273,7 +305,7 @@ export function SvayamControllers({
             docEl.style.setProperty(`--${k}`, interp(from[k], to[k], eased));
           }
           docEl.dataset.tone =
-            (eased < 0.5 ? from : to).fg === LIGHT_TOKENS.fg ? "light" : "dark";
+            (eased < 0.5 ? from : to).fg === DARK_TOKENS.fg ? "dark" : "light";
           if (metaTheme) {
             metaTheme.content = interp(from.bg, to.bg, eased);
           }

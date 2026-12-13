@@ -2,9 +2,10 @@
 
 import React from "react";
 import { SvayamControllers } from "@/components/business/SvayamControllers";
+import { KgsBusinessHero } from "@/components/business/KgsBusinessHero";
 import { SvayamPhoneStage } from "@/components/business/SvayamPhoneStage";
-import { SvayamStoriesDeck } from "@/components/business/SvayamStoriesDeck";
-import { SvayamWorkSection } from "@/components/business/SvayamWorkSection";
+import { KgsProductsSection } from "@/components/business/KgsProductsSection";
+import { KgsAboutSection } from "@/components/business/KgsAboutSection";
 import { SvayamCtaFooter } from "@/components/business/SvayamCtaFooter";
 
 export default function BusinessEnterpriseHomepage() {
@@ -13,9 +14,10 @@ export default function BusinessEnterpriseHomepage() {
       <SvayamControllers enableThemeMorph />
       <div className="svayam-shell">
         <main>
+          <KgsBusinessHero />
           <SvayamPhoneStage />
-          <SvayamStoriesDeck />
-          <SvayamWorkSection />
+          <KgsProductsSection />
+          <KgsAboutSection />
           <SvayamCtaFooter />
         </main>
       </div>

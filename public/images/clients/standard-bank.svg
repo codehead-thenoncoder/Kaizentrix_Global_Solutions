@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 56" fill="none">
+  <path d="M12 10H40V28.5C40 38.2 31.8 45.2 26 47.5C20.2 45.2 12 38.2 12 28.5V10Z" fill="#0033A1"/>
+  <path d="M16 14H36V28C36 34.8 30.6 40.1 26 42.1C21.4 40.1 16 34.8 16 28V14Z" stroke="#FFFFFF" stroke-width="2" fill="none"/>
+  <path d="M16.5 22.5C21 19 25.5 27.5 35.5 23.5" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M16.5 29.5C21.5 26 26 34 35.5 30" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="52" y="36" fill="#0033A1" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="25" font-weight="700" letter-spacing="-0.4">Standard Bank</text>
+</svg>

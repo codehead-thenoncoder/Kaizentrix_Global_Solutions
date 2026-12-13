@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { GraduationCap, Menu, X } from "lucide-react";
 
@@ -28,6 +29,7 @@ export const BusinessNavbar = () => {
   const links = [
     ...(isHome ? [{ label: "Capabilities", href: "#how" }] : [{ label: "Overview", href: "/business" }]),
     { label: "Services", href: "/business/services" },
+    { label: "Products", href: "/business/products" },
     { label: "Talent", href: "/business/talent" },
     { label: "Industries", href: "/business/industries" },
     { label: "About", href: "/business/about" },
@@ -43,7 +45,14 @@ export const BusinessNavbar = () => {
             className="svayam-nav__brand"
             aria-label="Kaizentrix Global Solutions, Business Overview"
           >
-            Kaizentrix<span>Global</span>
+            <Image
+              src="/images/kgs-logo-mark.png"
+              alt="Kaizentrix Global Solutions"
+              width={70}
+              height={40}
+              className="svayam-nav__logo"
+              priority
+            />
           </Link>
 
           {/* Desktop Navigation */}
@@ -97,11 +106,11 @@ export const BusinessNavbar = () => {
           <div
             className="pointer-events-auto rounded-2xl p-3 flex flex-col gap-1 border shadow-2xl"
             style={{
-              background: "var(--nav-bg, rgba(18, 18, 18, 0.92))",
-              borderColor: "var(--nav-hair, rgba(255,255,255,0.12))",
+              background: "rgba(255, 255, 255, 0.97)",
+              borderColor: "rgba(22, 32, 56, 0.1)",
               backdropFilter: "saturate(180%) blur(20px)",
               WebkitBackdropFilter: "saturate(180%) blur(20px)",
-              color: "var(--fg, #f5f5f7)",
+              color: "#162038",
             }}
           >
             {links.map((item) => (
@@ -109,7 +118,7 @@ export const BusinessNavbar = () => {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-white/10 transition-colors"
+                className="px-4 py-2.5 rounded-xl text-sm font-medium hover:bg-black/5 transition-colors"
               >
                 {item.label}
               </Link>
@@ -117,7 +126,7 @@ export const BusinessNavbar = () => {
             <Link
               href="/business/contact"
               onClick={() => setMobileOpen(false)}
-              className="px-4 py-2.5 rounded-xl text-sm font-semibold text-sky-400 hover:bg-white/10 transition-colors"
+              className="px-4 py-2.5 rounded-xl text-sm font-semibold text-[#1266BE] hover:bg-[#1266BE]/10 transition-colors"
             >
               Discuss Requirements &rarr;
             </Link>

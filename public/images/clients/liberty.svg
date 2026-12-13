@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 72" fill="none">
+  <circle cx="90" cy="22" r="16" stroke="#162038" stroke-width="2.4" fill="none"/>
+  <path d="M90 12C93 16 95 20 93 25C92 27 88 27 87 25C85 20 87 16 90 12ZM84 22C82 26 84 31 90 32C96 31 98 26 96 22C95 26 93 28 90 28C87 28 85 26 84 22Z" fill="#162038"/>
+  <text x="90" y="55" text-anchor="middle" fill="#162038" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="18.5" font-weight="800" letter-spacing="1.6">LIBERTY</text>
+  <text x="90" y="67" text-anchor="middle" fill="#525B68" font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif" font-size="7.5" font-weight="600" letter-spacing="0.4">Standard Bank Group</text>
+</svg>

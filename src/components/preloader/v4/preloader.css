@@ -1,0 +1,131 @@
+.kgs-preloader-root {
+  --bg: #090d16;
+  --glass: rgba(10, 16, 28, 0.78);
+  --border: rgba(255, 255, 255, 0.16);
+  --text: #f1f5fc;
+  --muted: #a6b7d1;
+  --green: #92c447;
+  --blue: #1560bb;
+  --blue-bright: #4ea1ff;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  z-index: 40;
+}
+
+.kgs-preloader-root .stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.kgs-preloader-root #scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+/* Accessible Semantic Links (Hidden Unless Keyboard Focused) */
+.kgs-preloader-root .sr-portal-link {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  text-decoration: none;
+  z-index: 25;
+}
+
+.kgs-preloader-root .sr-portal-link:focus-visible {
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(9, 15, 27, 0.94);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  backdrop-filter: blur(12px);
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.kgs-preloader-root .sr-portal-link--green:focus-visible {
+  left: 20px;
+  border: 2px solid var(--green);
+  box-shadow: 0 0 24px rgba(146, 196, 71, 0.55);
+}
+
+.kgs-preloader-root .sr-portal-link--blue:focus-visible {
+  right: 20px;
+  border: 2px solid var(--blue-bright);
+  box-shadow: 0 0 24px rgba(78, 161, 255, 0.55);
+}
+
+/* Initial Asset Loader */
+.kgs-preloader-root .loader {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, #162033 0%, #070b12 100%);
+  display: grid;
+  place-items: center;
+  z-index: 30;
+  transition: opacity 420ms ease, visibility 420ms ease;
+}
+
+.kgs-preloader-root .loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.kgs-preloader-root .loader-card {
+  width: min(86vw, 320px);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.kgs-preloader-root .loader-logo {
+  width: 180px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.35));
+}
+
+.kgs-preloader-root .loader-sub {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.kgs-preloader-root .load-bar-wrap {
+  width: 100%;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.kgs-preloader-root .load-bar-wrap i {
+  display: block;
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--green), var(--blue));
+  transition: width 120ms ease;
+}

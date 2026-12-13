@@ -5,26 +5,120 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { KGS_SVAYAM_DATA } from "./svayamBusinessData";
+import {
+  ArrowRight,
+  Boxes,
+  CheckCircle2,
+  ShieldCheck,
+  Stethoscope,
+  Workflow,
+} from "lucide-react";
+import { KGS_SVAYAM_DATA, type ProductShowcaseItem } from "./svayamBusinessData";
 import { ensureGsapPlugins, lockScroll } from "./SvayamControllers";
 
-interface StoryItem {
-  id: string;
-  tint: string;
-  name: string;
-  role: string;
-  metric: string;
-  quote: string;
+function ProductIcon({ kind }: { kind: ProductShowcaseItem["visualKind"] }) {
+  if (kind === "warehub") return <Boxes className="w-7 h-7 text-[#7DD3FC]" aria-hidden="true" />;
+  if (kind === "kaizencare") return <Stethoscope className="w-7 h-7 text-[#A3E635]" aria-hidden="true" />;
+  if (kind === "kaizendefense") return <ShieldCheck className="w-7 h-7 text-[#38BDF8]" aria-hidden="true" />;
+  return <Workflow className="w-7 h-7 text-[#22D3EE]" aria-hidden="true" />;
 }
 
-function StoryCinemaModal({
-  story,
+function ProductMiniScreen({ kind }: { kind: ProductShowcaseItem["visualKind"] }) {
+  if (kind === "warehub") {
+    return (
+      <div className="kgs-pcard-ui">
+        <div className="kgs-pcard-ui__bar">
+          <span>warehub360.kaizentrix.internal</span>
+          <Boxes className="w-3.5 h-3.5 text-[#7DD3FC]" aria-hidden="true" />
+        </div>
+        <div className="kgs-pcard-ui__grid">
+          <div>
+            <small>INBOUND</small>
+            <strong>Dock Sync</strong>
+          </div>
+          <div>
+            <small>PUTAWAY</small>
+            <strong>Live Bin Map</strong>
+          </div>
+          <div>
+            <small>DISPATCH</small>
+            <strong>Load Ready</strong>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (kind === "kaizencare") {
+    return (
+      <div className="kgs-pcard-ui">
+        <div className="kgs-pcard-ui__bar">
+          <span>kaizencare.kaizentrix.health</span>
+          <Stethoscope className="w-3.5 h-3.5 text-[#A3E635]" aria-hidden="true" />
+        </div>
+        <div className="kgs-pcard-ui__rows">
+          <div>
+            <span>Video Teleconsultation</span>
+            <em>Scheduled</em>
+          </div>
+          <div>
+            <span>Doctor &amp; Patient Queue</span>
+            <em>Unified</em>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (kind === "kaizendefense") {
+    return (
+      <div className="kgs-pcard-ui">
+        <div className="kgs-pcard-ui__bar">
+          <span>defense.kaizentrix.security</span>
+          <ShieldCheck className="w-3.5 h-3.5 text-[#38BDF8]" aria-hidden="true" />
+        </div>
+        <div className="kgs-pcard-ui__rows">
+          <div>
+            <span>Cloud Posture Monitoring</span>
+            <em>Active</em>
+          </div>
+          <div>
+            <span>Threat Triage &amp; Alerts</span>
+            <em>Enforced</em>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="kgs-pcard-ui">
+      <div className="kgs-pcard-ui__bar">
+        <span>gateway.kaizentrix.ai</span>
+        <Workflow className="w-3.5 h-3.5 text-[#22D3EE]" aria-hidden="true" />
+      </div>
+      <div className="kgs-pcard-ui__rows">
+        <div>
+          <span>Unified Multi-Model API</span>
+          <em>Governed</em>
+        </div>
+        <div>
+          <span>Enterprise Policy Guardrails</span>
+          <em>Connected</em>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ProductCinemaModal({
+  product,
   index,
   fromRect,
   getCardEl,
   onClose,
 }: {
-  story: StoryItem;
+  product: ProductShowcaseItem;
   index: number;
   fromRect: DOMRect;
   getCardEl: () => HTMLDivElement | null;
@@ -38,13 +132,8 @@ function StoryCinemaModal({
   const computeTargetFrame = useCallback(() => {
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-    const ratio = 9 / 16;
-    let h = Math.min(0.84 * vh, 760);
-    let w = Math.max(h * ratio, Math.min(420, 0.9 * vw));
-    if (w > 0.92 * vw) {
-      w = 0.92 * vw;
-      h = w / ratio;
-    }
+    const w = Math.min(540, 0.92 * vw);
+    const h = Math.min(680, 0.88 * vh);
     return {
       left: (vw - w) / 2,
       top: (vh - h) / 2,
@@ -56,12 +145,12 @@ function StoryCinemaModal({
   const handleClose = useCallback(() => {
     if (closingRef.current) return;
     closingRef.current = true;
-    const card = getCardEl();
-    const backRect = card?.getBoundingClientRect() ?? fromRect;
+    const cardEl = getCardEl();
+    const backRect = cardEl?.getBoundingClientRect() ?? fromRect;
     const modal = modalRef.current;
     const frame = frameRef.current;
     if (!modal || !frame) {
-      if (card) card.style.visibility = "";
+      if (cardEl) cardEl.style.visibility = "";
       lockScroll(false);
       onClose();
       return;
@@ -70,7 +159,7 @@ function StoryCinemaModal({
     gsap
       .timeline({
         onComplete: () => {
-          if (card) card.style.visibility = "";
+          if (cardEl) cardEl.style.visibility = "";
           lockScroll(false);
           onClose();
         },
@@ -84,18 +173,22 @@ function StoryCinemaModal({
           width: backRect.width,
           height: backRect.height,
           borderRadius: 28,
-          duration: 0.7,
+          duration: 0.68,
           ease: "expo",
         },
         0
       )
-      .to(modal.querySelector(".cinema__shade")!, { autoAlpha: 0, duration: 0.5, ease: "power1.out" }, 0.1);
+      .to(
+        modal.querySelector(".cinema__shade")!,
+        { autoAlpha: 0, duration: 0.45, ease: "power1.out" },
+        0.1
+      );
   }, [fromRect, getCardEl, onClose]);
 
   useLayoutEffect(() => {
     ensureGsapPlugins();
-    const card = getCardEl();
-    if (card) card.style.visibility = "hidden";
+    const cardEl = getCardEl();
+    if (cardEl) cardEl.style.visibility = "hidden";
     lockScroll(true);
 
     const targetRect = computeTargetFrame();
@@ -106,7 +199,7 @@ function StoryCinemaModal({
       gsap.fromTo(
         modal.querySelector(".cinema__shade")!,
         { autoAlpha: 0 },
-        { autoAlpha: 1, duration: 0.6, ease: "power1.out" }
+        { autoAlpha: 1, duration: 0.55, ease: "power1.out" }
       );
       gsap.fromTo(
         frame,
@@ -117,12 +210,12 @@ function StoryCinemaModal({
           height: fromRect.height,
           borderRadius: 28,
         },
-        { ...targetRect, borderRadius: 30, duration: 0.95, ease: "expo" }
+        { ...targetRect, borderRadius: 28, duration: 0.85, ease: "expo" }
       );
       gsap.fromTo(
         modal.querySelectorAll(".cinema__ui"),
         { autoAlpha: 0, y: 10 },
-        { autoAlpha: 1, y: 0, duration: 0.6, delay: 0.45, stagger: 0.05 }
+        { autoAlpha: 1, y: 0, duration: 0.5, delay: 0.35, stagger: 0.05 }
       );
     }, modalRef);
 
@@ -143,7 +236,7 @@ function StoryCinemaModal({
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("resize", onResize);
       ctx.revert();
-      if (card) card.style.visibility = "";
+      if (cardEl) cardEl.style.visibility = "";
       lockScroll(false);
     };
   }, [computeTargetFrame, fromRect, getCardEl, handleClose]);
@@ -154,35 +247,62 @@ function StoryCinemaModal({
       ref={modalRef}
       role="dialog"
       aria-modal="true"
-      aria-label={`${story.name} enterprise case briefing`}
+      aria-label={`${product.name} architectural showcase`}
     >
       <div className="cinema__shade" onClick={handleClose} />
       <div
-        className="cinema__frame"
+        className="cinema__frame kgs-prod-modal"
         ref={frameRef}
-        style={{ "--tint": story.tint } as React.CSSProperties}
+        style={{ "--tint": product.accent } as React.CSSProperties}
       >
-        <div className="cinema__blank">
-          <span className="scard__no">{String(index + 1).padStart(2, "0")}</span>
-          <span className="px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-mono font-bold text-[#72C02C]">
-            {story.metric}
-          </span>
-          <p>{story.quote}</p>
-          <div className="pt-2">
-            <Link
-              href="/business/services"
-              onClick={handleClose}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-slate-950 font-semibold text-xs hover:bg-slate-100 transition-colors"
-            >
-              Explore Services &amp; Capabilities &rarr;
-            </Link>
+        <div className="cinema__blank kgs-prod-modal__body">
+          <div className="flex items-center justify-between w-full">
+            <span className="scard__no">{String(index + 1).padStart(2, "0")}</span>
+            <span className="px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-semibold text-white">
+              {product.category}
+            </span>
           </div>
-        </div>
 
-        <div className="cinema__bar cinema__ui">
-          <div className="cinema__who">
-            <strong>{story.name}</strong>
-            <span>{story.role}</span>
+          <div className="w-full space-y-3 text-left">
+            <div>
+              <h3 className="text-xl sm:text-2xl font-bold text-white">{product.name}</h3>
+              <p className="kgs-prod-modal__subtitle">
+                {product.subtitle}
+              </p>
+            </div>
+
+            <ProductMiniScreen kind={product.visualKind} />
+
+            <p className="kgs-prod-modal__desc">
+              {product.description}
+            </p>
+
+            <ul className="space-y-1.5 pt-1">
+              {product.highlights.map((h) => (
+                <li key={h} className="flex items-center gap-2 text-xs text-white/95">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#9CE55D] shrink-0" aria-hidden="true" />
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="pt-3 flex flex-wrap gap-2.5">
+              <Link
+                href={product.href}
+                onClick={handleClose}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-slate-950 font-semibold text-xs hover:bg-slate-100 transition-colors"
+              >
+                <span>{product.ctaLabel}</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/business/contact"
+                onClick={handleClose}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/15 border border-white/30 text-white font-semibold text-xs hover:bg-white/25 transition-colors"
+              >
+                Request Walkthrough
+              </Link>
+            </div>
           </div>
         </div>
       </div>
@@ -191,10 +311,19 @@ function StoryCinemaModal({
         type="button"
         className="cinema__close cinema__ui"
         ref={closeBtnRef}
-        aria-label="Close briefing"
+        aria-label="Close product preview"
         onClick={handleClose}
       >
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          aria-hidden="true"
+        >
           <path d="M6 6l12 12M18 6L6 18" />
         </svg>
       </button>
@@ -202,10 +331,11 @@ function StoryCinemaModal({
   );
 }
 
-export function SvayamStoriesDeck() {
-  const stories = KGS_SVAYAM_DATA.stories;
-  const count = stories.length;
-  const startIdx = Math.floor((count - 1) / 2);
+export function KgsProductsSection() {
+  const { productsSection } = KGS_SVAYAM_DATA;
+  const products = productsSection.products;
+  const count = products.length;
+  const startIdx = 0;
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -216,7 +346,7 @@ export function SvayamStoriesDeck() {
   const deck = useRef({
     pos: startIdx,
     fan: 0,
-    w: 280,
+    w: 360,
     dirty: true,
     dragging: false,
     inView: false,
@@ -225,7 +355,7 @@ export function SvayamStoriesDeck() {
   });
 
   const [activeIndex, setActiveIndex] = useState(startIdx);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(false);
   const [modalState, setModalState] = useState<{
     index: number;
     from: DOMRect;
@@ -253,7 +383,7 @@ export function SvayamStoriesDeck() {
       const wrapped = ((idx % count) + count) % count;
       gsap.to(deck.current, {
         pos: wrapped,
-        duration: 0.95,
+        duration: 0.9,
         ease: "expo",
         overwrite: true,
         onUpdate: () => {
@@ -291,17 +421,22 @@ export function SvayamStoriesDeck() {
         const dist = Math.abs(delta);
         const tx =
           Math.sign(delta) *
-          (Math.min(dist, 1) * w * 0.82 + Math.max(dist - 1, 0) * w * 0.46);
-        const tz = -(150 * Math.min(dist, 3));
-        const ry = -(40 * Math.max(-1, Math.min(1, delta)));
-        const rz = (1 - state.fan) * (i - mid) * 3.4;
-        const ty = (1 - state.fan) * 46;
-        const sc = 1 - 0.05 * Math.min(dist, 3) - (1 - state.fan) * 0.14;
+          (Math.min(dist, 1) * w * 0.78 + Math.max(dist - 1, 0) * w * 0.44);
+        const tz = -(145 * Math.min(dist, 3));
+        const ry = -(34 * Math.max(-1, Math.min(1, delta)));
+        const rz = (1 - state.fan) * (i - mid) * 3.2;
+        const ty = (1 - state.fan) * 38;
+        const sc = 1 - 0.06 * Math.min(dist, 3) - (1 - state.fan) * 0.12;
 
-        el.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, ${tz.toFixed(2)}px) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+        el.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(
+          2
+        )}px, ${tz.toFixed(2)}px) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(
+          2
+        )}deg) scale(${sc.toFixed(4)})`;
         el.style.zIndex = String(100 - Math.round(10 * Math.abs(i - state.pos)));
-        el.style.setProperty("--dim", (0.52 * Math.min(dist, 1.5)).toFixed(3));
-        const isAct = Math.abs(i - state.pos) < 0.5 && state.fan > 0.6 ? "1" : "0";
+        el.style.setProperty("--dim", (0.55 * Math.min(dist, 1.5)).toFixed(3));
+        const isAct =
+          Math.abs(i - state.pos) < 0.5 && state.fan > 0.55 ? "1" : "0";
         if (el.dataset.active !== isAct) el.dataset.active = isAct;
       }
     };
@@ -318,7 +453,6 @@ export function SvayamStoriesDeck() {
       }
       if (!state.inView) return;
 
-      // Ambient gradient canvas glow behind active deck
       const canvas = ambientCanvasRef.current;
       if (canvas && now - state.lastAmbient >= 160) {
         state.lastAmbient = now;
@@ -333,7 +467,7 @@ export function SvayamStoriesDeck() {
             canvas.height / 2,
             0.7 * canvas.height
           );
-          grad.addColorStop(0, stories[cur % count].tint);
+          grad.addColorStop(0, products[cur % count].accent);
           grad.addColorStop(1, "#000");
           ctx.fillStyle = grad;
           ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -341,9 +475,14 @@ export function SvayamStoriesDeck() {
       }
 
       const cur = activeRef.current;
-      const auto = playingRef.current && !state.dragging && !modalOpenRef.current && !reduced && state.fan > 0.95;
+      const auto =
+        playingRef.current &&
+        !state.dragging &&
+        !modalOpenRef.current &&
+        !reduced &&
+        state.fan > 0.9;
       if (auto) {
-        state.progress += dt / 6;
+        state.progress += dt / 6.5;
         if (state.progress >= 1) {
           state.progress = 0;
           goTo(cur + 1);
@@ -370,8 +509,8 @@ export function SvayamStoriesDeck() {
           },
           scrollTrigger: {
             trigger: stage,
-            start: "top 96%",
-            end: "top 30%",
+            start: "top 95%",
+            end: "top 38%",
             scrub: true,
           },
         });
@@ -386,7 +525,6 @@ export function SvayamStoriesDeck() {
       });
     }, sec);
 
-    // Drag & flick pointer physics
     let downX = 0,
       startPos = 0,
       travel = 0,
@@ -397,7 +535,7 @@ export function SvayamStoriesDeck() {
 
     const onDown = (e: PointerEvent) => {
       if (e.pointerType === "mouse" && e.button !== 0) return;
-      if ((e.target as HTMLElement)?.closest("button")) return;
+      if ((e.target as HTMLElement)?.closest("button, a")) return;
       activePtr = e.pointerId;
       downX = lastX = e.clientX;
       startPos = state.pos;
@@ -416,7 +554,7 @@ export function SvayamStoriesDeck() {
       if (travel > 6 && !stage.hasPointerCapture(activePtr)) {
         try {
           stage.setPointerCapture(activePtr);
-        } catch { }
+        } catch {}
       }
       const now = performance.now();
       const stepX = e.clientX - lastX;
@@ -424,7 +562,7 @@ export function SvayamStoriesDeck() {
       lastX = e.clientX;
       lastMove = now;
 
-      let p = startPos - dx / (0.82 * state.w);
+      let p = startPos - dx / (0.8 * state.w);
       if (p < 0) p *= 0.35;
       if (p > count - 1) p = count - 1 + (p - (count - 1)) * 0.35;
       state.pos = p;
@@ -437,12 +575,13 @@ export function SvayamStoriesDeck() {
       stage.classList.remove("is-dragging");
 
       if (travel <= 6) {
-        const card = (e.target as HTMLElement)?.closest(".scard") as HTMLDivElement | null;
-        const idx = card ? Number(card.dataset.index) : -1;
-        if (idx === activeRef.current && card) {
-          setModalState({ index: idx, from: card.getBoundingClientRect() });
-        } else if (idx >= 0) {
-          goTo(idx);
+        const cardEl = (e.target as HTMLElement)?.closest(
+          ".scard"
+        ) as HTMLDivElement | null;
+        const idx = cardEl ? Number(cardEl.dataset.index) : -1;
+        if (idx >= 0 && cardEl) {
+          if (idx !== activeRef.current) goTo(idx);
+          setModalState({ index: idx, from: cardEl.getBoundingClientRect() });
         } else {
           goTo(Math.round(state.pos));
         }
@@ -493,37 +632,41 @@ export function SvayamStoriesDeck() {
       stage.removeEventListener("wheel", onWheel);
       ctx.revert();
     };
-  }, [count, goTo, stories]);
+  }, [count, goTo, products]);
 
-  const currentStory = stories[activeIndex];
+  const activeProduct = products[activeIndex];
 
   return (
     <section
-      id="stories"
-      className="stories"
+      id="work"
+      className="stories kgs-prod-deck"
       data-theme="light"
-      data-bg="rgba(255,255,255,1)"
       ref={sectionRef}
-      aria-label="Practice briefings"
+      aria-labelledby="work-title"
     >
       <div className="wrap">
         <header className="shead">
           <div className="shead__copy">
-            <p className="t-eyebrow" data-reveal="true">Practice Briefs</p>
-            <h2 className="t-headline" data-split="true">Built for real operations.</h2>
+            <p className="t-eyebrow" data-reveal="">
+              {productsSection.eyebrow}
+            </p>
+            <h2 className="t-headline" id="work-title" data-split="">
+              {productsSection.title}
+            </h2>
           </div>
-          <p className="t-intro stories__lede" data-reveal="true">
-            Five interconnected practices. <strong>Open any practice</strong> to review scope.
+          <p className="t-intro stories__lede" data-reveal="">
+            {productsSection.intro}
           </p>
         </header>
       </div>
 
+      {/* 3D Stacked / Fanned Interactive Product Stage */}
       <div
-        className="stories__stage"
+        className="stories__stage kgs-prod-deck__stage"
         ref={stageRef}
         role="group"
         aria-roledescription="carousel"
-        aria-label="KGS practice briefings"
+        aria-label="KGS Product Showcase"
       >
         <canvas
           className="stories__ambient"
@@ -533,19 +676,19 @@ export function SvayamStoriesDeck() {
           aria-hidden="true"
         />
 
-        {stories.map((st, idx) => (
+        {products.map((prod, idx) => (
           <div
-            key={st.id}
-            className="scard"
+            key={prod.id}
+            className="scard kgs-pcard"
             data-index={idx}
             data-active="0"
             ref={(el) => {
               cardRefs.current[idx] = el;
             }}
-            style={{ "--tint": st.tint } as React.CSSProperties}
+            style={{ "--tint": prod.accent } as React.CSSProperties}
             role="button"
             tabIndex={idx === activeIndex ? 0 : -1}
-            aria-label={`${st.name}. Open case briefing`}
+            aria-label={`${prod.name} — ${prod.subtitle}. Inspect product preview`}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
@@ -560,20 +703,26 @@ export function SvayamStoriesDeck() {
               }
             }}
           >
-            <div className="scard__blank" aria-hidden="true">
-              <span className="scard__no">{String(idx + 1).padStart(2, "0")}</span>
-              <span className="scard__metric">{st.metric}</span>
-            </div>
+            <div className="kgs-pcard__inner">
+              <div className="kgs-pcard__top">
+                <span className="kgs-pcard__cat">{prod.category}</span>
+                <span className="kgs-pcard__index">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+              </div>
 
-            <span className="scard__play" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-                <path d="M8 5.2v13.6a.7.7 0 0 0 1.06.6l11-6.8a.7.7 0 0 0 0-1.2l-11-6.8A.7.7 0 0 0 8 5.2z" />
-              </svg>
-            </span>
+              <div className="kgs-pcard__hero">
+                <div className="kgs-pcard__icon-box">
+                  <ProductIcon kind={prod.visualKind} />
+                </div>
+                <h3 className="kgs-pcard__name">{prod.name}</h3>
+                <p className="kgs-pcard__subtitle">{prod.subtitle}</p>
+              </div>
 
-            <div className="scard__meta">
-              <strong>{st.name}</strong>
-              <span>{st.role}</span>
+              <div className="kgs-pcard__foot">
+                <span>View product details</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </div>
             </div>
           </div>
         ))}
@@ -581,7 +730,7 @@ export function SvayamStoriesDeck() {
         <button
           type="button"
           className="stories__paddle stories__paddle--prev"
-          aria-label="Previous story"
+          aria-label="Previous product"
           disabled={activeIndex === 0}
           onClick={() => goTo(activeIndex - 1)}
         >
@@ -593,7 +742,7 @@ export function SvayamStoriesDeck() {
         <button
           type="button"
           className="stories__paddle stories__paddle--next"
-          aria-label="Next story"
+          aria-label="Next product"
           disabled={activeIndex === count - 1}
           onClick={() => goTo(activeIndex + 1)}
         >
@@ -603,23 +752,26 @@ export function SvayamStoriesDeck() {
         </button>
       </div>
 
+      {/* Active Product Summary + Dot Controls */}
       <div className="wrap stories__foot">
         <div className="stories__caption" aria-live="polite" key={activeIndex}>
-          <p className="stories__quote">{currentStory.quote}</p>
+          <p className="stories__quote">
+            {activeProduct.name} — {activeProduct.description}
+          </p>
           <p className="stories__who">
-            {currentStory.name} <span>· {currentStory.role}</span>
+            {activeProduct.category} <span>· {activeProduct.subtitle}</span>
           </p>
         </div>
 
         <div className="stories__controls">
-          <div className="dotnav" role="tablist" aria-label="Choose a story">
-            {stories.map((st, idx) => (
+          <div className="dotnav" role="tablist" aria-label="Choose a product">
+            {products.map((prod, idx) => (
               <button
-                key={st.id}
+                key={prod.id}
                 type="button"
                 role="tab"
                 aria-selected={idx === activeIndex}
-                aria-label={`Story ${idx + 1}`}
+                aria-label={prod.name}
                 className={idx === activeIndex ? "dotnav__dot is-active" : "dotnav__dot"}
                 onClick={() => goTo(idx)}
               >
@@ -635,7 +787,7 @@ export function SvayamStoriesDeck() {
           <button
             type="button"
             className="stories__toggle"
-            aria-label={playing ? "Pause" : "Play"}
+            aria-label={playing ? "Pause autoplay" : "Play autoplay"}
             onClick={() => setPlaying((p) => !p)}
           >
             {playing ? (
@@ -655,8 +807,8 @@ export function SvayamStoriesDeck() {
       {modalState &&
         typeof document !== "undefined" &&
         createPortal(
-          <StoryCinemaModal
-            story={stories[modalState.index]}
+          <ProductCinemaModal
+            product={products[modalState.index]}
             index={modalState.index}
             fromRect={modalState.from}
             getCardEl={() => cardRefs.current[modalState.index]}
