@@ -5183,6 +5183,17 @@ html[data-tone="dark"] .pop__t small {
   line-height: 1.45;
 }
 
+.footer__brand p .footer__tagline {
+  display: block;
+  white-space: nowrap;
+  color: rgba(247, 245, 240, 0.94);
+  font-weight: 600;
+}
+
+.footer__brand p .footer__brand-description {
+  display: block;
+}
+
 .footer__h {
   letter-spacing: -0.01em;
   color: #FFFFFF;

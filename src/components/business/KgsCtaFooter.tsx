@@ -55,8 +55,11 @@ export function BusinessFooter() {
               </Link>
             )}
             <p>
-              {brand.tagline} Product engineering, cloud, security, AI &amp; data
-              systems, and industry-ready technology talent from Bengaluru.
+              <span className="footer__tagline">{brand.tagline}</span>
+              <span className="footer__brand-description">
+                Product engineering, cloud, security, AI &amp; data systems, and
+                industry-ready technology talent from Bengaluru.
+              </span>
             </p>
           </div>
 
