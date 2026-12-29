@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * @file Student Portal Profile Editor (/student/profile)
+ * @module src/app/student/profile/page
+ * @description Client-side profile editor backed by Student Portal LocalStorage state.
+ */
+
 import React, { useState, useEffect } from "react";
 import { KaizenCharacter } from "@/components/character/KaizenCharacter";
 import {
@@ -8,17 +14,8 @@ import {
   StudentProfile,
 } from "@/lib/mockStorage";
 import {
-  User,
-  GraduationCap,
-  Mail,
-  Phone,
-  Building,
-  Calendar,
-  Github,
-  Linkedin,
   Save,
   CheckCircle2,
-  Sparkles,
 } from "lucide-react";
 
 export default function StudentProfilePage() {

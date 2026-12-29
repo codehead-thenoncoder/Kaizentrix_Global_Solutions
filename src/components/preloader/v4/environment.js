@@ -1,3 +1,9 @@
+/**
+ * @file 3D Preloader Procedural Atrium Lighting
+ * @module src/components/preloader/v4/environment
+ * @description Procedural architectural PMREM environment reflections for the reception lobby.
+ */
+
 // Procedural architectural reception PMREM environment (warm-neutral top halo + KGS green #92C447 left + royal blue right)
 import * as THREE from "three";
 

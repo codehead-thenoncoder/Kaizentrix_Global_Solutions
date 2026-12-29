@@ -1,3 +1,4 @@
+/* @file 3D Reception Preloader Overlay Styles | HUD chrome, loader screen, skip control, and responsive sizing for /. */
 .kgs-preloader-root {
   --bg: #090d16;
   --glass: rgba(10, 16, 28, 0.78);
@@ -84,7 +85,7 @@
   display: grid;
   place-items: center;
   z-index: 30;
-  transition: opacity 420ms ease, visibility 420ms ease;
+  transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), visibility 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .kgs-preloader-root .loader.is-done {
@@ -128,4 +129,93 @@
   height: 100%;
   background: linear-gradient(90deg, var(--green), var(--blue));
   transition: width 120ms ease;
+}
+
+.kgs-preloader-root .concierge-controls {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 22;
+}
+
+.kgs-preloader-root .ctrl-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(11, 20, 36, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #edf3fc;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(12px);
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease, transform 160ms ease;
+}
+
+.kgs-preloader-root .ctrl-pill:hover {
+  background: rgba(17, 30, 52, 0.90);
+  border-color: rgba(255, 255, 255, 0.34);
+  transform: translateY(-1px);
+}
+
+.kgs-preloader-root .ctrl-pill.is-pulse {
+  border-color: rgba(78, 161, 255, 0.75);
+  box-shadow: 0 0 18px rgba(78, 161, 255, 0.35);
+}
+
+.kgs-preloader-root .concierge-caption {
+  position: fixed;
+  left: 50%;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  max-width: min(88vw, 680px);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(10, 18, 32, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f4f7fc;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  z-index: 22;
+  pointer-events: none;
+  transition: border-color 280ms ease, box-shadow 280ms ease;
+}
+
+.kgs-preloader-root .concierge-caption.cue-left {
+  border-color: rgba(146, 196, 71, 0.75);
+  box-shadow: 0 10px 30px rgba(146, 196, 71, 0.22);
+}
+
+.kgs-preloader-root .concierge-caption.cue-right {
+  border-color: rgba(78, 161, 255, 0.78);
+  box-shadow: 0 10px 30px rgba(78, 161, 255, 0.24);
+}
+
+.kgs-preloader-root .caption-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  background: #6ee7b7;
+  box-shadow: 0 0 10px currentColor;
+}
+
+.kgs-preloader-root .concierge-caption.cue-left .caption-dot {
+  background: var(--green);
+}
+
+.kgs-preloader-root .concierge-caption.cue-right .caption-dot {
+  background: var(--blue-bright);
 }

@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * @file Business Portal Lenis, GSAP & Theme Controller
+ * @module src/components/business/SvayamControllers
+ * @description Registers GSAP plugins, Lenis smooth scrolling, split-text reveals, and section theme morphing.
+ */
+
 import { useEffect } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";

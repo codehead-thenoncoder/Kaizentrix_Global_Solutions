@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * @file Business Portal Services & Delivery Models
+ * @module src/components/business/ServicesPageContent
+ * @description Enterprise service catalog, proprietary platform filters, and engagement playbooks.
+ */
+
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
@@ -36,8 +42,7 @@ type IconComponent = React.ComponentType<{
   style?: React.CSSProperties;
 }>;
 
-const cleanCopy = (text: string) =>
-  text.replace(/\s*[—–]\s*/g, ", ").replace(/ · /g, ", ");
+const cleanCopy = (text: string) => text.replace(/ · /g, ", ");
 
 const SERVICE_ICONS: Record<string, IconComponent> = {
   cloud: Cloud,
@@ -300,7 +305,7 @@ export default function ServicesPageContent() {
         </div>
       </section>
 
-      {/* Section 2: Platform & AI Capabilities (Architectural Hairline Matrix — Clean, Uncluttered, Tactile) */}
+      {/* Section 2: Platform & AI Capabilities (Architectural Hairline Matrix - Clean, Uncluttered, Tactile) */}
       <section
         id="capabilities"
         className="bg-[#E9F0F7] py-16 sm:py-24 border-b border-[#C7DCEB]"
@@ -452,7 +457,7 @@ export default function ServicesPageContent() {
 
             <div className="pt-2">
               <Link
-                href="/business/talent"
+                href="/student/talent"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1266BE] hover:bg-[#0E54A0] text-white font-semibold text-xs uppercase tracking-wider transition-all active:scale-[0.98] shadow-sm whitespace-nowrap"
               >
                 <span>Explore Talent &amp; Internships</span>

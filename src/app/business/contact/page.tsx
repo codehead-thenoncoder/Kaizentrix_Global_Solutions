@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * @file Business Portal Consultation & RFP Page (/business/contact)
+ * @module src/app/business/contact/page
+ * @description Interactive enterprise consultation form and Bengaluru office details.
+ */
+
 import React, { useState } from "react";
 import { KGS_COMPANY_INFO } from "@/lib/kgsData";
 import {
@@ -32,7 +38,7 @@ export default function BusinessContactPage() {
   };
 
   const mailtoSubject = encodeURIComponent(
-    `[KGS Business Enquiry] ${formData.serviceType} — ${formData.companyName || formData.fullName}`
+    `[KGS Business Enquiry] ${formData.serviceType} - ${formData.companyName || formData.fullName}`
   );
   const mailtoBody = encodeURIComponent(
     `Name: ${formData.fullName}\nEmail: ${formData.workEmail}\nCompany: ${formData.companyName}\nRole: ${formData.role}\nArea of Interest: ${formData.serviceType}\nEngagement Preference: ${formData.engagementType}\nNDA Requested: ${formData.ndaRequired ? "Yes" : "No"}\n\nSummary:\n${formData.projectDetails}`

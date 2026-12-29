@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * @file Student Portal Cadet Dashboard (/student/dashboard)
+ * @module src/app/student/dashboard/page
+ * @description Student progress metrics, sprint stage tracker, and quick navigation hub.
+ */
+
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { KaizenCharacter, CharacterPose } from "@/components/character/KaizenCharacter";
@@ -12,20 +18,12 @@ import {
 } from "@/lib/mockStorage";
 import { KGS_PROGRESSION_LIFECYCLE } from "@/lib/kgsData";
 import {
-  GraduationCap,
   Sparkles,
   CheckCircle2,
-  Clock,
   ArrowRight,
   Code2,
   Award,
-  Layers,
-  FileCheck,
-  ChevronRight,
   Send,
-  Zap,
-  TrendingUp,
-  ExternalLink,
 } from "lucide-react";
 
 export default function StudentDashboardPage() {

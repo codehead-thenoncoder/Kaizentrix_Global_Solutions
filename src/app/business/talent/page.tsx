@@ -1,6 +1,11 @@
-import React from "react";
-import TalentPageContent from "@/components/business/TalentPageContent";
+/**
+ * @file Business Talent Redirect Route (/business/talent)
+ * @module src/app/business/talent/page
+ * @description Redirects legacy /business/talent bookmarks cleanly to /student/talent.
+ */
 
-export default function BusinessTalentPage() {
-  return <TalentPageContent />;
+import { redirect } from "next/navigation";
+
+export default function BusinessTalentRedirectPage() {
+  redirect("/student/talent");
 }

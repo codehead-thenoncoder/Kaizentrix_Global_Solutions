@@ -1,23 +1,24 @@
 "use client";
 
+/**
+ * @file Student Portal Homepage (/student)
+ * @module src/app/student/page
+ * @description Interactive 12-stage career journey hero, tracks, projects, and placement highlights.
+ */
+
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { StudentNavbar } from "@/components/layout/StudentNavbar";
 import { KaizenCharacter } from "@/components/character/KaizenCharacter";
-import { KGS_PROGRAMS, KGS_PARTNER_LOGOS } from "@/lib/kgsData";
+import { KGS_PARTNER_LOGOS } from "@/lib/kgsData";
 import {
   GraduationCap,
-  Sparkles,
   ArrowRight,
   Code2,
   Rocket,
   Award,
   Users,
-  Play,
-  Pause,
-  ChevronRight,
-  TrendingUp,
   FolderGit2,
   Terminal,
   UserCheck,
@@ -243,7 +244,7 @@ export default function StudentCampusHomepage() {
 
       <main className="pt-[55px]">
         {/* ========================================================================= */}
-        {/* EXACT DHEE CODING LAB HERO RECREATION — FULLY BRANDED FOR KGS */}
+        {/* EXACT DHEE CODING LAB HERO RECREATION - FULLY BRANDED FOR KGS */}
         {/* ========================================================================= */}
         <section className="journey-hero" aria-labelledby="journey-hero-title" aria-busy="false">
           {/* Right Background Canvas with Continuous Cartoon Journey Artwork & Overlays */}
@@ -392,7 +393,7 @@ export default function StudentCampusHomepage() {
                 <img src="/images/journey-clock/stage12_illuminated.webp" alt="" className="career-glow" />
                 <svg className="career-welcome" viewBox="0 0 1670 942">
                   <text x="50%" y="18%" textAnchor="middle">
-                    WELCOME ABOARD — KAIZENTRIX GLOBAL SOLUTIONS
+                    WELCOME ABOARD - KAIZENTRIX GLOBAL SOLUTIONS
                   </text>
                 </svg>
               </div>
@@ -558,7 +559,7 @@ export default function StudentCampusHomepage() {
                 Two Pathways to Enterprise Engineering
               </h2>
               <p className="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
-                Every cadet learns by executing live customer software architecture sprints — not theoretical slide decks.
+                Every cadet learns by executing live customer software architecture sprints, not theoretical slide decks.
               </p>
             </div>
 

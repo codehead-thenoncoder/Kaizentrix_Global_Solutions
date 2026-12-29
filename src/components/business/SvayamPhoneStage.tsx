@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * @file Business Homepage 7-Step Competency Stage
+ * @module src/components/business/SvayamPhoneStage
+ * @description Scroll-driven GSAP stage presenting all 7 KGS Core and Other Competencies.
+ */
+
 import React, { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -76,26 +82,28 @@ const normVec = (v: [number, number, number]): [number, number, number] => {
 const LIGHT_KEY = normVec([-0.42, -0.66, 0.62]);
 const LIGHT_HALF = normVec([LIGHT_KEY[0], LIGHT_KEY[1], LIGHT_KEY[2] + 1]);
 
-// Timeline starts cleanly on Step 1 (01 · Product development & engineering) directly below Hero
-const TOTAL_UNITS = 12.1;
+// One smooth scroll step per competency across all 7 competencies (3 Core + 4 Other)
+const TOTAL_UNITS = 8.95;
 
 const SEGMENTS: Record<string, [number, number]> = {
-  s1: [0, 1.55],
-  toS1b: [1.55, 1.95],
-  s1b: [1.95, 3.1],
-  toS2: [3.1, 3.5],
-  s2: [3.5, 4.65],
-  toS3: [4.65, 5.05],
-  s3: [5.05, 6.25],
-  toS4: [6.25, 6.65],
-  s4: [6.65, 7.8],
-  toS5: [7.8, 8.3],
-  s5: [8.3, 9.5],
-  toSys: [9.5, 10.1],
-  sys: [10.1, 11.05],
-  toRes: [11.05, 11.5],
-  res: [11.5, 12.0],
-  end: [12.0, TOTAL_UNITS],
+  s1: [0, 0.80],
+  toS2: [0.80, 1.00],
+  s2: [1.00, 1.80],
+  toS3: [1.80, 2.00],
+  s3: [2.00, 2.80],
+  toS4: [2.80, 3.00],
+  s4: [3.00, 3.80],
+  toS5: [3.80, 4.00],
+  s5: [4.00, 4.80],
+  toS6: [4.80, 5.00],
+  s6: [5.00, 5.80],
+  toS7: [5.80, 6.00],
+  s7: [6.00, 6.80],
+  toSys: [6.80, 7.20],
+  sys: [7.20, 7.95],
+  toRes: [7.95, 8.25],
+  res: [8.25, 8.80],
+  end: [8.80, TOTAL_UNITS],
 };
 
 const SEGMENT_KEYS = Object.keys(SEGMENTS);
@@ -103,7 +111,7 @@ const midOf = (k: string) => (SEGMENTS[k][0] + SEGMENTS[k][1]) / 2;
 
 const MARK_UNITS = {
   light: midOf("toS2"),
-  secondary: midOf("toS5"),
+  secondary: midOf("toS7"),
 };
 
 const STEP_BANDS: [number, number, number][] = [
@@ -111,16 +119,19 @@ const STEP_BANDS: [number, number, number][] = [
   [2, midOf("toS2"), midOf("toS3")],
   [3, midOf("toS3"), midOf("toS4")],
   [4, midOf("toS4"), midOf("toS5")],
-  [5, midOf("toS5"), midOf("toSys")],
+  [5, midOf("toS5"), midOf("toS6")],
+  [6, midOf("toS6"), midOf("toS7")],
+  [7, midOf("toS7"), midOf("toSys")],
 ];
 
 const REDUCED_STOPS = [
-  { at: 0, until: midOf("toS1b") },
-  { at: SEGMENTS.s1b[1] - 0.02, until: midOf("toS2") },
+  { at: 0, until: midOf("toS2") },
   { at: SEGMENTS.s2[1] - 0.02, until: midOf("toS3") },
   { at: SEGMENTS.s3[1] - 0.02, until: midOf("toS4") },
   { at: SEGMENTS.s4[1] - 0.02, until: midOf("toS5") },
-  { at: SEGMENTS.s5[1] - 0.02, until: midOf("toSys") },
+  { at: SEGMENTS.s5[1] - 0.02, until: midOf("toS6") },
+  { at: SEGMENTS.s6[1] - 0.02, until: midOf("toS7") },
+  { at: SEGMENTS.s7[1] - 0.02, until: midOf("toSys") },
   { at: SEGMENTS.sys[1] - 0.02, until: midOf("toRes") },
   { at: TOTAL_UNITS, until: Infinity },
 ];
@@ -128,11 +139,12 @@ const REDUCED_STOPS = [
 const WHITE_GLOW = "rgba(255, 255, 255, 0.95)";
 const GLOW_COLORS: Record<string, string> = {
   s1: WHITE_GLOW,
-  s1b: WHITE_GLOW,
   s2: WHITE_GLOW,
   s3: WHITE_GLOW,
   s4: WHITE_GLOW,
-  s5: "rgba(56, 189, 248, 0.18)",
+  s5: WHITE_GLOW,
+  s6: WHITE_GLOW,
+  s7: "rgba(56, 189, 248, 0.18)",
   res: "rgba(114, 192, 44, 0.22)",
 };
 
@@ -181,45 +193,10 @@ const StatusBar = ({ time = "9:41", tone = "dark" }: { time?: string; tone?: "da
   </div>
 );
 
-const BrowserBar = ({ domain }: { domain: string }) => (
-  <div className="browser-bar" aria-hidden="true">
-    <span className="browser-bar__dots">
-      <i />
-      <i />
-      <i />
-    </span>
-    <span className="browser-bar__url">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M7 10V7.5a5 5 0 0 1 10 0V10h.5A1.5 1.5 0 0 1 19 11.5v8a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19.5v-8A1.5 1.5 0 0 1 6.5 10H7Zm2 0h6V7.5a3 3 0 0 0-6 0V10Z" />
-      </svg>
-      <span>{domain}</span>
-    </span>
-    <span className="browser-bar__plus">+</span>
-  </div>
-);
-
-const Monogram = ({ ring = false }: { ring?: boolean }) => (
-  <span className={ring ? "mono mono--ring" : "mono"} aria-hidden="true">
-    <span>K</span>
-  </span>
-);
-
 const CheckBadgeSvg = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
     <path d="m9 12 2 2 4-4" />
-  </svg>
-);
-
-const ChevRight = ({ className }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="m9 5 7 7-7 7" />
-  </svg>
-);
-
-const ChevLeft = ({ className }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="m15 5-7 7 7 7" />
   </svg>
 );
 
@@ -283,7 +260,7 @@ const CompetencyVisualCard = ({
 
 export function SvayamPhoneStage() {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const { steps, system, result, demo, stepNames } = KGS_SVAYAM_DATA;
+  const { steps, system, result, stepNames } = KGS_SVAYAM_DATA;
 
   const jumpToStep = (stepIndex: number) => {
     const sec = sectionRef.current;
@@ -291,14 +268,16 @@ export function SvayamPhoneStage() {
     const total = sec.offsetHeight - window.innerHeight;
     if (total <= 0) return;
     const targetUnits = [
-      0.05,
-      SEGMENTS.s2[1] - 0.14,
-      SEGMENTS.s3[1] - 0.14,
-      SEGMENTS.s4[1] - 0.14,
-      SEGMENTS.s5[1] - 0.14,
+      0.04,
+      SEGMENTS.s2[0] + 0.18,
+      SEGMENTS.s3[0] + 0.18,
+      SEGMENTS.s4[0] + 0.18,
+      SEGMENTS.s5[0] + 0.18,
+      SEGMENTS.s6[0] + 0.18,
+      SEGMENTS.s7[0] + 0.18,
     ][stepIndex];
     const targetY = sec.offsetTop + (targetUnits / TOTAL_UNITS) * total;
-    smoothScrollTo(targetY, { duration: 1.4 });
+    smoothScrollTo(targetY, { duration: 0.9 });
   };
 
   useLayoutEffect(() => {
@@ -445,17 +424,18 @@ export function SvayamPhoneStage() {
         const POSES: Record<string, PoseCfg> = {
           s1: { rx: 3.5 * amp, ry: -12 * amp },
           s1d: { rx: 2.5 * amp, ry: -7 * amp },
-          s1b: { rx: 3 * amp, ry: 12 * amp },
-          s1bd: { rx: 2 * amp, ry: 7 * amp },
-          s2: { rx: 3 * amp, ry: -11 * amp },
-          s2d: { rx: 2 * amp, ry: -6 * amp },
-          s3: { rx: 2 * amp, ry: 12 * amp },
-          s3e: { rx: 4 * amp, ry: 22 * amp },
-          s3d: { rx: 2 * amp, ry: 9 * amp },
-          s4: { rx: 3 * amp, ry: -10 * amp },
-          s4d: { rx: 2 * amp, ry: -5 * amp },
-          s5: { rx: 1 * amp, ry: 0 },
-          s5d: { rx: 1 * amp, ry: -5 * amp },
+          s2: { rx: 3 * amp, ry: 11 * amp },
+          s2d: { rx: 2 * amp, ry: 6 * amp },
+          s3: { rx: 3 * amp, ry: -11 * amp },
+          s3d: { rx: 2 * amp, ry: -6 * amp },
+          s4: { rx: 2 * amp, ry: 11 * amp },
+          s4d: { rx: 2 * amp, ry: 6 * amp },
+          s5: { rx: 3 * amp, ry: -10 * amp },
+          s5d: { rx: 2 * amp, ry: -5 * amp },
+          s6: { rx: 2 * amp, ry: 11 * amp },
+          s6d: { rx: 2 * amp, ry: 6 * amp },
+          s7: { rx: 1 * amp, ry: 0 },
+          s7d: { rx: 1 * amp, ry: -5 * amp },
           sys: {
             x: () => calcCenterCoords().centerX,
             y: () => calcCenterCoords().centerY,
@@ -497,11 +477,12 @@ export function SvayamPhoneStage() {
         gsap.set(beatChildren("s1"), { autoAlpha: 1, y: 0 });
         gsap.set(
           [
-            ...beatChildren("s1b"),
             ...beatChildren("s2"),
             ...beatChildren("s3"),
             ...beatChildren("s4"),
             ...beatChildren("s5"),
+            ...beatChildren("s6"),
+            ...beatChildren("s7"),
             ...beatChildren("res"),
             ...sysChildren,
             capY,
@@ -516,7 +497,6 @@ export function SvayamPhoneStage() {
         gsap.set(scrEl("site"), { autoAlpha: 1 });
         gsap.set(powerScreen, { autoAlpha: 0 });
         gsap.set(qAll(".pop"), { autoAlpha: 0, "--pz": 0 });
-        gsap.set(qAll(".tap"), { autoAlpha: 0, scale: 0.4 });
         gsap.set(glowEl, { "--glow": GLOW_COLORS.s1 });
         gsap.set(frameParts, { autoAlpha: 1 });
 
@@ -525,7 +505,7 @@ export function SvayamPhoneStage() {
         const visHud = (name: string) =>
           root.querySelector<HTMLElement>(`.scr-wrap[data-s="${name}"] .kgs-vis__hud`);
 
-        ["admin", "search", "ad", "ads", "chat"].forEach((name) => {
+        ["data", "search", "ads", "infra", "ad", "chat"].forEach((name) => {
           const img = visImg(name);
           const hud = visHud(name);
           if (img) gsap.set(img, { scale: 1.04 });
@@ -537,12 +517,12 @@ export function SvayamPhoneStage() {
         const lockSlots = qAll(".lk__slot");
         gsap.set(lockSlots, { autoAlpha: 0, "--rise": 1, "--slot": 0 });
 
-        // 5-screen Horizontal Fan-Out Renderer
-        const fanScreens = ["site", "search", "ad", "ads", "chat"].map(scrEl);
+        // 7-screen Horizontal Fan-Out Renderer (3 Core + 4 Other Competencies)
+        const fanScreens = ["site", "data", "search", "ads", "infra", "ad", "chat"].map(scrEl);
         const fanLabels = fanScreens.map(
           (s) => s.querySelector<HTMLElement>(".scr__label")!
         );
-        const fanState = { p: 0, o: wide ? 2 : 0 };
+        const fanState = { p: 0, o: wide ? 3 : 0 };
         const fanEase = gsap.parseEase("power2.inOut");
         let lastFanKey = "";
 
@@ -561,22 +541,22 @@ export function SvayamPhoneStage() {
             const off = i - fanState.o;
             const dist = Math.abs(off);
             const sign = Math.sign(off);
-            const stagger = wide ? 0.07 * Math.abs(i - 2) : 0;
+            const stagger = wide ? 0.045 * Math.abs(i - 3) : 0;
             const prog = fanEase(
               clamp01((fanState.p - stagger) / (1 - 0.14 * (wide ? 1 : 0)))
             );
 
             let tx: number, tz: number, rotY: number, sc: number;
             if (wide) {
-              tx = 16.6 * off;
-              tz = -(7.5 * Math.pow(dist, 1.25));
-              rotY = -(15 * off);
-              sc = 0.6;
+              tx = 11.4 * off;
+              tz = -(5.5 * Math.pow(dist, 1.2));
+              rotY = -(12 * off);
+              sc = 0.50;
             } else {
-              tx = sign * (12.5 * Math.min(dist, 1) + 4.5 * Math.max(0, dist - 1));
-              tz = -(11 * Math.min(dist, 2));
-              rotY = -(52 * Math.max(-1, Math.min(1, off)));
-              sc = 0.5;
+              tx = sign * (12.0 * Math.min(dist, 1) + 4.2 * Math.max(0, dist - 1));
+              tz = -(10 * Math.min(dist, 2));
+              rotY = -(48 * Math.max(-1, Math.min(1, off)));
+              sc = 0.48;
             }
 
             el.style.transform = `translate3d(${(tx * prog).toFixed(3)}em, 0, ${(tz * prog).toFixed(3)}em) rotateY(${(rotY * prog).toFixed(2)}deg) scale(${(1 + (sc - 1) * prog).toFixed(4)})`;
@@ -718,116 +698,128 @@ export function SvayamPhoneStage() {
             at
           );
 
-        // === STEP 1a (SOFTWARE / PRODUCT DEVELOPMENT — IMMEDIATE ENTRY) ===
-        fillBar(0, 0.02, SEGMENTS.s1b[1]);
-        tweenPose(POSES.s1, POSES.s1d, 0.15, SEGMENTS.s1[1], "none");
+        // === STEP 1 (CORE 01: SOFTWARE & PRODUCTS — 1 CLEAN SCROLL) ===
+        fillBar(0, 0.02, SEGMENTS.s1[1]);
+        tweenPose(POSES.s1, POSES.s1d, 0.08, SEGMENTS.s1[1], "none");
         if (siteImg) {
-          tl.fromTo(siteImg, { scale: 1.02 }, { scale: 1, duration: 1.3, ease: "none", immediateRender: false }, 0.1);
+          tl.fromTo(siteImg, { scale: 1.02 }, { scale: 1, duration: 0.72, ease: "none", immediateRender: false }, 0.05);
         }
-        popIn("enquiry", 0.55);
-        popOut("enquiry", 1.5);
-        beatOut(beatChildren("s1"), 1.54);
+        popIn("enquiry", 0.16, 0.1);
+        popOut("enquiry", SEGMENTS.toS2[0], 0.08);
+        beatOut(beatChildren("s1"), SEGMENTS.toS2[0], 0.14);
 
-        // === STEP 1b (COLLABORATIVE PRODUCT DELIVERY) ===
-        swapScreen("site", "admin", 1.66);
-        tweenPose(POSES.s1d, POSES.s1b, SEGMENTS.toS1b[0], SEGMENTS.toS1b[1] + 0.05);
-        tweenGlow("s1", "s1b", 1.65, 1.9);
-        beatIn(beatChildren("s1b"), 1.72);
-        tweenPose(POSES.s1b, POSES.s1bd, SEGMENTS.s1b[0] + 0.05, SEGMENTS.s1b[1], "none");
-        revealVisual("admin", 1.72, SEGMENTS.s1b[1]);
-        popIn("live", 2.18);
-        popOut("live", 3.04);
-        beatOut(beatChildren("s1b"), 3.08);
-
-        // === STEP 2 (DATA ENGINEERING & AI / ML — AI GATEWAY) ===
-        swapScreen("admin", "search", 3.18);
-        tweenPose(POSES.s1bd, POSES.s2, SEGMENTS.toS2[0], SEGMENTS.toS2[1]);
-        tweenGlow("s1b", "s2", 3.14, 3.45);
-        beatIn(beatChildren("s2"), 3.32);
+        // === STEP 2 (CORE 02: DATA ENGINEERING) ===
+        swapScreen("site", "data", SEGMENTS.toS2[0], 0.12);
+        tweenPose(POSES.s1d, POSES.s2, SEGMENTS.toS2[0], SEGMENTS.toS2[1]);
+        tweenGlow("s1", "s2", SEGMENTS.toS2[0], SEGMENTS.toS2[1]);
+        beatIn(beatChildren("s2"), SEGMENTS.toS2[0] + 0.08, 0.18);
         fillBar(1, SEGMENTS.s2[0], SEGMENTS.s2[1]);
         tweenPose(POSES.s2, POSES.s2d, SEGMENTS.s2[0], SEGMENTS.s2[1], "none");
-        revealVisual("search", 3.42, SEGMENTS.s2[1]);
-        popIn("rank", 3.85);
-        popOut("rank", SEGMENTS.toS3[0]);
-        beatOut(beatChildren("s2"), SEGMENTS.toS3[0]);
+        revealVisual("data", SEGMENTS.toS2[0] + 0.08, SEGMENTS.s2[1]);
+        popIn("data", SEGMENTS.s2[0] + 0.16, 0.1);
+        popOut("data", SEGMENTS.toS3[0], 0.08);
+        beatOut(beatChildren("s2"), SEGMENTS.toS3[0], 0.14);
 
-        // === STEP 3 (CYBERSECURITY & COMPLIANCE — KAIZEN DEFENSE) ===
-        swapScreen("search", "ad", 4.74);
+        // === STEP 3 (CORE 03: AI & ML) ===
+        swapScreen("data", "search", SEGMENTS.toS3[0], 0.12);
         tweenPose(POSES.s2d, POSES.s3, SEGMENTS.toS3[0], SEGMENTS.toS3[1]);
-        tweenGlow("s2", "s3", 4.7, 5.0);
-        beatIn(beatChildren("s3"), 4.86);
+        tweenGlow("s2", "s3", SEGMENTS.toS3[0], SEGMENTS.toS3[1]);
+        beatIn(beatChildren("s3"), SEGMENTS.toS3[0] + 0.08, 0.18);
         fillBar(2, SEGMENTS.s3[0], SEGMENTS.s3[1]);
-        tweenPose(POSES.s3, POSES.s3e, SEGMENTS.s3[0], 5.56, "power1.inOut");
-        tweenPose(POSES.s3e, POSES.s3d, 5.56, SEGMENTS.s3[1], "power1.inOut");
-        revealVisual("ad", 4.95, SEGMENTS.s3[1]);
-        popIn("adlive", 5.45);
-        popOut("adlive", SEGMENTS.toS4[0]);
-        beatOut(beatChildren("s3"), SEGMENTS.toS4[0]);
+        tweenPose(POSES.s3, POSES.s3d, SEGMENTS.s3[0], SEGMENTS.s3[1], "none");
+        revealVisual("search", SEGMENTS.toS3[0] + 0.08, SEGMENTS.s3[1]);
+        popIn("rank", SEGMENTS.s3[0] + 0.16, 0.1);
+        popOut("rank", SEGMENTS.toS4[0], 0.08);
+        beatOut(beatChildren("s3"), SEGMENTS.toS4[0], 0.14);
 
-        // === STEP 4 (CLOUD, DEVOPS & IT INFRASTRUCTURE) ===
-        swapScreen("ad", "ads", 6.34);
+        // === STEP 4 (OTHER 04: CLOUD & DEVOPS) ===
+        swapScreen("search", "ads", SEGMENTS.toS4[0], 0.12);
         tweenPose(POSES.s3d, POSES.s4, SEGMENTS.toS4[0], SEGMENTS.toS4[1]);
-        tweenGlow("s3", "s4", 6.3, 6.6);
-        beatIn(beatChildren("s4"), 6.46);
+        tweenGlow("s3", "s4", SEGMENTS.toS4[0], SEGMENTS.toS4[1]);
+        beatIn(beatChildren("s4"), SEGMENTS.toS4[0] + 0.08, 0.18);
         fillBar(3, SEGMENTS.s4[0], SEGMENTS.s4[1]);
         tweenPose(POSES.s4, POSES.s4d, SEGMENTS.s4[0], SEGMENTS.s4[1], "none");
-        revealVisual("ads", 6.55, SEGMENTS.s4[1]);
-        popIn("first", 7.05);
-        popOut("first", SEGMENTS.toS5[0]);
-        beatOut(beatChildren("s4"), SEGMENTS.toS5[0]);
+        revealVisual("ads", SEGMENTS.toS4[0] + 0.08, SEGMENTS.s4[1]);
+        popIn("first", SEGMENTS.s4[0] + 0.16, 0.1);
+        popOut("first", SEGMENTS.toS5[0], 0.08);
+        beatOut(beatChildren("s4"), SEGMENTS.toS5[0], 0.14);
 
-        // === STEP 5 (TALENT ACQUISITION & CORPORATE L&D) ===
-        swapScreen("ads", "chat", 7.9, 0.16);
+        // === STEP 5 (OTHER 05: IT INFRASTRUCTURE MANAGEMENT) ===
+        swapScreen("ads", "infra", SEGMENTS.toS5[0], 0.12);
         tweenPose(POSES.s4d, POSES.s5, SEGMENTS.toS5[0], SEGMENTS.toS5[1]);
-        tweenGlow("s4", "s5", 7.85, 8.25);
-        tweenAlpha(siriEl, 0, 1, 8.0, 0.2);
-        beatIn(beatChildren("s5"), 8.1);
+        tweenGlow("s4", "s5", SEGMENTS.toS5[0], SEGMENTS.toS5[1]);
+        beatIn(beatChildren("s5"), SEGMENTS.toS5[0] + 0.08, 0.18);
         fillBar(4, SEGMENTS.s5[0], SEGMENTS.s5[1]);
         tweenPose(POSES.s5, POSES.s5d, SEGMENTS.s5[0], SEGMENTS.s5[1], "none");
-        revealVisual("chat", 8.15, SEGMENTS.s5[1]);
-        popIn("fast", 8.45);
-        popOut("fast", 8.95, 0.08);
-        popIn("booked", 8.98);
-        popOut("booked", SEGMENTS.toSys[0]);
-        beatOut(beatChildren("s5"), SEGMENTS.toSys[0]);
+        revealVisual("infra", SEGMENTS.toS5[0] + 0.08, SEGMENTS.s5[1]);
+        popIn("noc", SEGMENTS.s5[0] + 0.16, 0.1);
+        popOut("noc", SEGMENTS.toS6[0], 0.08);
+        beatOut(beatChildren("s5"), SEGMENTS.toS6[0], 0.14);
 
-        // === SYSTEM OVERVIEW 5-SCREEN FAN-OUT ===
-        tweenAlpha(progressEl, 1, 0, 9.52, 0.12);
-        tweenAlpha(capC, 1, 0, 9.5, 0.08);
-        tweenAlpha(siriEl, 1, 0, 9.51, 0.12);
-        tweenPose(POSES.s5d, POSES.sys, SEGMENTS.toSys[0], 9.88);
-        tweenAlpha(frameParts, 1, 0, 9.82, 0.12);
-        tweenAlpha(fadeEl, 1, 0, 9.82, 0.12);
-        tweenAlpha([scrEl("site"), scrEl("search"), scrEl("ad"), scrEl("ads")], 0, 1, 9.84, 0.04);
-        tl.fromTo(fanState, { p: 0 }, { p: 1, duration: 0.34, ease: "power3.inOut", immediateRender: false }, 9.84);
-        beatIn(sysChildren, 9.94);
-        tweenAlpha(flowEl, 0, 1, 10.04, 0.12);
+        // === STEP 6 (OTHER 06: CYBERSECURITY) ===
+        swapScreen("infra", "ad", SEGMENTS.toS6[0], 0.12);
+        tweenPose(POSES.s5d, POSES.s6, SEGMENTS.toS6[0], SEGMENTS.toS6[1]);
+        tweenGlow("s5", "s6", SEGMENTS.toS6[0], SEGMENTS.toS6[1]);
+        beatIn(beatChildren("s6"), SEGMENTS.toS6[0] + 0.08, 0.18);
+        fillBar(5, SEGMENTS.s6[0], SEGMENTS.s6[1]);
+        tweenPose(POSES.s6, POSES.s6d, SEGMENTS.s6[0], SEGMENTS.s6[1], "none");
+        revealVisual("ad", SEGMENTS.toS6[0] + 0.08, SEGMENTS.s6[1]);
+        popIn("adlive", SEGMENTS.s6[0] + 0.16, 0.1);
+        popOut("adlive", SEGMENTS.toS7[0], 0.08);
+        beatOut(beatChildren("s6"), SEGMENTS.toS7[0], 0.14);
+
+        // === STEP 7 (OTHER 07: IT CONSULTING SERVICES) ===
+        swapScreen("ad", "chat", SEGMENTS.toS7[0], 0.12);
+        tweenPose(POSES.s6d, POSES.s7, SEGMENTS.toS7[0], SEGMENTS.toS7[1]);
+        tweenGlow("s6", "s7", SEGMENTS.toS7[0], SEGMENTS.toS7[1]);
+        tweenAlpha(siriEl, 0, 1, SEGMENTS.toS7[0] + 0.06, 0.14);
+        beatIn(beatChildren("s7"), SEGMENTS.toS7[0] + 0.08, 0.18);
+        fillBar(6, SEGMENTS.s7[0], SEGMENTS.s7[1]);
+        tweenPose(POSES.s7, POSES.s7d, SEGMENTS.s7[0], SEGMENTS.s7[1], "none");
+        revealVisual("chat", SEGMENTS.toS7[0] + 0.08, SEGMENTS.s7[1]);
+        popIn("fast", SEGMENTS.s7[0] + 0.14, 0.1);
+        popOut("fast", SEGMENTS.s7[0] + 0.44, 0.08);
+        popIn("booked", SEGMENTS.s7[0] + 0.48, 0.1);
+        popOut("booked", SEGMENTS.toSys[0], 0.08);
+        beatOut(beatChildren("s7"), SEGMENTS.toSys[0], 0.14);
+
+        // === SYSTEM OVERVIEW 7-SCREEN FAN-OUT ===
+        tweenAlpha(progressEl, 1, 0, SEGMENTS.toSys[0], 0.12);
+        tweenAlpha(capC, 1, 0, SEGMENTS.toSys[0], 0.08);
+        tweenAlpha(siriEl, 1, 0, SEGMENTS.toSys[0], 0.1);
+        tweenPose(POSES.s7d, POSES.sys, SEGMENTS.toSys[0], SEGMENTS.toSys[1]);
+        tweenAlpha(frameParts, 1, 0, SEGMENTS.toSys[0] + 0.14, 0.1);
+        tweenAlpha(fadeEl, 1, 0, SEGMENTS.toSys[0] + 0.14, 0.1);
+        tweenAlpha([scrEl("site"), scrEl("data"), scrEl("search"), scrEl("ads"), scrEl("infra"), scrEl("ad")], 0, 1, SEGMENTS.toSys[0] + 0.16, 0.04);
+        tl.fromTo(fanState, { p: 0 }, { p: 1, duration: 0.25, ease: "power3.inOut", immediateRender: false }, SEGMENTS.toSys[0] + 0.16);
+        beatIn(sysChildren, SEGMENTS.sys[0] - 0.06, 0.18);
+        tweenAlpha(flowEl, 0, 1, SEGMENTS.sys[0], 0.12);
         tweenPose(POSES.sys, POSES.sysd, SEGMENTS.sys[0], SEGMENTS.sys[1], "none");
         if (!wide) {
-          tl.fromTo(fanState, { o: 0 }, { o: 4, duration: 0.82, ease: "power1.inOut", immediateRender: false }, 10.14);
+          tl.fromTo(fanState, { o: 0 }, { o: 6, duration: 0.65, ease: "power1.inOut", immediateRender: false }, SEGMENTS.sys[0] + 0.05);
         }
 
         // === RESULTS 360° SUMMARY SCREEN ===
         tweenAlpha(flowEl, 1, 0, SEGMENTS.toRes[0], 0.08);
-        beatOut(sysChildren, SEGMENTS.toRes[0]);
-        tl.fromTo(fanState, { p: 1 }, { p: 0, duration: 0.3, ease: "power3.inOut", immediateRender: false }, 11.08);
-        tweenVar(glowEl, "--glow", GLOW_COLORS.s5, GLOW_COLORS.res, 11.08, 11.18, "none");
-        tweenAlpha(frameParts, 0, 1, 11.2, 0.12);
-        tweenAlpha(fadeEl, 0, 1, 11.2, 0.12);
+        beatOut(sysChildren, SEGMENTS.toRes[0], 0.14);
+        tl.fromTo(fanState, { p: 1 }, { p: 0, duration: 0.22, ease: "power3.inOut", immediateRender: false }, SEGMENTS.toRes[0] + 0.04);
+        tweenVar(glowEl, "--glow", GLOW_COLORS.s7, GLOW_COLORS.res, SEGMENTS.toRes[0], SEGMENTS.toRes[1], "none");
+        tweenAlpha(frameParts, 0, 1, SEGMENTS.toRes[0] + 0.12, 0.1);
+        tweenAlpha(fadeEl, 0, 1, SEGMENTS.toRes[0] + 0.12, 0.1);
         tweenAlpha(
-          [scrEl("site"), scrEl("search"), scrEl("ad"), scrEl("ads"), scrEl("chat")],
+          [scrEl("site"), scrEl("data"), scrEl("search"), scrEl("ads"), scrEl("infra"), scrEl("ad"), scrEl("chat")],
           1,
           0,
-          11.28,
+          SEGMENTS.toRes[0] + 0.16,
           0.06
         );
-        tweenAlpha(scrEl("lock"), 0, 1, 11.26, 0.1);
-        tweenPose(POSES.sysd, POSES.res, 11.18, SEGMENTS.toRes[1]);
-        tweenAlpha(capY, 0, 1, 11.38, 0.12);
-        beatIn(beatChildren("res"), 11.34);
+        tweenAlpha(scrEl("lock"), 0, 1, SEGMENTS.toRes[0] + 0.15, 0.1);
+        tweenPose(POSES.sysd, POSES.res, SEGMENTS.toRes[0] + 0.08, SEGMENTS.toRes[1]);
+        tweenAlpha(capY, 0, 1, SEGMENTS.toRes[1], 0.12);
+        beatIn(beatChildren("res"), SEGMENTS.res[0] - 0.04, 0.18);
         tweenPose(POSES.res, POSES.resd, SEGMENTS.res[0], SEGMENTS.end[1], "none");
 
-        [11.55, 11.66, 11.77, 11.88].forEach((tAt, idx) => {
+        [SEGMENTS.res[0] + 0.08, SEGMENTS.res[0] + 0.16, SEGMENTS.res[0] + 0.24, SEGMENTS.res[0] + 0.32].forEach((tAt, idx) => {
           tl.fromTo(
             lockSlots[idx],
             { autoAlpha: 0, "--rise": 1 },
@@ -963,11 +955,10 @@ export function SvayamPhoneStage() {
           </p>
         </div>
 
-        {/* 6 CONNECTED CAPABILITY BEATS + RESULT BEAT */}
+        {/* 7 CONNECTED COMPETENCY BEATS + RESULT BEAT */}
         <div className="story__copy">
           {steps.map((s) => (
             <div className="beat" data-beat={s.id} key={s.id} aria-hidden="true">
-              <p className="beat__eyebrow">{s.eyebrow}</p>
               <p className="beat__title">{s.title}</p>
               <p className="beat__body">{renderStrongCopy(s.body)}</p>
             </div>
@@ -985,9 +976,9 @@ export function SvayamPhoneStage() {
               ))}
             </h2>
             <div className="beat__cta">
-              <button type="button" className="btn btn--lg" data-contact="true">
+              <a href="#work" className="btn btn--lg">
                 {result.cta}
-              </button>
+              </a>
             </div>
             <p className="beat__note">{result.note}</p>
           </div>
@@ -1039,14 +1030,14 @@ export function SvayamPhoneStage() {
               <div className="ph__face">
                 <div className="ph__frame" />
                 <div className="ph__screen">
-                  {/* SCREEN 1: SOFTWARE / PRODUCT DEVELOPMENT VISUAL (.site) */}
+                  {/* SCREEN 1: SOFTWARE & PRODUCTS (.site) */}
                   <div className="scr-wrap" data-s="site">
                     <div className="scr scr--site" data-ui="dark" style={{ "--i": 0 } as React.CSSProperties}>
                       <CompetencyVisualCard
                         imageSrc="/images/competencies/software-product.jpg"
-                        badge="Core 01 · Software & Product Development"
-                        title="Ware Hub 360, Kaizen Care & SaaS Platforms"
-                        chips={["Discovery & UX", "Enterprise APIs", "Automated QA"]}
+                        badge="Software & Product Development"
+                        title="Ware Hub 360, Kaizen Care & Custom Apps"
+                        chips={["Web & SaaS", "Enterprise APIs", "Quality Assurance"]}
                       />
                     </div>
                     <p className="scr__label">
@@ -1055,27 +1046,14 @@ export function SvayamPhoneStage() {
                     </p>
                   </div>
 
-                  {/* SCREEN 1b: COLLABORATIVE PRODUCT DELIVERY (.adm) */}
-                  <div className="scr-wrap" data-s="admin">
-                    <div className="scr scr--admin" data-ui="light" style={{ "--i": 1 } as React.CSSProperties}>
-                      <CompetencyVisualCard
-                        imageSrc="/images/competencies/sprint-delivery.jpg"
-                        badge="Collaborative Product Delivery"
-                        title="Transparent Sprint Milestones From UX to Release"
-                        chips={["UX Wireframes", "API & Code", "QA Release Gates"]}
-                        tone="light"
-                      />
-                    </div>
-                  </div>
-
-                  {/* SCREEN 2: DATA ENGINEERING & AI / ML — AI GATEWAY (.g) */}
-                  <div className="scr-wrap" data-s="search">
-                    <div className="scr scr--search" data-ui="dark" style={{ "--i": 2 } as React.CSSProperties}>
+                  {/* SCREEN 2: DATA ENGINEERING (.data) */}
+                  <div className="scr-wrap" data-s="data">
+                    <div className="scr scr--data" data-ui="dark" style={{ "--i": 1 } as React.CSSProperties}>
                       <CompetencyVisualCard
                         imageSrc="/images/competencies/data-ai-gateway.jpg"
-                        badge="Core 02 & 03 · Data Engineering & AI / ML"
-                        title="Data Warehouses, BI & Governed AI Gateway"
-                        chips={["Snowflake & BigQuery", "BI & ML Models", "AI Gateway Guardrails"]}
+                        badge="Data Engineering"
+                        title="Data Pipelines, Warehouses & Live Dashboards"
+                        chips={["Snowflake & BigQuery", "Data Pipelines", "BI Reporting"]}
                       />
                     </div>
                     <p className="scr__label">
@@ -1084,14 +1062,14 @@ export function SvayamPhoneStage() {
                     </p>
                   </div>
 
-                  {/* SCREEN 3: CYBERSECURITY & COMPLIANCE — KAIZEN DEFENSE (.ig) */}
-                  <div className="scr-wrap" data-s="ad">
-                    <div className="scr scr--ad" data-ui="dark" style={{ "--i": 3 } as React.CSSProperties}>
+                  {/* SCREEN 3: ARTIFICIAL INTELLIGENCE & ML (.search) */}
+                  <div className="scr-wrap" data-s="search">
+                    <div className="scr scr--search" data-ui="dark" style={{ "--i": 2 } as React.CSSProperties}>
                       <CompetencyVisualCard
-                        imageSrc="/images/competencies/cybersecurity-defense.jpg"
-                        badge="Other · Cybersecurity & Compliance"
-                        title="Zero-Trust Architecture & Kaizen Defense"
-                        chips={["Threat Modelling", "Penetration Testing", "SOC 2 · ISO 27001"]}
+                        imageSrc="/images/services/hero-engineering.jpg"
+                        badge="AI & Machine Learning"
+                        title="Smart Automation & Governed AI Gateway"
+                        chips={["AI Workflows", "Model Routing", "Safe Guardrails"]}
                       />
                     </div>
                     <p className="scr__label">
@@ -1100,14 +1078,14 @@ export function SvayamPhoneStage() {
                     </p>
                   </div>
 
-                  {/* SCREEN 4: CLOUD, DEVOPS & IT INFRASTRUCTURE (.ads) */}
+                  {/* SCREEN 4: CLOUD & DEVOPS (.ads) */}
                   <div className="scr-wrap" data-s="ads">
-                    <div className="scr scr--ads" data-ui="dark" style={{ "--i": 4 } as React.CSSProperties}>
+                    <div className="scr scr--ads" data-ui="dark" style={{ "--i": 3 } as React.CSSProperties}>
                       <CompetencyVisualCard
                         imageSrc="/images/competencies/cloud-devops-infra.jpg"
-                        badge="Other · Cloud, DevOps & 24/7 IT Infra"
-                        title="Multi-Cloud Automation & Continuous NOC Ops"
-                        chips={["AWS · Azure · GCP", "CI/CD Pipelines", "99.9% Uptime SLA"]}
+                        badge="Cloud & DevOps"
+                        title="Cloud Setups & Smooth Deployments"
+                        chips={["AWS · Azure · GCP", "Automation", "Zero-Downtime"]}
                       />
                     </div>
                     <p className="scr__label">
@@ -1116,14 +1094,14 @@ export function SvayamPhoneStage() {
                     </p>
                   </div>
 
-                  {/* SCREEN 5: TALENT ACQUISITION & CORPORATE L&D (.wa) */}
-                  <div className="scr-wrap" data-s="chat">
-                    <div className="scr scr--chat" data-ui="light" style={{ "--i": 5 } as React.CSSProperties}>
+                  {/* SCREEN 5: IT INFRASTRUCTURE MANAGEMENT (.infra) */}
+                  <div className="scr-wrap" data-s="infra">
+                    <div className="scr scr--infra" data-ui="dark" style={{ "--i": 4 } as React.CSSProperties}>
                       <CompetencyVisualCard
-                        imageSrc="/images/competencies/talent-corporate-ld.jpg"
-                        badge="Other · Talent Acquisition & Corporate L&D"
-                        title="Hire-Train-Deploy Teams & CWDP / CSAP Tracks"
-                        chips={["CWDP (6 Months)", "CSAP (1 Month)", "Vetted Engineers"]}
+                        imageSrc="/images/services/managed-noc.jpg"
+                        badge="IT Infrastructure Management"
+                        title="24/7 Server, Network & Cloud Monitoring"
+                        chips={["24/7 Support", "System Health", "Fast Triage"]}
                       />
                     </div>
                     <p className="scr__label">
@@ -1132,24 +1110,56 @@ export function SvayamPhoneStage() {
                     </p>
                   </div>
 
-                  {/* SCREEN 6: 360° ENTERPRISE ARCHITECTURE MATRIX (.lk) */}
+                  {/* SCREEN 6: CYBERSECURITY (.ad) */}
+                  <div className="scr-wrap" data-s="ad">
+                    <div className="scr scr--ad" data-ui="dark" style={{ "--i": 5 } as React.CSSProperties}>
+                      <CompetencyVisualCard
+                        imageSrc="/images/competencies/cybersecurity-defense.jpg"
+                        badge="Cybersecurity"
+                        title="Threat Checks & Kaizen Defense"
+                        chips={["Risk Testing", "Cloud Security", "Compliance"]}
+                      />
+                    </div>
+                    <p className="scr__label">
+                      <b>6</b>
+                      {system.labels[5]}
+                    </p>
+                  </div>
+
+                  {/* SCREEN 7: IT CONSULTING SERVICES (.chat) */}
+                  <div className="scr-wrap" data-s="chat">
+                    <div className="scr scr--chat" data-ui="light" style={{ "--i": 6 } as React.CSSProperties}>
+                      <CompetencyVisualCard
+                        imageSrc="/images/services/engineering-pod.jpg"
+                        badge="IT Consulting Services"
+                        title="System Upgrades & Tech Advisory"
+                        chips={["Tech Roadmaps", "Cloud Planning", "Delivery Guidance"]}
+                      />
+                    </div>
+                    <p className="scr__label">
+                      <b>7</b>
+                      {system.labels[6]}
+                    </p>
+                  </div>
+
+                  {/* SCREEN 8: 360° ENTERPRISE ARCHITECTURE MATRIX (.lk) */}
                   <div className="scr-wrap" data-s="lock">
-                    <div className="scr scr--lock" data-ui="dark" style={{ "--i": 6 } as React.CSSProperties}>
+                    <div className="scr scr--lock" data-ui="dark" style={{ "--i": 7 } as React.CSSProperties}>
                       <div className="lk">
                         <div className="lk__wall" />
                         <StatusBar time="" tone="light" />
                         <div className="lk__head">
                           <p className="lk__date">KAIZENTRIX GLOBAL SOLUTIONS</p>
                           <p className="lk__time">360°</p>
-                          <p className="lk__sub">Core &amp; Other Competencies Connected</p>
+                          <p className="lk__sub">3 Core &amp; 4 Other Competencies Connected</p>
                         </div>
 
                         <div className="lk__stack">
                           {[
                             { n: 1, kind: "wa", app: "Core 01", when: "Products", title: "Software & Product Development", body: "SaaS, APIs, Ware Hub 360 & Kaizen Care", ic: <CodeSvg /> },
                             { n: 2, kind: "ig", app: "Core 02 & 03", when: "Data & AI", title: "Data Engineering & AI / ML", body: "Snowflake, BigQuery, BI & AI Gateway", ic: <SparkleSvg /> },
-                            { n: 3, kind: "web", app: "Other · Infra", when: "99.9% SLA", title: "Cloud, DevOps & IT Consulting", body: "AWS, Azure, GCP & 24/7 NOC Operations", ic: <CloudSvg /> },
-                            { n: 4, kind: "sec", app: "Other · Sec & L&D", when: "98% Score", title: "Cybersecurity & Talent Readiness", body: "Kaizen Defense, CWDP (6M) & CSAP (1M)", ic: <ShieldSvg /> },
+                            { n: 3, kind: "web", app: "Other 04 & 05", when: "Cloud & Infra", title: "Cloud, DevOps & IT Infrastructure Management", body: "AWS, Azure, GCP & 24/7 NOC Operations", ic: <CloudSvg /> },
+                            { n: 4, kind: "sec", app: "Other 06 & 07", when: "Security & Advisory", title: "Cybersecurity & IT Consulting", body: "Kaizen Defense, Roadmaps & Architecture Audits", ic: <ShieldSvg /> },
                           ].map((item) => (
                             <div className="lk__slot" data-n={item.n} key={item.n}>
                               <div className="lk__n">
@@ -1168,10 +1178,10 @@ export function SvayamPhoneStage() {
                         </div>
 
                         <div className="lk__dock kgs-lk-metrics">
-                          <div><b>80+</b><small>Projects</small></div>
-                          <div><b>98%</b><small>Security</small></div>
-                          <div><b>99.9%</b><small>Uptime</small></div>
-                          <div><b>50+</b><small>Clients</small></div>
+                          <div><b>11+ Yrs</b><small>Expertise</small></div>
+                          <div><b>896+</b><small>Clients</small></div>
+                          <div><b>17</b><small>Markets</small></div>
+                          <div><b>3 + 4</b><small>Competencies</small></div>
                         </div>
                       </div>
                     </div>
@@ -1210,11 +1220,41 @@ export function SvayamPhoneStage() {
                       </span>
                     </div>
 
+                    <div className="pop" data-pop="data">
+                      <span className="pop__ic pop__ic--blue">
+                        <SparkleSvg />
+                      </span>
+                      <span className="pop__t">
+                        <b>Data pipelines live</b>
+                        <small>Snowflake · BigQuery · ETL · BI</small>
+                      </span>
+                    </div>
+
                     <div className="pop" data-pop="rank">
                       <span className="pop__ic pop__ic--rank">AI</span>
                       <span className="pop__t">
                         <b>AI Gateway governed</b>
-                        <small>Snowflake · BigQuery · ML routing</small>
+                        <small>Agentic AI · AIOps · Routing</small>
+                      </span>
+                    </div>
+
+                    <div className="pop" data-pop="first">
+                      <span className="pop__ic pop__ic--blue">
+                        <CloudSvg />
+                      </span>
+                      <span className="pop__t">
+                        <b>Multi-Cloud CI/CD</b>
+                        <small>AWS · Azure · GCP · IaC</small>
+                      </span>
+                    </div>
+
+                    <div className="pop" data-pop="noc">
+                      <span className="pop__ic pop__ic--green">
+                        <CloudSvg />
+                      </span>
+                      <span className="pop__t">
+                        <b>24/7 Infra Management</b>
+                        <small>Hybrid Ops · Continuous NOC</small>
                       </span>
                     </div>
 
@@ -1224,17 +1264,7 @@ export function SvayamPhoneStage() {
                       </span>
                       <span className="pop__t">
                         <b>Kaizen Defense active</b>
-                        <small>98% posture · continuous triage</small>
-                      </span>
-                    </div>
-
-                    <div className="pop" data-pop="first">
-                      <span className="pop__ic pop__ic--blue">
-                        <CloudSvg />
-                      </span>
-                      <span className="pop__t">
-                        <b>Multi-Cloud &amp; 24/7 NOC</b>
-                        <small>AWS · Azure · GCP · 99.9% SLA</small>
+                        <small>Zero-trust · continuous triage</small>
                       </span>
                     </div>
 
@@ -1243,8 +1273,8 @@ export function SvayamPhoneStage() {
                         <SparkleSvg />
                       </span>
                       <span className="pop__t">
-                        <b>Corporate L&amp;D Track</b>
-                        <small>CWDP (6M) · CSAP (1M) upskilling</small>
+                        <b>IT Consulting &amp; Advisory</b>
+                        <small>Roadmaps · Cloud Economics</small>
                       </span>
                     </div>
 
@@ -1253,8 +1283,8 @@ export function SvayamPhoneStage() {
                         <CheckBadgeSvg />
                       </span>
                       <span className="pop__t">
-                        <b>Engineering bench ready</b>
-                        <small>Hire-Train-Deploy · Bengaluru</small>
+                        <b>Platforms ready below</b>
+                        <small>Ware Hub 360 · Kaizen Care · Defense · AI</small>
                       </span>
                     </div>
                   </div>

@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * @file 3D Tilt Interactive Card Wrapper
+ * @module src/components/interactive/InteractiveCard3D
+ * @description Pointer-reactive 3D perspective wrapper for product and corporate showcase cards.
+ */
+
 import React, { useState, useRef, MouseEvent } from "react";
 import { cn } from "@/lib/utils";
 

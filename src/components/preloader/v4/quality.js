@@ -1,3 +1,9 @@
+/**
+ * @file 3D Preloader Adaptive Quality Governor
+ * @module src/components/preloader/v4/quality
+ * @description GPU tier selector balancing DPR, shadow maps, and post-processing smoothness.
+ */
+
 // Adaptive quality governor: 3 tiers tuned for smooth frame times on integrated & discrete GPUs.
 export const TIERS = [
   { name: "Eco",      pixelRatio: 0.9,  msaa: 0, bloom: false, shadows: false },

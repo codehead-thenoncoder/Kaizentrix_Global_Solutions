@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * @file Student Portal Sticky Navigation Bar
+ * @module src/components/layout/StudentNavbar
+ * @description HTD portal navigation header linking academy routes and Student Talent desk.
+ */
+
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -21,7 +27,7 @@ export const StudentNavbar = () => {
     { label: "ABOUT US", href: "/about" },
     { label: "STUDENT PORTAL", href: "/student/dashboard" },
     { label: "ONLINE-LEARNING", href: "/learning" },
-    { label: "SUCCESS STORIES", href: "/talent" },
+    { label: "TALENT", href: "/student/talent" },
     { label: "NEW BATCHES", href: "/student/programmes#batches" },
     { label: "NEWS & INSIGHTS", href: "/about#insights" },
   ];

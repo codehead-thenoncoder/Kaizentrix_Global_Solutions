@@ -1,3 +1,9 @@
+/**
+ * @file 3D Reception Vector Wing Signage Generator
+ * @module src/components/preloader/v4/signageSvg
+ * @description Rasterizes 2048x2048 vector wing signage panels onto left HTD and right Company Profile walls.
+ */
+
 // Crisp 2048x2048 SVG-rasterized vector signage textures for the left Student & right Business 3D wings.
 import * as THREE from "three";
 

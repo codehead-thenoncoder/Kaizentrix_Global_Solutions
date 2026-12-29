@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * @file Corporate Services & Products Catalog (/services)
+ * @module src/app/services/page
+ * @description Overview of software development, cloud, AI, and proprietary KGS products.
+ */
+
 import React, { useState } from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
@@ -18,8 +24,6 @@ import {
   Briefcase,
   CheckCircle2,
   ArrowRight,
-  Server,
-  Zap,
 } from "lucide-react";
 
 export default function ServicesPage() {

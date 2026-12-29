@@ -1,22 +1,19 @@
 "use client";
 
+/**
+ * @file Corporate Overview & Leadership Page (/about)
+ * @module src/app/about/page
+ * @description Company story, values, and leadership showcase for the corporate portal.
+ */
+
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { KGS_COMPANY_INFO } from "@/lib/kgsData";
 import {
   ShieldCheck,
-  CheckCircle2,
-  Users,
-  Cpu,
-  Layers,
-  Globe2,
-  Sparkles,
   ArrowRight,
-  Target,
-  Award,
 } from "lucide-react";
 
 export default function AboutPage() {

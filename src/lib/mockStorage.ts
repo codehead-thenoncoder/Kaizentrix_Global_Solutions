@@ -1,3 +1,9 @@
+/**
+ * @file Student Portal LocalStorage State & Mock Persistence
+ * @module src/lib/mockStorage
+ * @description Provides client-side profile and application storage helpers for Student Portal routes.
+ */
+
 export interface StudentProfile {
   name: string;
   email: string;
@@ -25,31 +31,6 @@ export interface StudentApplication {
   status: "Pending" | "Under Review" | "Interview Scheduled" | "Selected" | "Completed";
   progressPct: number;
   notes: string;
-}
-
-export interface BusinessProfile {
-  companyName: string;
-  contactName: string;
-  email: string;
-  phone: string;
-  industry: string;
-  headquarters: string;
-  companySize: string;
-  engagementType: string;
-  activeContractorsCount: number;
-}
-
-export interface BusinessRequest {
-  id: string;
-  requestType: "Staffing Requisition" | "Product Development RFP" | "Cloud Assessment" | "Corporate L&D";
-  title: string;
-  headcountOrScope: string;
-  primaryTechStack: string;
-  timeline: string;
-  submittedDate: string;
-  status: "Submitted" | "Under Review" | "Shortlisting" | "Proposal Ready" | "Approved";
-  budgetRange: string;
-  details: string;
 }
 
 const DEFAULT_STUDENT: StudentProfile = {
@@ -103,58 +84,6 @@ const DEFAULT_APPLICATIONS: StudentApplication[] = [
   },
 ];
 
-const DEFAULT_BUSINESS: BusinessProfile = {
-  companyName: "Nexus Digital Systems",
-  contactName: "Priya Venkatesh",
-  email: "p.venkatesh@nexusdigital.io",
-  phone: "+91 98450 11223",
-  industry: "Banking & Financial Services (BFSI)",
-  headquarters: "Bengaluru, India",
-  companySize: "250-500 employees",
-  engagementType: "Hybrid (Contract Staffing + Cloud Governance)",
-  activeContractorsCount: 8,
-};
-
-const DEFAULT_REQUESTS: BusinessRequest[] = [
-  {
-    id: "REQ-BIZ-2041",
-    requestType: "Staffing Requisition",
-    title: "Full-Stack Python & React Developers (3 Headcount)",
-    headcountOrScope: "3 Engineers (Mid-Senior level)",
-    primaryTechStack: "Python, FastAPI, Next.js, AWS ECS",
-    timeline: "Immediate (Within 2 weeks)",
-    submittedDate: "14 Nov 2026",
-    status: "Shortlisting",
-    budgetRange: "₹95,000 - ₹1,40,000 / month per engineer",
-    details: "Need dedicated talent for core transaction gateway rewrite with high availability SLA.",
-  },
-  {
-    id: "REQ-BIZ-1890",
-    requestType: "Cloud Assessment",
-    title: "Multi-Cloud Security & CIS Compliance Audit",
-    headcountOrScope: "Full Infrastructure Posture Review",
-    primaryTechStack: "AWS & Google Cloud (Multi-tenant)",
-    timeline: "1 Month Engagement",
-    submittedDate: "02 Nov 2026",
-    status: "Proposal Ready",
-    budgetRange: "₹4,50,000 Fixed SOW",
-    details: "Automated scan and remediation playbook using Kaizen Defense architecture.",
-  },
-  {
-    id: "REQ-BIZ-1604",
-    requestType: "Corporate L&D",
-    title: "Custom CSAP Cohort for 20 Graduate Engineers",
-    headcountOrScope: "20 Fresh Hires",
-    primaryTechStack: "Agile, DevOps, Secure Coding, Clean Architecture",
-    timeline: "January 2027 Cohort",
-    submittedDate: "18 Oct 2026",
-    status: "Approved",
-    budgetRange: "Enterprise Training Contract",
-    details: "Intensive 4-week accelerator program to transition graduates to project readiness.",
-  },
-];
-
-// Helper safe storage utilities
 export const getStudentProfile = (): StudentProfile => {
   if (typeof window === "undefined") return DEFAULT_STUDENT;
   try {
@@ -184,12 +113,18 @@ export const getStudentApplications = (): StudentApplication[] => {
   }
 };
 
-export const addStudentApplication = (app: Omit<StudentApplication, "id" | "appliedDate" | "status" | "progressPct">): StudentApplication => {
+export const addStudentApplication = (
+  app: Omit<StudentApplication, "id" | "appliedDate" | "status" | "progressPct">
+): StudentApplication => {
   const current = getStudentApplications();
   const newApp: StudentApplication = {
     ...app,
     id: `APP-KGS-${Math.floor(1000 + Math.random() * 9000)}`,
-    appliedDate: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
+    appliedDate: new Date().toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    }),
     status: "Pending",
     progressPct: 20,
   };
@@ -198,48 +133,4 @@ export const addStudentApplication = (app: Omit<StudentApplication, "id" | "appl
     localStorage.setItem("kgs_student_apps", JSON.stringify(updated));
   }
   return newApp;
-};
-
-export const getBusinessProfile = (): BusinessProfile => {
-  if (typeof window === "undefined") return DEFAULT_BUSINESS;
-  try {
-    const saved = localStorage.getItem("kgs_biz_profile");
-    return saved ? JSON.parse(saved) : DEFAULT_BUSINESS;
-  } catch {
-    return DEFAULT_BUSINESS;
-  }
-};
-
-export const saveBusinessProfile = (profile: BusinessProfile): void => {
-  if (typeof window === "undefined") return;
-  try {
-    localStorage.setItem("kgs_biz_profile", JSON.stringify(profile));
-  } catch (e) {
-    console.error("Failed to save business profile", e);
-  }
-};
-
-export const getBusinessRequests = (): BusinessRequest[] => {
-  if (typeof window === "undefined") return DEFAULT_REQUESTS;
-  try {
-    const saved = localStorage.getItem("kgs_biz_requests");
-    return saved ? JSON.parse(saved) : DEFAULT_REQUESTS;
-  } catch {
-    return DEFAULT_REQUESTS;
-  }
-};
-
-export const addBusinessRequest = (req: Omit<BusinessRequest, "id" | "submittedDate" | "status">): BusinessRequest => {
-  const current = getBusinessRequests();
-  const newReq: BusinessRequest = {
-    ...req,
-    id: `REQ-BIZ-${Math.floor(1000 + Math.random() * 9000)}`,
-    submittedDate: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
-    status: "Submitted",
-  };
-  const updated = [newReq, ...current];
-  if (typeof window !== "undefined") {
-    localStorage.setItem("kgs_biz_requests", JSON.stringify(updated));
-  }
-  return newReq;
 };

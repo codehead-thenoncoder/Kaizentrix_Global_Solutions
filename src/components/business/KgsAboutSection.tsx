@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * @file Business Homepage About Section
+ * @module src/components/business/KgsAboutSection
+ * @description Concise company summary strip linking to /business/about and /student/talent.
+ */
+
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, GraduationCap } from "lucide-react";
@@ -34,9 +40,9 @@ export function KgsAboutSection() {
                 <span>About Kaizentrix &amp; Principles</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
-              <Link href="/business/talent" className="kgs-about__text-link">
+              <Link href="/student/talent" className="kgs-about__text-link">
                 <GraduationCap className="w-4 h-4" aria-hidden="true" />
-                <span>CWDP &amp; CSAP Talent Programs</span>
+                <span>HTD &amp; Talent Portal</span>
               </Link>
             </div>
           </div>

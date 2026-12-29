@@ -1,3 +1,4 @@
+/* @file Business Portal Core Design System & Layout Styles | Scoped visual tokens, hero ecosystem, 7-step competency stage, product showcase, and footer styles. */
 /* ========================================================================= */
 /* SVAYAM AI APPLE-GRADE DESIGN SYSTEM (PORTED FOR KGS ENTERPRISE PORTAL)    */
 /* ========================================================================= */
@@ -758,8 +759,8 @@ html.is-locked body {
 }
 
 .js .story {
-  height: calc((var(--units) + 1) * 100vh);
-  height: calc((var(--units) + 1) * 100svh);
+  height: calc((var(--units) * 0.42 + 1) * 100vh);
+  height: calc((var(--units) * 0.42 + 1) * 100svh);
 }
 
 .story__mark,
@@ -781,8 +782,8 @@ html.is-locked body {
 
 .story__stage {
   --copy-top: calc(12px + var(--nav-h) + 8px);
-  --copy-h: 192px;
-  --phone-top: calc(var(--copy-top) + var(--copy-h) + 34px);
+  --copy-h: 238px;
+  --phone-top: calc(var(--copy-top) + var(--copy-h) + 36px);
   --pw: min(68vw, 260px, calc((100svh - var(--phone-top) - 46px) / 2.05));
   width: 100%;
   height: 100vh;
@@ -1424,12 +1425,13 @@ html.is-locked body {
   }
 
   .story__copy {
-    left: calc(var(--frame-l) + 22px);
+    left: max(var(--gutter), calc(var(--frame-l) + 22px));
     width: min(calc(var(--frame) * 0.42), 455px);
     height: auto;
     top: 0;
     bottom: 0;
     right: auto;
+    padding-block: calc(var(--nav-h) + 16px) 72px;
   }
 
   .beat {
@@ -1590,6 +1592,16 @@ html.is-locked body {
   .pop[data-pop="music"] {
     top: calc(var(--e) * 16.5);
     left: calc(var(--e) * 1.4);
+  }
+
+  .pop[data-pop="data"] {
+    top: calc(var(--e) * 9.8);
+    left: calc(var(--e) * -4.6);
+  }
+
+  .pop[data-pop="noc"] {
+    top: calc(var(--e) * 14.2);
+    left: calc(var(--e) * -4.4);
   }
 
   .pop[data-pop="adlive"] {
@@ -1771,12 +1783,13 @@ html.is-locked body {
   }
 
   .story__progress {
-    gap: 10px;
+    gap: 8px;
     bottom: clamp(18px, 3svh, 30px);
+    max-width: min(96vw, 1080px);
   }
 
   .sp {
-    width: clamp(78px, 7.2vw, 108px);
+    width: clamp(82px, 8.2vw, 132px);
   }
 
   .sp span {
@@ -1787,7 +1800,7 @@ html.is-locked body {
     opacity: 0.5;
     transition: opacity 0.4s var(--ease), color 0.4s var(--ease);
     margin-top: 9px;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 500;
     line-height: 1;
     display: block;
@@ -1797,7 +1810,9 @@ html.is-locked body {
   .story__stage[data-step="2"] .sp[data-i="2"] span,
   .story__stage[data-step="3"] .sp[data-i="3"] span,
   .story__stage[data-step="4"] .sp[data-i="4"] span,
-  .story__stage[data-step="5"] .sp[data-i="5"] span {
+  .story__stage[data-step="5"] .sp[data-i="5"] span,
+  .story__stage[data-step="6"] .sp[data-i="6"] span,
+  .story__stage[data-step="7"] .sp[data-i="7"] span {
     opacity: 1;
     color: var(--fg);
   }
@@ -2042,8 +2057,8 @@ html[data-tone="dark"] .ph-shadow:before {
   mask-image: linear-gradient(90deg, #000, transparent 1.8em calc(100% - 1.8em), #000), linear-gradient(#000, transparent 2em calc(100% - 2em), #000);
 }
 
-.story__stage[data-live="toS5"] .ph__siri b,
-.story__stage[data-live="s5"] .ph__siri b,
+.story__stage[data-live="toS7"] .ph__siri b,
+.story__stage[data-live="s7"] .ph__siri b,
 .story__stage[data-live="toSys"] .ph__siri b {
   animation-play-state: running;
 }
@@ -2275,6 +2290,16 @@ html[data-tone="dark"] .pop__t small {
   left: calc(var(--e) * 0.6);
 }
 
+.pop[data-pop="data"] {
+  top: calc(var(--e) * 11.4);
+  left: calc(var(--e) * -4.6);
+}
+
+.pop[data-pop="noc"] {
+  top: calc(var(--e) * 17.8);
+  left: calc(var(--e) * -4.4);
+}
+
 .pop[data-pop="adlive"] {
   top: calc(var(--e) * 16.6);
   left: calc(var(--e) * -4.6);
@@ -2308,6 +2333,8 @@ html[data-tone="dark"] .pop__t small {
   }
 
   .pop[data-pop="live"],
+  .pop[data-pop="data"],
+  .pop[data-pop="noc"],
   .pop[data-pop="adlive"],
   .pop[data-pop="fast"] {
     left: calc(var(--e) * -1.6);
@@ -2315,6 +2342,14 @@ html[data-tone="dark"] .pop__t small {
 
   .pop[data-pop="booked"] {
     top: calc(var(--e) * 21.4);
+  }
+
+  .pop[data-pop="data"] {
+    top: calc(var(--e) * 8.8);
+  }
+
+  .pop[data-pop="noc"] {
+    top: calc(var(--e) * 15.6);
   }
 
   .pop[data-pop="adlive"] {
@@ -5015,11 +5050,60 @@ html[data-tone="dark"] .pop__t small {
   color: rgba(247, 245, 240, 0.72);
 }
 
+.cta__orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  pointer-events: none;
+  border: 1px dashed rgba(103, 232, 249, 0.22);
+}
+
+.cta__orbit--outer {
+  width: min(92vw, 880px);
+  aspect-ratio: 1 / 1;
+}
+
+.cta__orbit--inner {
+  width: min(68vw, 620px);
+  aspect-ratio: 1 / 1;
+  border-style: solid;
+  border-color: rgba(125, 211, 252, 0.14);
+}
+
+.cta__tagline-accent {
+  background: linear-gradient(92deg, #67e8f9 0%, #a5f3fc 52%, #78b833 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.cta__pillars {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.cta__pillars span {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  color: #e0f2fe;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(103, 232, 249, 0.25);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
 .cta__title {
   margin-top: 12px;
   color: #FFFFFF;
-  font-size: clamp(48px, min(9vw, 12vh), 108px) !important;
-  line-height: 1.01 !important;
+  font-size: clamp(44px, min(7.8vw, 10.5vh), 92px) !important;
+  line-height: 1.04 !important;
 }
 
 .cta__line {
@@ -5310,6 +5394,16 @@ html[data-tone="dark"] .pop__t small {
     left: calc(var(--e) * 1.8);
   }
 
+  .pop[data-pop="data"] {
+    top: calc(var(--e) * 8.8);
+    left: calc(var(--e) * -7.8);
+  }
+
+  .pop[data-pop="noc"] {
+    top: calc(var(--e) * 15.6);
+    left: calc(var(--e) * -7.4);
+  }
+
   .pop[data-pop="adlive"] {
     top: calc(var(--e) * 13.8);
     left: calc(var(--e) * -8.6);
@@ -5545,6 +5639,7 @@ html[data-tone="dark"] .pop__t small {
 }
 
 @media not all and (min-width: 900px) and (min-aspect-ratio: 1) {
+
   .mon-stand,
   .browser-bar,
   .site__nav {
@@ -5582,23 +5677,19 @@ html[data-tone="dark"] .pop__t small {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    rgba(4, 13, 33, 0.62) 0%,
-    rgba(4, 13, 33, 0.08) 28%,
-    rgba(4, 13, 33, 0.04) 54%,
-    rgba(4, 13, 33, 0.9) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(4, 13, 33, 0.62) 0%,
+      rgba(4, 13, 33, 0.08) 28%,
+      rgba(4, 13, 33, 0.04) 54%,
+      rgba(4, 13, 33, 0.9) 100%);
 }
 
 .kgs-vis--light .kgs-vis__scrim {
-  background: linear-gradient(
-    180deg,
-    rgba(15, 23, 42, 0.14) 0%,
-    rgba(15, 23, 42, 0) 26%,
-    rgba(15, 23, 42, 0) 54%,
-    rgba(7, 20, 44, 0.88) 100%
-  );
+  background: linear-gradient(180deg,
+      rgba(15, 23, 42, 0.14) 0%,
+      rgba(15, 23, 42, 0) 26%,
+      rgba(15, 23, 42, 0) 54%,
+      rgba(7, 20, 44, 0.88) 100%);
 }
 
 .kgs-vis__top {
@@ -6095,12 +6186,10 @@ html[data-tone="dark"] .pop__t small {
   top: -8%;
   left: -18%;
   transform: rotate(-16deg);
-  background: linear-gradient(
-    90deg,
-    rgba(34, 211, 238, 0.24) 0%,
-    rgba(14, 165, 233, 0.16) 45%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg,
+      rgba(34, 211, 238, 0.24) 0%,
+      rgba(14, 165, 233, 0.16) 45%,
+      transparent 100%);
   border-bottom: 1px solid rgba(103, 232, 249, 0.22);
   filter: blur(22px);
 }
@@ -6112,12 +6201,10 @@ html[data-tone="dark"] .pop__t small {
   top: 14%;
   left: -12%;
   transform: rotate(12deg);
-  background: linear-gradient(
-    90deg,
-    rgba(56, 189, 248, 0.16) 0%,
-    rgba(34, 211, 238, 0.1) 50%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg,
+      rgba(56, 189, 248, 0.16) 0%,
+      rgba(34, 211, 238, 0.1) 50%,
+      transparent 100%);
   border-top: 1px solid rgba(125, 211, 252, 0.18);
   filter: blur(18px);
 }
@@ -6129,12 +6216,10 @@ html[data-tone="dark"] .pop__t small {
   bottom: 4%;
   left: -14%;
   transform: rotate(-11deg);
-  background: linear-gradient(
-    90deg,
-    rgba(14, 165, 233, 0.22) 0%,
-    rgba(34, 211, 238, 0.12) 55%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg,
+      rgba(14, 165, 233, 0.22) 0%,
+      rgba(34, 211, 238, 0.12) 55%,
+      transparent 100%);
   filter: blur(26px);
 }
 
@@ -6151,9 +6236,9 @@ html[data-tone="dark"] .pop__t small {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.08fr);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.18fr);
   align-items: center;
-  gap: clamp(28px, 3.5vw, 56px);
+  gap: clamp(24px, 3vw, 48px);
 }
 
 .kgs-hero__copy {
@@ -6241,11 +6326,11 @@ html[data-tone="dark"] .pop__t small {
 .kgs-hero__metrics {
   margin-top: clamp(30px, 4.4vh, 46px);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
   list-style: none;
   padding-left: 0;
-  max-width: 540px;
+  max-width: 480px;
 }
 
 .kgs-hero__pillar {
@@ -6295,7 +6380,7 @@ html[data-tone="dark"] .pop__t small {
 }
 
 .kgs-eco-loading {
-  width: min(100%, 580px);
+  width: min(100%, 660px);
   aspect-ratio: 1 / 1;
   position: relative;
   display: grid;
@@ -6337,7 +6422,7 @@ html[data-tone="dark"] .pop__t small {
 .kgs-eco-stage,
 .kgs-eco-stage--wheel {
   position: relative;
-  width: min(100%, 580px);
+  width: min(100%, 660px);
   aspect-ratio: 1 / 1;
   margin-inline: auto;
   display: grid;
@@ -6408,6 +6493,7 @@ html[data-tone="dark"] .pop__t small {
 }
 
 @media (max-width: 600px) {
+
   .kgs-hero__pillars,
   .kgs-hero__metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -6434,7 +6520,7 @@ html[data-tone="dark"] .pop__t small {
 }
 
 /* ------------------------------------------------------------------------- */
-/* SECTION 02: WHY WE EXIST — SCROLL-DRIVEN MONITOR / SMARTPHONE STAGE       */
+/* SECTION 02: WHY WE EXIST - SCROLL-DRIVEN MONITOR / SMARTPHONE STAGE       */
 /* ------------------------------------------------------------------------- */
 .svayam-shell .kgs-why {
   padding-block: clamp(72px, 8vw, 112px) 0;
@@ -7076,7 +7162,7 @@ html[data-tone="dark"] .pop__t small {
 }
 
 /* ------------------------------------------------------------------------- */
-/* SECTION 03: OUR PRODUCTS — 3D STACKED INTERACTIVE PRODUCT DECK            */
+/* SECTION 03: OUR PRODUCTS - 3D STACKED INTERACTIVE PRODUCT DECK            */
 /* ------------------------------------------------------------------------- */
 .kgs-prod-deck {
   --cw: clamp(290px, 31vw, 420px);
@@ -7413,7 +7499,7 @@ html[data-tone="dark"] .pop__t small {
 }
 
 /* ------------------------------------------------------------------------- */
-/* SECTION 04: WHO WE ARE / ABOUT US — EDITORIAL COMPANY ECOSYSTEM           */
+/* SECTION 04: WHO WE ARE / ABOUT US - EDITORIAL COMPANY ECOSYSTEM           */
 /* ------------------------------------------------------------------------- */
 .kgs-about {
   padding-block: clamp(72px, 9vw, 128px);

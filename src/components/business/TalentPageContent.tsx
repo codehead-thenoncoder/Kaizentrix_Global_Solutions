@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * @file Talent & Placement Page Content
+ * @module src/components/business/TalentPageContent
+ * @description Reusable hiring models, technical roles, and campus deployment workflow for Student/Business portals.
+ */
+
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
@@ -26,8 +32,7 @@ type IconComponent = React.ComponentType<{
   strokeWidth?: number | string;
 }>;
 
-const cleanCopy = (text: string) =>
-  text.replace(/\s*[—–]\s*/g, ", ").replace(/ · /g, ", ");
+const cleanCopy = (text: string) => text.replace(/ · /g, ", ");
 
 const ROLE_ICONS: Record<string, IconComponent> = {
   "AI & ML Engineers": Brain,
@@ -76,12 +81,18 @@ const HOW_IT_WORKS = [
   },
 ];
 
-export default function TalentPageContent() {
+export default function TalentPageContent({
+  portal = "student",
+}: {
+  portal?: "student" | "business";
+}) {
   const [activeModelIdx, setActiveModelIdx] = useState(0);
   const [activeStepIdx, setActiveStepIdx] = useState(0);
   const [pauseStepCycle, setPauseStepCycle] = useState(false);
 
   const howSectionRef = useRef<HTMLElement>(null);
+  const contactHref = portal === "student" ? "/contact" : "/business/contact";
+  const topOffsetClass = portal === "student" ? "pt-20 sm:pt-24" : "pt-10 sm:pt-14";
 
   const activeModel = KGS_TALENT_MODELS[activeModelIdx] ?? KGS_TALENT_MODELS[0];
   const activeVisual = MODEL_VISUALS[activeModel.id] ?? MODEL_VISUALS.contract;
@@ -171,7 +182,7 @@ export default function TalentPageContent() {
   return (
     <div className="bg-[#F7F5F0] text-[#162038]">
       {/* Hero: Asymmetric Split + Borderless Metrics Strip (No Boxes) */}
-      <section className="bg-[#F7F5F0] pt-10 pb-14 sm:pt-14 sm:pb-16 border-b border-[#DCD7CD]">
+      <section className={`bg-[#F7F5F0] ${topOffsetClass} pb-14 sm:pb-16 border-b border-[#DCD7CD]`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-5">
@@ -187,7 +198,7 @@ export default function TalentPageContent() {
 
               <div className="pt-2 flex flex-wrap items-center gap-5">
                 <Link
-                  href="/business/contact"
+                  href={contactHref}
                   className="px-6 py-3 rounded-full bg-[#1266BE] hover:bg-[#0E54A0] text-white font-semibold text-xs uppercase tracking-wider shadow-sm transition-all active:scale-[0.98] whitespace-nowrap inline-flex items-center gap-2"
                 >
                   <span>Discuss Staffing Needs</span>
@@ -249,7 +260,7 @@ export default function TalentPageContent() {
                 return (
                   <Link
                     key={role.title}
-                    href="/business/contact"
+                    href={contactHref}
                     className="group relative bg-[#F4F8FC] hover:bg-white p-7 sm:p-8 flex flex-col justify-between gap-6 transition-colors duration-300"
                   >
                     <span
@@ -280,7 +291,7 @@ export default function TalentPageContent() {
         </div>
       </section>
 
-      {/* Section 2: Staffing & Placement Models (Interactive Split Showcase — Unique Image per Tab) */}
+      {/* Section 2: Staffing & Placement Models (Interactive Split Showcase - Unique Image per Tab) */}
       <section id="models" className="bg-white py-16 sm:py-24 border-b border-[#DCD7CD]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="lg:col-span-6 space-y-6">
@@ -333,7 +344,7 @@ export default function TalentPageContent() {
 
             <div className="pt-2">
               <Link
-                href="/business/contact"
+                href={contactHref}
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1266BE] hover:bg-[#0E54A0] text-white font-semibold text-xs uppercase tracking-wider transition-all active:scale-[0.98] shadow-sm whitespace-nowrap"
               >
                 <span>Discuss Staffing Needs</span>

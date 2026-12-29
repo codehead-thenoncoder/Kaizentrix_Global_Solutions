@@ -1,9 +1,14 @@
 "use client";
 
+/**
+ * @file Corporate Contact & Consultation Page (/contact)
+ * @module src/app/contact/page
+ * @description General inquiry form and office locations for Kaizentrix Global Solutions.
+ */
+
 import React, { useState } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
-import { KGS_COMPANY_INFO } from "@/lib/kgsData";
 import {
   MapPin,
   Phone,
@@ -134,7 +139,7 @@ export default function ContactPage() {
                       </div>
                       <div>
                         <span className="font-semibold text-white block">Operating Hours (IST)</span>
-                        <span>Monday &ndash; Friday: 9:00 AM &ndash; 6:30 PM</span>
+                        <span>Monday - Friday: 9:00 AM - 6:30 PM</span>
                       </div>
                     </div>
                   </div>

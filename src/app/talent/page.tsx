@@ -1,18 +1,21 @@
 "use client";
 
+/**
+ * @file Corporate Talent & Placement Overview (/talent)
+ * @module src/app/talent/page
+ * @description Entry overview of KGS hiring pipelines and staffing solutions.
+ */
+
 import React from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { KGS_TALENT_MODELS, KGS_PARTNER_LOGOS } from "@/lib/kgsData";
 import {
-  Users,
   Briefcase,
   CheckCircle2,
   ArrowRight,
-  ShieldCheck,
   Building2,
-  Sparkles,
 } from "lucide-react";
 
 export default function TalentPage() {

@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * @file Business Homepage Proprietary Products Showcase
+ * @module src/components/business/KgsProductsSection
+ * @description Interactive showcase and modal walkthrough for KGS proprietary software platforms.
+ */
+
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
@@ -688,7 +694,7 @@ export function KgsProductsSection() {
             style={{ "--tint": prod.accent } as React.CSSProperties}
             role="button"
             tabIndex={idx === activeIndex ? 0 : -1}
-            aria-label={`${prod.name} — ${prod.subtitle}. Inspect product preview`}
+            aria-label={`${prod.name}: ${prod.subtitle}. Inspect product preview`}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
@@ -756,7 +762,7 @@ export function KgsProductsSection() {
       <div className="wrap stories__foot">
         <div className="stories__caption" aria-live="polite" key={activeIndex}>
           <p className="stories__quote">
-            {activeProduct.name} — {activeProduct.description}
+            {activeProduct.name}: {activeProduct.description}
           </p>
           <p className="stories__who">
             {activeProduct.category} <span>· {activeProduct.subtitle}</span>

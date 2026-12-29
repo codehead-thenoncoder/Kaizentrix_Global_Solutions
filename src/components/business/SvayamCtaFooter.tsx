@@ -1,11 +1,18 @@
 "use client";
 
+/**
+ * @file Business Portal CTA Banner & Footer
+ * @module src/components/business/SvayamCtaFooter
+ * @description Closing enterprise call-to-action paired with sitemap links and InteractiveGiantWordmark.
+ */
+
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Globe, Instagram, Linkedin, MessageCircle } from "lucide-react";
 import { KGS_SVAYAM_DATA } from "./svayamBusinessData";
+import { InteractiveGiantWordmark } from "@/components/layout/InteractiveGiantWordmark";
 
 export function BusinessFooter() {
   const { brand } = KGS_SVAYAM_DATA;
@@ -55,12 +62,12 @@ export function BusinessFooter() {
 
           <div className="footer__col">
             <p className="footer__h">Enterprise Portal</p>
-            <Link href={isHome ? "#how" : "/business#how"}>Capabilities</Link>
-            <Link href={isHome ? "#work" : "/business#work"}>Our Products</Link>
+            <Link href={isHome ? "#how" : "/business#how"}>Core &amp; Other Competencies</Link>
+            <Link href={isHome ? "#work" : "/business#work"}>Software Platforms</Link>
             <Link href="/business/services">Technology Services</Link>
             <Link href="/business/products">Product Showcases</Link>
-            <Link href="/business/talent">Talent &amp; Internships</Link>
             <Link href="/business/industries">Industries</Link>
+            <Link href="/business/about">About KGS</Link>
           </div>
 
           <div className="footer__col">
@@ -134,15 +141,13 @@ export function BusinessFooter() {
           </div>
         </div>
 
-        <div className="footer__legal">
+        <div className="footer__legal pb-6">
           <p>{brand.name} Private Limited · {brand.address}</p>
           <p>{brand.domain}</p>
         </div>
       </div>
 
-      <p className="footer__giant" aria-hidden="true">
-        KAIZENTRIX
-      </p>
+      <InteractiveGiantWordmark />
     </footer>
   );
 }
@@ -157,9 +162,11 @@ export function SvayamCtaFooter() {
       data-theme="deep"
       aria-labelledby="cta-title"
     >
-      {/* SECTION 05 — FINAL CTA */}
+      {/* SECTION 05 - FINAL CTA */}
       <div className="cta__main">
         <div className="cta__light" aria-hidden="true" />
+        <div className="cta__orbit cta__orbit--outer" aria-hidden="true" />
+        <div className="cta__orbit cta__orbit--inner" aria-hidden="true" />
         <div className="wrap cta__inner">
           <p className="t-eyebrow" data-reveal="">
             {finalCta.eyebrow}
@@ -170,9 +177,17 @@ export function SvayamCtaFooter() {
               <span>{finalCta.title[0]}</span>
             </span>
             <span className="cta__line">
-              <span className="t-muted">{finalCta.title[1]}</span>
+              <span className="cta__tagline-accent">{finalCta.title[1]}</span>
             </span>
           </h2>
+
+          <div className="cta__pillars" data-reveal="" aria-label="Core and supporting competencies">
+            <span>Software &amp; Products</span>
+            <span>Data &amp; AI / ML</span>
+            <span>Cloud &amp; DevOps</span>
+            <span>Cybersecurity</span>
+            <span>IT Infrastructure &amp; Consulting</span>
+          </div>
 
           <p className="t-intro cta__lede" data-reveal="">
             {finalCta.sub}

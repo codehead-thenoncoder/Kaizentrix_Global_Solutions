@@ -1,3 +1,9 @@
+/**
+ * @file Corporate & Shared Site Footer
+ * @module src/components/layout/Footer
+ * @description Multi-column corporate footer with Bengaluru HQ contact details and InteractiveGiantWordmark.
+ */
+
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -8,10 +14,9 @@ import {
   Globe,
   ArrowRight,
   ShieldCheck,
-  CheckCircle2,
-  ExternalLink,
 } from "lucide-react";
 import { KGS_COMPANY_INFO } from "@/lib/kgsData";
+import { InteractiveGiantWordmark } from "./InteractiveGiantWordmark";
 
 export const Footer = () => {
   return (
@@ -182,6 +187,8 @@ export const Footer = () => {
           </div>
         </div>
       </div>
+
+      <InteractiveGiantWordmark />
     </footer>
   );
 };

@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * @file Business Portal Homepage (/business)
+ * @module src/app/business/page
+ * @description Primary enterprise landing page: Competency Hero, 7-Step Flow, Products, About & CTA Footer.
+ */
+
 import React from "react";
 import { SvayamControllers } from "@/components/business/SvayamControllers";
 import { KgsBusinessHero } from "@/components/business/KgsBusinessHero";

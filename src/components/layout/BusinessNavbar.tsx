@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * @file Business Portal Sticky Navigation Bar
+ * @module src/components/layout/BusinessNavbar
+ * @description Adaptive light/dark pill navigation bar for /business/* routes.
+ */
+
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -8,7 +14,7 @@ import { GraduationCap, Menu, X } from "lucide-react";
 
 export const BusinessNavbar = () => {
   const pathname = usePathname();
-  const isHome = pathname === "/business";
+  const isHome = pathname === "/business" || pathname === "/business/home-2";
   const headerRef = useRef<HTMLElement | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -27,10 +33,9 @@ export const BusinessNavbar = () => {
   }, [isHome]);
 
   const links = [
-    ...(isHome ? [{ label: "Capabilities", href: "#how" }] : [{ label: "Overview", href: "/business" }]),
+    ...(isHome ? [] : [{ label: "Overview", href: "/business" }]),
     { label: "Services", href: "/business/services" },
     { label: "Products", href: "/business/products" },
-    { label: "Talent", href: "/business/talent" },
     { label: "Industries", href: "/business/industries" },
     { label: "About", href: "/business/about" },
   ];

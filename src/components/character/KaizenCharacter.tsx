@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * @file Illustrated Kaizen Guide Character
+ * @module src/components/character/KaizenCharacter
+ * @description Interactive SVG mascot component used in Student Portal guides and PreloaderModal.
+ */
+
 import React, { useState } from "react";
 import { cn } from "@/lib/utils";
 

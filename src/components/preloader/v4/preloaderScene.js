@@ -1,3 +1,9 @@
+/**
+ * @file 3D Reception Preloader Scene Controller
+ * @module src/components/preloader/v4/preloaderScene
+ * @description Three.js WebGL controller managing GLB reception lobby, walk/point rig, lip-sync audio & portals.
+ */
+
 // Kaizentrix 3D Preloader Scene Controller:
 // GLTFLoader + MeshoptDecoder, AgX, PMREM atrium reflections, NaN-scrubbed half-res bloom,
 // adaptive quality tiers, responsive FOV for portrait/desktop, IntersectionObserver pause, clean dispose.
@@ -39,10 +45,35 @@ export async function createPreloaderScene(canvas, options = {}) {
     onSequenceComplete = () => {},
     onPortalHover = () => {},
     onPortalNavigate = () => {},
+    onVoiceStateChange = () => {},
     onStats = () => {},
   } = options;
 
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Kick off audio + word-boundary JSON prefetch immediately in parallel with model download (zero start delay)
+  let disposed = false;
+  let voiceBlobUrl = null;
+  const voiceAudio = new Audio();
+  voiceAudio.preload = "auto";
+  const prefetchedJsonPromise = fetch("/audio/concierge-intro.json")
+    .then((r) => (r.ok ? r.json() : null))
+    .catch(() => null);
+  const prefetchedMp3Promise = fetch("/audio/concierge-intro.mp3")
+    .then((r) => (r.ok ? r.blob() : null))
+    .then((blob) => {
+      if (disposed) return;
+      if (blob) {
+        voiceBlobUrl = URL.createObjectURL(blob);
+        voiceAudio.src = voiceBlobUrl;
+        voiceAudio.load();
+      } else {
+        voiceAudio.src = "/audio/concierge-intro.mp3";
+      }
+    })
+    .catch(() => {
+      if (!disposed) voiceAudio.src = "/audio/concierge-intro.mp3";
+    });
 
   // ---------------------------------------------------------------- Renderer
   const renderer = new THREE.WebGLRenderer({
@@ -85,9 +116,9 @@ export async function createPreloaderScene(canvas, options = {}) {
   keyLight.shadow.needsUpdate = true;
   scene.add(keyLight, keyLight.target);
 
-  // Calibrated ceiling bounce + left green / right blue doorway washes (elevated above sightline to avoid center glass glare)
-  const ceilingFillLight = new THREE.PointLight(0xfffdf8, 7.5, 14, 1.4);
-  ceilingFillLight.position.set(0.0, 3.65, 2.8);
+  // Calibrated ceiling bounce + left green / right blue doorway washes (positioned forward away from Z=0 wall to avoid wall hotspots)
+  const ceilingFillLight = new THREE.PointLight(0xfffdf8, 6.2, 16, 1.4);
+  ceilingFillLight.position.set(0.0, 3.65, 4.35);
 
   const greenWashLight = new THREE.PointLight(0x92c447, 10, 10, 1.5);
   greenWashLight.position.set(-4.8, 3.0, 1.4);
@@ -104,6 +135,17 @@ export async function createPreloaderScene(canvas, options = {}) {
   bluePortalLight.position.set(5.0, 3.1, 0.65);
   bluePortalLight.target.position.set(4.2, 0.0, 2.4);
 
+  // Separate outward interior lights positioned inside doorway sightlines for Left (HTD Lab) & Right (Company Profile) rooms
+  const roomLeftLight = new THREE.PointLight(0xd2f5d8, 28, 19, 1.25);
+  roomLeftLight.position.set(-8.10, 3.25, -3.20);
+
+  const roomRightLight = new THREE.PointLight(0xd0e2ff, 30, 19, 1.25);
+  roomRightLight.position.set(8.10, 3.25, -3.20);
+
+  // Soft front reception key wash angled onto concierge & desk (cleanly forward of Z=0 wall)
+  const receptionLight = new THREE.PointLight(0xfffcf8, 5.2, 7.5, 1.45);
+  receptionLight.position.set(0.0, 2.05, 2.15);
+
   scene.add(
     ceilingFillLight,
     greenWashLight,
@@ -111,7 +153,10 @@ export async function createPreloaderScene(canvas, options = {}) {
     greenPortalLight,
     greenPortalLight.target,
     bluePortalLight,
-    bluePortalLight.target
+    bluePortalLight.target,
+    roomLeftLight,
+    roomRightLight,
+    receptionLight
   );
 
   // ---------------------------------------------------------------- Post Chain
@@ -200,21 +245,51 @@ export async function createPreloaderScene(canvas, options = {}) {
 
     const isGlass = /Glass_Partition|Door_Glass/.test(name) || /M_Glass/.test(mname);
     const isDecal = /KGS_Logo|Frosted|Branding_Logo/.test(name) || /KGS_Logo|Frosted/.test(mname);
-    const isOpaqueBrandingSlab = /Branding_Plaque|Branding_Backlight|Branding_Frame|Branding_Standoffs/.test(name);
+    const isBrandingWall = /Branding_Plaque|Branding_Frame|Branding_Standoffs/.test(name);
+    const isBrandingBacklight = /Branding_Backlight/.test(name);
     const isHaloRing = /SM_Halo_/.test(name);
-    const isEmissiveNode = /LED|Emit|Wing_Frame|Portal_Frame|Office_Light|Daylight|Bulbs|Backlight/.test(name);
+    const isEmissiveNode = /LED|Emit|Wing_Frame|Portal_Frame|Office_Light|Daylight|Bulbs|Backlight|Screen|MonScreen|Badge/.test(name);
 
-    // Hide the solid white backing board & frame so center KGS logo sits cleanly directly on glass
-    if (isOpaqueBrandingSlab) {
+    // Hide raw backlight glare card for clean architectural plaque look matching reference render
+    if (isBrandingBacklight) {
       n.visible = false;
       n.castShadow = false;
       n.receiveShadow = false;
       return;
     }
 
-    const isLeftPortalMesh = /Portal_Frame_Left|Portal_LED_Green|Door_Glass_Left|Door_Hardware_Left|Door_Frosted_Left|Wing_Panel_Talent|Wing_Frame_Talent/.test(name);
-    const isRightPortalMesh = /Portal_Frame_Right|Portal_LED_Blue|Door_Glass_Right|Door_Hardware_Right|Door_Frosted_Right|Wing_Panel_Digital|Wing_Frame_Digital/.test(name);
-    const isCenterBlocker = /SM_Branding_|SM_Glass_Partition|SM_Partition_Mullions|SM_Planter_/.test(name);
+    if (isBrandingWall) {
+      n.visible = true;
+      n.castShadow = true;
+      n.receiveShadow = true;
+      if (/Branding_Plaque/.test(name)) {
+        // Ultra-matte clean alabaster architectural backplate matching Image 2 (zero hotspot glare)
+        mat.color.setRGB(0.94, 0.96, 0.98);
+        mat.emissive.setRGB(0.92, 0.95, 0.98);
+        mat.emissiveIntensity = 0.06;
+        mat.roughness = 0.95;
+        mat.metalness = 0.0;
+        mat.envMapIntensity = 0.06;
+        mat.transparent = false;
+        mat.depthWrite = true;
+        n.renderOrder = 1;
+      } else {
+        // Clean brushed silver metallic border & standoffs (satin matte so no hotspot forms)
+        mat.color.setRGB(0.76, 0.80, 0.86);
+        mat.roughness = 0.58;
+        mat.metalness = 0.42;
+        mat.envMapIntensity = 0.25;
+      }
+      mat.needsUpdate = true;
+    }
+
+    const isLeftPortalMesh = /Portal_Frame_Left|Portal_LED_Green|Door_Glass_Left|Door_Hardware_Left|Door_Frosted_Left|Wing_Panel_Talent|Wing_Frame_Talent|Portal_HeaderFrame_Left|Portal_HeaderGlow_Left|Portal_HeaderSign_Left/.test(name);
+    const isRightPortalMesh = /Portal_Frame_Right|Portal_LED_Blue|Door_Glass_Right|Door_Hardware_Right|Door_Frosted_Right|Wing_Panel_Digital|Wing_Frame_Digital|Portal_HeaderFrame_Right|Portal_HeaderGlow_Right|Portal_HeaderSign_Right/.test(name);
+    const isCenterBlocker = /SM_Branding_|SM_Center_|SM_Reception_|SM_Receptionist_|SM_Room_Divider|SM_Planter_/.test(name);
+
+    if (n.isSkinnedMesh || /SM_Receptionist_Concierge/.test(name)) {
+      n.frustumCulled = false;
+    }
 
     if (isEmissiveNode || isHaloRing || isLeftPortalMesh || isRightPortalMesh || isCenterBlocker) {
       animatedNodes.push(n);
@@ -223,12 +298,12 @@ export async function createPreloaderScene(canvas, options = {}) {
     if (isLeftPortalMesh) {
       n.userData.portalSide = "left";
       n.userData.portalRoute = "/student";
-      n.userData.portalLabel = "Student Portal — Talent & Capability Solutions";
+      n.userData.portalLabel = "HTD: Talent & Capability Solutions";
       raycastTargets.push(n);
     } else if (isRightPortalMesh) {
       n.userData.portalSide = "right";
       n.userData.portalRoute = "/business";
-      n.userData.portalLabel = "Business Portal — Digital & Technology Solutions";
+      n.userData.portalLabel = "Company Profile: Digital & Technology Solutions";
       raycastTargets.push(n);
     } else if (isCenterBlocker) {
       n.userData.portalSide = null;
@@ -236,14 +311,14 @@ export async function createPreloaderScene(canvas, options = {}) {
     }
 
     if (isGlass) {
-      // Dark tint + low opacity gives crisp architectural specular reflections without milky diffuse haze
-      mat.color.setRGB(0.14, 0.22, 0.28);
+      // Ultra-clear architectural glass so separated back room furniture is clearly visible through both doors
+      mat.color.setRGB(0.12, 0.18, 0.24);
       mat.transparent = true;
       mat.depthWrite = false;
-      mat.roughness = 0.07;
-      mat.metalness = 0.15;
-      mat.envMapIntensity = 0.72;
-      mat.opacity = 0.068;
+      mat.roughness = 0.06;
+      mat.metalness = 0.10;
+      mat.envMapIntensity = 0.42;
+      mat.opacity = 0.032;
       n.castShadow = false;
       n.receiveShadow = false;
       n.renderOrder = 2;
@@ -252,10 +327,9 @@ export async function createPreloaderScene(canvas, options = {}) {
       mat.depthWrite = false;
       mat.side = THREE.DoubleSide;
       if (/KGS_Logo|Branding_Logo/.test(name) || /KGS_Logo/.test(mname)) {
-        // Place logo flush onto upper center glass bay, clear of mullions & prominent from all distances
-        n.position.y -= 0.02;
-        n.position.z = 0.038;
-        n.scale.multiplyScalar(0.98);
+        // Mount crisp center KGS sign cleanly proud of clean light SM_Branding_Plaque (+0.069)
+        n.position.z = 0.076;
+        n.scale.multiplyScalar(1.03);
         if (mat.map && mat.map.image) {
           const img = mat.map.image;
           const rawW = img.width || img.videoWidth || 1024;
@@ -289,16 +363,6 @@ export async function createPreloaderScene(canvas, options = {}) {
           txtBoldCv.height = ch;
           const txtBoldCx = txtBoldCv.getContext("2d");
 
-          const txtBlackCv = document.createElement("canvas");
-          txtBlackCv.width = cw;
-          txtBlackCv.height = ch;
-          const txtBlackCx = txtBlackCv.getContext("2d");
-
-          const txtHaloCv = document.createElement("canvas");
-          txtHaloCv.width = cw;
-          txtHaloCv.height = ch;
-          const txtHaloCx = txtHaloCv.getContext("2d");
-
           const diffCv = document.createElement("canvas");
           diffCv.width = cw;
           diffCv.height = ch;
@@ -309,7 +373,7 @@ export async function createPreloaderScene(canvas, options = {}) {
           emisCv.height = ch;
           const emisCx = emisCv.getContext("2d");
 
-          if (srcCx && embRawCx && embCx && txtCx && txtBoldCx && txtBlackCx && txtHaloCx && diffCx && emisCx) {
+          if (srcCx && embRawCx && embCx && txtCx && txtBoldCx && diffCx && emisCx) {
             srcCx.imageSmoothingEnabled = true;
             srcCx.imageSmoothingQuality = "high";
             srcCx.drawImage(img, 0, 0, cw, ch);
@@ -327,29 +391,29 @@ export async function createPreloaderScene(canvas, options = {}) {
                 if (a < 6) continue;
                 const r = d[p], g = d[p + 1], b = d[p + 2];
 
-                // Upper KGS Emblem: rich, deeply saturated blue & green (prevents AgX highlight bleaching)
+                // Upper KGS Emblem: rich deeply saturated blue & green (sharp contrast on clean light plaque)
                 const avg = (r + g + b) / 3;
                 const maxc = Math.max(r, g, b);
                 const minc = Math.min(r, g, b);
                 const chroma = maxc - minc;
-                if (chroma < 26 && maxc > 170) {
-                  ed[p] = 215;
-                  ed[p + 1] = 236;
-                  ed[p + 2] = 255;
+                if (chroma < 26 && maxc > 165) {
+                  ed[p] = 175;
+                  ed[p + 1] = 196;
+                  ed[p + 2] = 216;
                 } else {
-                  const satBoost = 1.52;
-                  const lumGain = 0.96;
+                  const satBoost = 1.50;
+                  const lumGain = 0.94;
                   ed[p] = Math.max(0, Math.min(255, Math.round((avg + (r - avg) * satBoost) * lumGain)));
                   ed[p + 1] = Math.max(0, Math.min(255, Math.round((avg + (g - avg) * satBoost) * lumGain)));
                   ed[p + 2] = Math.max(0, Math.min(255, Math.round((avg + (b - avg) * satBoost) * lumGain)));
                 }
-                ed[p + 3] = a >= 55 ? 255 : Math.min(255, Math.round(a * 3.5));
+                ed[p + 3] = a >= 50 ? 255 : Math.min(255, Math.round(a * 3.6));
               }
             }
 
             embRawCx.putImageData(embData, 0, 0);
 
-            // Fit upper KGS emblem into top 52% so lower company text has ~2x larger vertical prominence
+            // Fit upper KGS emblem cleanly inside top 52%
             embCx.imageSmoothingEnabled = true;
             embCx.imageSmoothingQuality = "high";
             const targetEmbH = Math.round(ch * 0.52);
@@ -357,93 +421,52 @@ export async function createPreloaderScene(canvas, options = {}) {
             const embX = Math.round((cw - targetEmbW) / 2);
             embCx.drawImage(embRawCv, 0, 0, cw, splitY, embX, Math.round(ch * 0.01), targetEmbW, targetEmbH);
 
-            // Render crisp, large, high-contrast vector wordmark & tagline in bottom 46%
-            txtCx.fillStyle = "#000000";
+            // Render crisp dark slate/navy lettering (#0B1728) matching Image 2 (razor-sharp, zero bloom smear!)
+            txtCx.fillStyle = "#0B1728";
             txtCx.textAlign = "center";
             txtCx.textBaseline = "middle";
 
-            const titleSize = Math.round(ch * 0.088);
+            const titleSize = Math.round(ch * 0.090);
             txtCx.font = `800 ${titleSize}px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif`;
-            txtCx.fillText("KAIZENTRIX GLOBAL SOLUTIONS", cw * 0.5, ch * 0.63, cw * 0.92);
+            txtCx.fillText("KAIZENTRIX GLOBAL SOLUTIONS", cw * 0.5, ch * 0.625, cw * 0.92);
 
             const subSize = Math.round(ch * 0.056);
             txtCx.font = `700 ${subSize}px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif`;
             const subText = "PRIVATE LIMITED";
-            const subY = ch * 0.765;
+            const subY = ch * 0.76;
+            txtCx.fillStyle = "#334155";
             txtCx.fillText(subText, cw * 0.5, subY, cw * 0.58);
             const subWidth = Math.min(cw * 0.58, txtCx.measureText(subText).width);
             const ruleGap = cw * 0.03;
             const ruleSpan = cw * 0.14;
-            const ruleH = Math.max(4, Math.round(ch * 0.0055));
+            const ruleH = Math.max(4, Math.round(ch * 0.005));
+            txtCx.fillStyle = "#64748B";
             txtCx.fillRect(cw * 0.5 - subWidth * 0.5 - ruleGap - ruleSpan, subY - ruleH * 0.5, ruleSpan, ruleH);
             txtCx.fillRect(cw * 0.5 + subWidth * 0.5 + ruleGap, subY - ruleH * 0.5, ruleSpan, ruleH);
 
             const tagSize = Math.round(ch * 0.068);
+            txtCx.fillStyle = "#1E293B";
             txtCx.font = `italic 600 ${tagSize}px "Inter", "Segoe UI", system-ui, -apple-system, sans-serif`;
-            txtCx.fillText("Continuous Innovation, Global Impact", cw * 0.5, ch * 0.90, cw * 0.88);
+            txtCx.fillText("Continuous Innovation, Global Impact", cw * 0.5, ch * 0.895, cw * 0.90);
 
-            // Crisp sub-pixel stroke dilation so corporate name & tagline stay extra bold at lobby distance
-            const strokePad = Math.max(1.25, cw / 920);
+            // Crisp sub-pixel stroke dilation for bold edge legibility at lobby distance
+            const strokePad = Math.max(1.2, cw / 960);
             for (const [ox, oy] of [
               [0, 0],
               [-strokePad, 0],
               [strokePad, 0],
               [0, -strokePad],
               [0, strokePad],
-              [-strokePad * 0.7, -strokePad * 0.7],
-              [strokePad * 0.7, strokePad * 0.7],
             ]) {
               txtBoldCx.drawImage(txtCv, ox, oy);
             }
 
-            // Slightly wider opaque #000000 guard collar for emissiveMap so mipmaps never bleed white into black glyph cores
-            const guardPad = Math.max(1.6, cw / 650);
-            txtBlackCx.fillStyle = "rgba(0, 0, 0, 1)";
-            for (const [ox, oy] of [
-              [0, 0],
-              [-guardPad, 0],
-              [guardPad, 0],
-              [0, -guardPad],
-              [0, guardPad],
-              [-guardPad, -guardPad],
-              [guardPad, -guardPad],
-              [-guardPad, guardPad],
-              [guardPad, guardPad],
-            ]) {
-              txtBlackCx.drawImage(txtBoldCv, ox, oy);
-            }
-
-            // Pure white halo stencil for concentrated backlit "inlight" rim around black lettering
-            txtHaloCx.fillStyle = "rgba(255, 255, 255, 1)";
-            txtHaloCx.fillRect(0, 0, cw, ch);
-            txtHaloCx.globalCompositeOperation = "destination-in";
-            txtHaloCx.drawImage(txtBoldCv, 0, 0);
-
-            // Diffuse map: white outer backlight aura + 100% opaque saturated KGS mark & solid black letters on top
-            diffCx.save();
-            diffCx.shadowColor = "rgba(220, 242, 255, 0.92)";
-            diffCx.shadowBlur = 8 * blurScale;
-            diffCx.drawImage(embCv, 0, 0);
-            diffCx.shadowColor = "rgba(255, 255, 255, 0.96)";
-            diffCx.shadowBlur = 10 * blurScale;
-            diffCx.drawImage(txtHaloCv, 0, 0);
-            diffCx.shadowBlur = 4 * blurScale;
-            diffCx.drawImage(txtHaloCv, 0, 0);
-            diffCx.restore();
+            // Diffuse map: saturated KGS mark + razor-sharp solid dark lettering on bright architectural plaque
             diffCx.drawImage(embCv, 0, 0);
             diffCx.drawImage(txtBoldCv, 0, 0);
 
-            // Emissive map: vivid luminous KGS mark + outer-only white backlight glow, zero emission on black letters & guard collar
-            emisCx.save();
-            emisCx.shadowColor = "rgba(180, 228, 255, 0.86)";
-            emisCx.shadowBlur = 7 * blurScale;
+            // Emissive map: illuminate colored KGS emblem & subtle glow ONLY; keep letters unblurred dark so edges stay sharp!
             emisCx.drawImage(embCv, 0, 0);
-            emisCx.shadowColor = "rgba(215, 238, 255, 0.85)";
-            emisCx.shadowBlur = 12 * blurScale;
-            emisCx.drawImage(txtHaloCv, 0, 0);
-            emisCx.restore();
-            emisCx.drawImage(embCv, 0, 0);
-            emisCx.drawImage(txtBlackCv, 0, 0);
 
             const maxAniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
             const diffTex = new THREE.CanvasTexture(diffCv);
@@ -469,15 +492,16 @@ export async function createPreloaderScene(canvas, options = {}) {
         mat.color.setRGB(1.0, 1.0, 1.0);
         mat.emissive.setRGB(1.0, 1.0, 1.0);
         if (!mat.emissiveMap) mat.emissiveMap = mat.map;
-        // 1.12 keeps rich blue/green luminance bright without clipping into white in AgX or hitting bloom threshold
-        mat.emissiveIntensity = 1.12;
-        mat.roughness = 0.90;
+        mat.emissiveIntensity = 0.62;
+        mat.roughness = 0.85;
         mat.metalness = 0.0;
         mat.envMapIntensity = 0.0;
         mat.needsUpdate = true;
-        emissiveTargets.branding.push({ mat, base: 1.12 });
+        emissiveTargets.branding.push({ mat, base: 0.62 });
       } else {
-        mat.alphaTest = 0.02;
+        // Etched door emblem decals: keep icon crisp while letting interior rooms shine clearly through doors
+        mat.alphaTest = 0.14;
+        mat.opacity = 0.72;
         mat.roughness = 0.45;
         mat.metalness = 0.0;
         mat.envMapIntensity = 0.12;
@@ -486,7 +510,7 @@ export async function createPreloaderScene(canvas, options = {}) {
       n.receiveShadow = false;
       n.renderOrder = 3;
     } else {
-      n.castShadow = !/Floor_Marble|Branding_/.test(name);
+      n.castShadow = !/Floor_Marble|Branding_|LED|MonScreen|Screen|RoomL_Floor|RoomR_Floor/.test(name);
       n.receiveShadow = true;
       if (/Floor_Marble/.test(name)) {
         mat.metalness = 0.05;
@@ -495,12 +519,26 @@ export async function createPreloaderScene(canvas, options = {}) {
       if (/Planter_Leaves/.test(name)) {
         mat.side = THREE.DoubleSide;
       }
-      if (/Signage_Plaque/.test(mname)) {
-        mat.color.setRGB(0.95, 0.96, 0.98);
-        mat.emissive.setRGB(0.95, 0.97, 1.0);
-        mat.emissiveIntensity = 0.18;
-        mat.roughness = 0.58;
-        mat.envMapIntensity = 0.08;
+      if (/Center_Alcove_Backing/.test(name)) {
+        // Clean light brushed silver-slate matte alcove matching Image 2 (zero specular orb)
+        mat.color.setRGB(0.84, 0.88, 0.92);
+        mat.roughness = 0.88;
+        mat.metalness = 0.05;
+        mat.envMapIntensity = 0.12;
+        mat.needsUpdate = true;
+      } else if (/Center_Alcove_Trim/.test(name)) {
+        // Matte silver-grey frame border matching Image 2
+        mat.color.setRGB(0.76, 0.80, 0.86);
+        mat.roughness = 0.62;
+        mat.metalness = 0.35;
+        mat.envMapIntensity = 0.20;
+        mat.needsUpdate = true;
+      } else if (/Center_Feature_Wall|Walls_Plaster/.test(name)) {
+        // Clean matte light architectural plaster matching Image 2
+        mat.roughness = 0.95;
+        mat.metalness = 0.0;
+        mat.envMapIntensity = 0.10;
+        mat.needsUpdate = true;
       }
       if (/Wing_Talent|Wing_Digital/.test(mname)) {
         const side = /Talent/.test(mname) ? "left" : "right";
@@ -523,16 +561,16 @@ export async function createPreloaderScene(canvas, options = {}) {
     if (!seenMats.has(mat.uuid) && mat.emissiveIntensity > 0) {
       seenMats.add(mat.uuid);
       const isAccentedGlow =
-        /Halo_Emit|Rings|Portal_LED_Green|Portal_LED_Blue|Downlight|Pendant_Bulb/.test(name) ||
-        /Rings|LED_Green|LED_Blue|Wing_Trim_Green|Wing_Trim_Blue/.test(mname);
+        /Halo_Emit|Rings|Portal_LED_Green|Portal_LED_Blue|Downlight|Pendant_Bulb|Reception_Desk_LED|RoomL_LED|RoomR_LED/.test(name) ||
+        /Rings|LED_Green|LED_Blue|Wing_Trim_Green|Wing_Trim_Blue|Emissive_ReceptionLED/.test(mname);
       const entry = { mat, base: mat.emissiveIntensity * (isAccentedGlow ? 1.45 : 1.0) };
       if (/Halo_Emit/.test(name) || /Rings/.test(mname)) emissiveTargets.halo.push(entry);
       else if (/Wing_Talent|Wing_Digital/.test(mname)) {
         // Wing graphic surfaces keep fixed emissive readability; portal LEDs & trims highlight on hover
       }
-      else if (/Green|Talent/.test(name) || /Green|Wing_Trim_Green/.test(mname)) emissiveTargets.green.push(entry);
-      else if (/Blue|Digital/.test(name) || /Blue|Wing_Trim_Blue/.test(mname)) emissiveTargets.blue.push(entry);
-      else if (/Branding_Backlight/.test(name) || /Signage_Backlight/.test(mname)) emissiveTargets.branding.push(entry);
+      else if (/Reception_Desk_LED|Branding_Backlight|Receptionist_Badge/.test(name) || /Signage_Backlight|Emissive_ReceptionLED|PinCyan/.test(mname)) emissiveTargets.branding.push(entry);
+      else if (/Green|Talent|RoomL_/.test(name) || /Green|Wing_Trim_Green|RoomL_/.test(mname)) emissiveTargets.green.push(entry);
+      else if (/Blue|Digital|RoomR_/.test(name) || /Blue|Wing_Trim_Blue|RoomR_/.test(mname)) emissiveTargets.blue.push(entry);
       else if (/Downlight|Pendant_Bulb/.test(name)) emissiveTargets.downlights.push(entry);
       else if (/Office_Light|Daylight|Screen/.test(name) || /OfficePanels|Daylight/.test(mname)) emissiveTargets.office.push(entry);
     }
@@ -563,36 +601,37 @@ export async function createPreloaderScene(canvas, options = {}) {
   studentGroup.userData.portalSide = "left";
   studentGroup.userData.portalRoute = "/student";
   const splayRad = (14 * Math.PI) / 180;
-  // Left doorway entrance + Talent & Capability wing stepped silhouette (X <= -1.14, clear of central branding)
-  addHitBox(studentGroup, "Hit_Student_Doorway", [-5.50, 1.58, 0.32], [2.46, 3.16, 0.72], -splayRad, "left", "/student", "Student Portal");
-  addHitBox(studentGroup, "Hit_Student_Wing_Outer", [-3.35, 1.22, 0.08], [1.55, 2.40, 0.22], 0, "left", "/student", "Student Portal");
-  addHitBox(studentGroup, "Hit_Student_Wing_Inner", [-1.86, 0.82, 0.08], [1.44, 1.60, 0.22], 0, "left", "/student", "Student Portal");
+  // Left doorway entrance + overhead HTD header sign + Talent & Capability wing silhouette (X <= -1.14)
+  addHitBox(studentGroup, "Hit_Student_Doorway", [-5.50, 1.95, 0.32], [2.46, 3.90, 0.85], -splayRad, "left", "/student", "HTD");
+  addHitBox(studentGroup, "Hit_Student_Wing_Outer", [-3.35, 1.22, 0.08], [1.55, 2.40, 0.22], 0, "left", "/student", "HTD");
+  addHitBox(studentGroup, "Hit_Student_Wing_Inner", [-1.86, 0.82, 0.08], [1.44, 1.60, 0.22], 0, "left", "/student", "HTD");
 
   const businessGroup = new THREE.Group();
   businessGroup.name = "Portal_Business_InteractionGroup";
   businessGroup.userData.portalSide = "right";
   businessGroup.userData.portalRoute = "/business";
-  // Right doorway entrance + Digital & Technology wing stepped silhouette (X >= +1.14, clear of central branding)
-  addHitBox(businessGroup, "Hit_Business_Doorway", [5.50, 1.58, 0.32], [2.46, 3.16, 0.72], splayRad, "right", "/business", "Business Portal");
-  addHitBox(businessGroup, "Hit_Business_Wing_Outer", [3.35, 1.22, 0.08], [1.55, 2.40, 0.22], 0, "right", "/business", "Business Portal");
-  addHitBox(businessGroup, "Hit_Business_Wing_Inner", [1.86, 0.82, 0.08], [1.44, 1.60, 0.22], 0, "right", "/business", "Business Portal");
+  // Right doorway entrance + overhead Company Profile header sign + Digital & Technology wing silhouette (X >= +1.14)
+  addHitBox(businessGroup, "Hit_Business_Doorway", [5.50, 1.95, 0.32], [2.46, 3.90, 0.85], splayRad, "right", "/business", "Company Profile");
+  addHitBox(businessGroup, "Hit_Business_Wing_Outer", [3.35, 1.22, 0.08], [1.55, 2.40, 0.22], 0, "right", "/business", "Company Profile");
+  addHitBox(businessGroup, "Hit_Business_Wing_Inner", [1.86, 0.82, 0.08], [1.44, 1.60, 0.22], 0, "right", "/business", "Company Profile");
 
   scene.add(studentGroup, businessGroup);
 
   // Merge static architectural meshes sharing materials cleanly (excluding emissive & transparent meshes)
   const batchStats = staticBatch(model, { animatedNodes, cellSize: 8 });
 
-  // ---------------------------------------------------------------- Orbit Controls (Bounded Inside Lobby)
+  // ---------------------------------------------------------------- Orbit Controls (LOCKED Inside Lobby View)
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
   controls.dampingFactor = 0.06;
-  controls.minDistance = 2.0;
-  controls.maxDistance = 9.0;
-  controls.minPolarAngle = Math.PI * 0.28;
-  controls.maxPolarAngle = Math.PI * 0.505;
-  controls.minAzimuthAngle = -Math.PI * 0.34;
-  controls.maxAzimuthAngle = Math.PI * 0.34;
-  controls.panSpeed = 0.55;
+  controls.enablePan = false;
+  controls.enableZoom = false;
+  controls.minDistance = 6.4;
+  controls.maxDistance = 8.4;
+  controls.minPolarAngle = Math.PI * 0.42;
+  controls.maxPolarAngle = Math.PI * 0.495;
+  controls.minAzimuthAngle = -0.15;
+  controls.maxAzimuthAngle = 0.15;
   controls.enabled = false; // enabled automatically on preloader settle or skip
 
   // ---------------------------------------------------------------- Sizing + Adaptive Quality
@@ -658,8 +697,266 @@ export async function createPreloaderScene(canvas, options = {}) {
   ro.observe(canvas);
   applyTier(governor.settings);
 
-  // Compile all GPU shaders asynchronously before first revealed frame -> zero stutter on intro!
-  await renderer.compileAsync(scene, camera);
+  // Compile all GPU shaders & finish prebuffered audio/timings before reveal -> zero speech latency!
+  const [, prefetchedScript] = await Promise.all([
+    renderer.compileAsync(scene, camera),
+    prefetchedJsonPromise,
+    prefetchedMp3Promise,
+  ]);
+
+  // ---------------------------------------------------------------- Concierge Voice, Lip-Sync & Animation Rig
+  const conciergeMesh = model.getObjectByName("SM_Receptionist_Concierge") || null;
+  const morphDict = conciergeMesh?.morphTargetDictionary || {};
+  const morphInf = conciergeMesh?.morphTargetInfluences || null;
+
+  const mixer = new THREE.AnimationMixer(model);
+  const introClip = gltf.animations.find((a) => /Intro/i.test(a.name)) || gltf.animations[0] || null;
+  const idleClip = gltf.animations.find((a) => /Idle/i.test(a.name)) || gltf.animations[1] || null;
+  const introAction = introClip ? mixer.clipAction(introClip) : null;
+  const idleAction = idleClip ? mixer.clipAction(idleClip) : null;
+  if (introAction) {
+    introAction.setLoop(THREE.LoopOnce, 1);
+    introAction.clampWhenFinished = true;
+  }
+  if (idleAction) {
+    idleAction.setLoop(THREE.LoopRepeat, Infinity);
+  }
+
+  let voiceScript = (prefetchedScript && Array.isArray(prefetchedScript.words) && prefetchedScript.words.length > 0)
+    ? prefetchedScript
+    : {
+        duration: 15.343,
+        words: [
+          { text: "Welcome", start: 0.03, end: 0.43 },
+          { text: "to", start: 0.44, end: 0.50 },
+          { text: "Kaizentrix", start: 0.51, end: 1.17 },
+          { text: "Global", start: 1.18, end: 1.57 },
+          { text: "Solutions", start: 1.59, end: 2.25 },
+          { text: "On", start: 2.62, end: 2.82 },
+          { text: "your", start: 2.84, end: 2.94 },
+          { text: "left", start: 2.95, end: 3.22 },
+          { text: "is", start: 3.30, end: 3.49 },
+          { text: "HTD", start: 3.53, end: 4.14 },
+          { text: "for", start: 4.16, end: 4.33 },
+          { text: "hire", start: 4.34, end: 4.67 },
+          { text: "train", start: 4.69, end: 5.03 },
+          { text: "deploy", start: 5.06, end: 5.45 },
+          { text: "talent", start: 5.46, end: 5.92 },
+          { text: "programs", start: 5.94, end: 6.54 },
+          { text: "and", start: 6.55, end: 6.63 },
+          { text: "internships", start: 6.64, end: 7.28 },
+          { text: "On", start: 7.65, end: 7.85 },
+          { text: "your", start: 7.86, end: 7.98 },
+          { text: "right", start: 7.99, end: 8.23 },
+          { text: "is", start: 8.25, end: 8.32 },
+          { text: "the", start: 8.33, end: 8.42 },
+          { text: "Company", start: 8.44, end: 8.81 },
+          { text: "Profile", start: 8.82, end: 9.42 },
+          { text: "for", start: 9.43, end: 9.62 },
+          { text: "enterprise", start: 9.67, end: 10.17 },
+          { text: "software", start: 10.18, end: 10.86 },
+          { text: "cloud", start: 11.12, end: 11.70 },
+          { text: "and", start: 11.94, end: 12.08 },
+          { text: "AI", start: 12.10, end: 12.39 },
+          { text: "solutions", start: 12.40, end: 13.09 },
+          { text: "Choose", start: 13.46, end: 13.87 },
+          { text: "either", start: 13.90, end: 14.13 },
+          { text: "portal", start: 14.14, end: 14.44 },
+          { text: "to", start: 14.46, end: 14.52 },
+          { text: "begin", start: 14.53, end: 14.99 },
+        ],
+      };
+
+  let voiceMuted = false;
+  let audioBlocked = false;
+  let audioPlaying = false;
+  let isSpeakingIntro = false;
+  let introStarted = false;
+  let speechClock = 0;
+  let switchedToIdle = false;
+  let blinkTimer = 1.6;
+  let lastVoiceEmitKey = "";
+
+  const morphCur = { jawOpen: 0, mouthFunnel: 0, mouthPucker: 0, mouthSmileLeft: 0, mouthSmileRight: 0, eyeBlinkLeft: 0, eyeBlinkRight: 0 };
+
+  function emitVoiceState(caption, cue) {
+    const key = `${isSpeakingIntro}|${voiceMuted}|${audioBlocked}|${cue}|${caption}`;
+    if (key === lastVoiceEmitKey) return;
+    lastVoiceEmitKey = key;
+    onVoiceStateChange({
+      speaking: isSpeakingIntro,
+      muted: voiceMuted,
+      audioBlocked,
+      caption,
+      activePortalCue: cue,
+    });
+  }
+
+  function captionAtTime(t) {
+    if (t < 2.40) return { caption: "Welcome to Kaizentrix Global Solutions.", cue: null };
+    if (t < 7.50) return { caption: "On your left is HTD for hire-train-deploy talent programs and internships.", cue: "left" };
+    if (t < 13.30) return { caption: "On your right is the Company Profile for enterprise software, cloud, and AI solutions.", cue: "right" };
+    if (t <= voiceScript.duration) return { caption: "Choose either portal to begin.", cue: null };
+    return { caption: "", cue: null };
+  }
+
+  function tryStartAudio(atTime = 0) {
+    if (disposed || !introStarted || voiceMuted || reducedMotion) return;
+    try {
+      voiceAudio.currentTime = Math.max(0, Math.min(atTime, Math.max(0, voiceScript.duration - 0.15)));
+      const p = voiceAudio.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          if (disposed || !introStarted) {
+            try { voiceAudio.pause(); } catch {}
+            return;
+          }
+          audioBlocked = false;
+          audioPlaying = true;
+          const info = captionAtTime(speechClock);
+          emitVoiceState(info.caption, info.cue);
+        }).catch(() => {
+          if (disposed) return;
+          audioBlocked = true;
+          audioPlaying = false;
+          const info = captionAtTime(speechClock);
+          emitVoiceState(info.caption, info.cue);
+        });
+      }
+    } catch {
+      audioBlocked = true;
+      audioPlaying = false;
+    }
+  }
+
+  function startConciergeIntro() {
+    if (disposed) return;
+    introStarted = true;
+    speechClock = 0;
+    isSpeakingIntro = !reducedMotion;
+    switchedToIdle = false;
+    audioPlaying = false;
+    if (idleAction) idleAction.stop();
+    if (introAction && !reducedMotion) {
+      introAction.enabled = true;
+      introAction.reset().setEffectiveWeight(1).play();
+    } else if (idleAction) {
+      idleAction.enabled = true;
+      idleAction.reset().setEffectiveWeight(1).play();
+      switchedToIdle = true;
+      isSpeakingIntro = false;
+    }
+    if (!reducedMotion) {
+      tryStartAudio(0);
+    }
+    const info = captionAtTime(0);
+    emitVoiceState(isSpeakingIntro ? info.caption : "", info.cue);
+  }
+
+  function unlockAudio() {
+    if (disposed || !introStarted || !isSpeakingIntro || voiceMuted) return;
+    if (audioBlocked || voiceAudio.paused) {
+      tryStartAudio(speechClock);
+    }
+  }
+
+  function toggleMute() {
+    voiceMuted = !voiceMuted;
+    voiceAudio.muted = voiceMuted;
+    if (voiceMuted) {
+      voiceAudio.pause();
+      audioPlaying = false;
+    } else if (isSpeakingIntro) {
+      tryStartAudio(speechClock);
+    }
+    const info = isSpeakingIntro ? captionAtTime(speechClock) : { caption: "", cue: null };
+    emitVoiceState(info.caption, info.cue);
+    return voiceMuted;
+  }
+
+  function updateConciergeSpeech(dt) {
+    if (isSpeakingIntro) {
+      if (audioPlaying && !voiceAudio.paused && !voiceAudio.ended) {
+        speechClock = voiceAudio.currentTime;
+      } else {
+        speechClock += dt;
+      }
+      if (speechClock >= voiceScript.duration) {
+        isSpeakingIntro = false;
+        audioPlaying = false;
+        if (!switchedToIdle && idleAction) {
+          switchedToIdle = true;
+          idleAction.enabled = true;
+          idleAction.reset().setEffectiveWeight(1).play();
+          if (introAction) introAction.crossFadeTo(idleAction, 0.65, false);
+        }
+        emitVoiceState("", null);
+      } else {
+        const info = captionAtTime(speechClock);
+        emitVoiceState(info.caption, info.cue);
+      }
+    }
+
+    // Evaluate smooth lip-sync targets from active word
+    let tJaw = 0;
+    let tFunnel = 0;
+    let tPucker = 0;
+    let tSmile = isSpeakingIntro ? 0.24 : 0.30;
+
+    if (isSpeakingIntro) {
+      const w = voiceScript.words.find((item) => speechClock >= item.start - 0.03 && speechClock <= item.end + 0.03);
+      if (w) {
+        const dur = Math.max(0.06, w.end - w.start);
+        const u = THREE.MathUtils.clamp((speechClock - w.start) / dur, 0, 1);
+        const syllables = Math.max(1, Math.min(4, (w.text.match(/[aeiouy]+/gi) || ["a"]).length));
+        const pulse = Math.sin(u * Math.PI) * (0.58 + 0.42 * Math.abs(Math.sin(u * syllables * Math.PI)));
+        const lower = w.text.toLowerCase();
+        const isRounded = /[ouwq]/.test(lower);
+        const isWide = /[ei]/.test(lower);
+        tJaw = THREE.MathUtils.clamp(pulse * (isWide ? 0.72 : 0.88), 0, 0.95);
+        tFunnel = isRounded ? pulse * 0.65 : pulse * 0.15;
+        tPucker = /w|oo|u|ch|sh/.test(lower) ? pulse * 0.55 : 0.0;
+        tSmile = isWide ? 0.48 : 0.26;
+      }
+    }
+
+    // Natural eye blinks (~every 3.5s)
+    blinkTimer -= dt;
+    let tBlink = 0;
+    if (blinkTimer <= 0) {
+      const bDur = 0.24;
+      const bElapsed = -blinkTimer;
+      if (bElapsed < bDur) {
+        tBlink = Math.sin((bElapsed / bDur) * Math.PI);
+      } else {
+        blinkTimer = 3.0 + Math.random() * 1.8;
+      }
+    }
+
+    const alpha = 1 - Math.exp(-20 * dt);
+    morphCur.jawOpen = THREE.MathUtils.lerp(morphCur.jawOpen, tJaw, alpha);
+    morphCur.mouthFunnel = THREE.MathUtils.lerp(morphCur.mouthFunnel, tFunnel, alpha);
+    morphCur.mouthPucker = THREE.MathUtils.lerp(morphCur.mouthPucker, tPucker, alpha);
+    morphCur.mouthSmileLeft = THREE.MathUtils.lerp(morphCur.mouthSmileLeft, tSmile, alpha);
+    morphCur.mouthSmileRight = THREE.MathUtils.lerp(morphCur.mouthSmileRight, tSmile, alpha);
+    morphCur.eyeBlinkLeft = THREE.MathUtils.lerp(morphCur.eyeBlinkLeft, tBlink, 1 - Math.exp(-28 * dt));
+    morphCur.eyeBlinkRight = morphCur.eyeBlinkLeft;
+
+    if (morphInf) {
+      for (const [k, v] of Object.entries(morphCur)) {
+        const idx = morphDict[k];
+        if (idx !== undefined) morphInf[idx] = v;
+      }
+    }
+
+    if (isSpeakingIntro && introAction && !switchedToIdle) {
+      // Lock skeletal presentation clip directly to speechClock so turns stay in sync with audio
+      introAction.time = Math.min(speechClock, Math.max(0, introClip.duration - 0.02));
+      mixer.update(0);
+    } else {
+      mixer.update(dt);
+    }
+  }
 
   // ---------------------------------------------------------------- GSAP Preloader Timeline
   let timelineComplete = false;
@@ -689,29 +986,72 @@ export async function createPreloaderScene(canvas, options = {}) {
     },
   });
 
-  // Start GSAP preloader automatically once compiled!
-  seq.timeline.play(0);
+  // Defer starting timeline + voice until loader overlay finishes dismissing via startIntro()
+  function startIntro() {
+    if (disposed || introStarted) return;
+    seq.timeline.play(0);
+    startConciergeIntro();
+  }
 
   // ---------------------------------------------------------------- Portal Hover, Focus & Direct Navigation
   let hoveredPortal = null;
   let navigating = false;
   const baseGreenSpot = greenPortalLight.intensity;
   const baseBlueSpot = bluePortalLight.intensity;
+  const baseGreenWash = greenWashLight.intensity;
+  const baseBlueWash = blueWashLight.intensity;
+  const baseRoomLeft = roomLeftLight.intensity;
+  const baseRoomRight = roomRightLight.intensity;
+  const baseReceptionLight = receptionLight.intensity;
+  const baseHemi = hemiLight.intensity;
+  const baseKey = keyLight.intensity;
+  const baseFill = ceilingFillLight.intensity;
   const baseWingGlow = 0.08;
-  const hoverState = { greenMul: 1, blueMul: 1, wingLeftGlow: baseWingGlow, wingRightGlow: baseWingGlow, focusX: 0 };
+  const hoverState = {
+    greenMul: 1,
+    blueMul: 1,
+    wingLeftGlow: baseWingGlow,
+    wingRightGlow: baseWingGlow,
+    wingLeftShade: 1,
+    wingRightShade: 1,
+    ambientMul: 1,
+    focusX: 0,
+  };
   let hoverTween = null;
 
   function isInteractive() {
-    return !navigating && (timelineComplete || seq.timeline.progress() >= 0.85);
+    return !navigating && (timelineComplete || seq.timeline.time() >= 1.5);
   }
 
   function applyPortalLightState() {
     greenPortalLight.intensity = baseGreenSpot * hoverState.greenMul;
     bluePortalLight.intensity = baseBlueSpot * hoverState.blueMul;
+    greenWashLight.intensity = baseGreenWash * hoverState.greenMul;
+    blueWashLight.intensity = baseBlueWash * hoverState.blueMul;
+    roomLeftLight.intensity = baseRoomLeft * hoverState.greenMul;
+    roomRightLight.intensity = baseRoomRight * hoverState.blueMul;
+    receptionLight.intensity = baseReceptionLight * THREE.MathUtils.lerp(0.65, 1.0, hoverState.ambientMul);
+    hemiLight.intensity = baseHemi * hoverState.ambientMul;
+    keyLight.intensity = baseKey * hoverState.ambientMul;
+    ceilingFillLight.intensity = baseFill * hoverState.ambientMul;
     for (const item of emissiveTargets.green) item.mat.emissiveIntensity = item.base * hoverState.greenMul;
     for (const item of emissiveTargets.blue) item.mat.emissiveIntensity = item.base * hoverState.blueMul;
-    if (wingTalentMat) wingTalentMat.emissiveIntensity = hoverState.wingLeftGlow;
-    if (wingDigitalMat) wingDigitalMat.emissiveIntensity = hoverState.wingRightGlow;
+    if (wingTalentMat) {
+      wingTalentMat.emissiveIntensity = hoverState.wingLeftGlow;
+      wingTalentMat.color.setRGB(
+        hoverState.wingLeftShade,
+        hoverState.wingLeftShade,
+        hoverState.wingLeftShade
+      );
+    }
+    if (wingDigitalMat) {
+      wingDigitalMat.emissiveIntensity = hoverState.wingRightGlow;
+      wingDigitalMat.color.setRGB(
+        hoverState.wingRightShade,
+        hoverState.wingRightShade,
+        hoverState.wingRightShade
+      );
+    }
   }
 
   function setHoveredPortal(side) {
@@ -723,20 +1063,26 @@ export async function createPreloaderScene(canvas, options = {}) {
     onPortalHover?.(next);
 
     hoverTween?.kill();
-    // Hovering green produces green feedback ONLY; hovering blue produces blue feedback ONLY.
-    const targetGreen = next === "left" ? 1.48 : 1.0;
-    const targetBlue = next === "right" ? 1.48 : 1.0;
-    const targetWingL = next === "left" ? 0.16 : baseWingGlow;
-    const targetWingR = next === "right" ? 0.16 : baseWingGlow;
-    const targetX = next === "left" ? -0.35 : next === "right" ? 0.35 : 0.0;
+    // Spotlight hovered portal & black out opposite side cleanly
+    const targetGreen = next === "left" ? 1.85 : next === "right" ? 0.04 : 1.0;
+    const targetBlue = next === "right" ? 1.85 : next === "left" ? 0.04 : 1.0;
+    const targetWingL = next === "left" ? 0.24 : next === "right" ? 0.0 : baseWingGlow;
+    const targetWingR = next === "right" ? 0.24 : next === "left" ? 0.0 : baseWingGlow;
+    const targetShadeL = next === "right" ? 0.14 : 1.0;
+    const targetShadeR = next === "left" ? 0.14 : 1.0;
+    const targetAmbient = next ? 0.42 : 1.0;
+    const targetX = next === "left" ? -0.45 : next === "right" ? 0.45 : 0.0;
 
     hoverTween = gsap.to(hoverState, {
       greenMul: targetGreen,
       blueMul: targetBlue,
       wingLeftGlow: targetWingL,
       wingRightGlow: targetWingR,
+      wingLeftShade: targetShadeL,
+      wingRightShade: targetShadeR,
+      ambientMul: targetAmbient,
       focusX: targetX,
-      duration: reducedMotion ? 0.01 : 0.30,
+      duration: reducedMotion ? 0.01 : 0.32,
       ease: "power2.out",
       onUpdate() {
         applyPortalLightState();
@@ -751,6 +1097,8 @@ export async function createPreloaderScene(canvas, options = {}) {
     const isLeft = side === "left";
     const route = isLeft ? "/student" : "/business";
     navigating = true;
+    isSpeakingIntro = false;
+    try { voiceAudio.pause(); } catch {}
     hoveredPortal = side;
     canvas.style.cursor = "wait";
     seq.timeline.pause();
@@ -758,8 +1106,8 @@ export async function createPreloaderScene(canvas, options = {}) {
     hoverTween?.kill();
     controls.enabled = false;
 
-    const endPos = isLeft ? new THREE.Vector3(-3.35, 1.52, 2.30) : new THREE.Vector3(3.35, 1.52, 2.30);
-    const endTgt = isLeft ? new THREE.Vector3(-5.05, 1.52, -0.45) : new THREE.Vector3(5.05, 1.52, -0.45);
+    const endPos = isLeft ? new THREE.Vector3(-3.45, 1.52, 2.15) : new THREE.Vector3(3.45, 1.52, 2.15);
+    const endTgt = isLeft ? new THREE.Vector3(-4.65, 1.48, -3.40) : new THREE.Vector3(4.65, 1.48, -3.40);
     const s = {
       px: camera.position.x, py: camera.position.y, pz: camera.position.z,
       tx: controls.target.x, ty: controls.target.y, tz: controls.target.z,
@@ -817,6 +1165,7 @@ export async function createPreloaderScene(canvas, options = {}) {
     setHoveredPortal(hitTestPortal(e.clientX, e.clientY));
   };
   const onPointerDown = (e) => {
+    unlockAudio();
     downPos = { x: e.clientX, y: e.clientY };
   };
   const onPointerUp = (e) => {
@@ -860,6 +1209,7 @@ export async function createPreloaderScene(canvas, options = {}) {
     frameCount++;
 
     finishPass.uniforms.uTime.value = elapsed;
+    updateConciergeSpeech(dt);
 
     if (timelineComplete && controls.enabled && !navigating) {
       controls.update(dt);
@@ -940,6 +1290,7 @@ export async function createPreloaderScene(canvas, options = {}) {
     batchStats,
     setHoveredPortal,
     enterPortal,
+    startIntro,
     replay() {
       flyTween?.kill();
       hoverTween?.kill();
@@ -947,14 +1298,31 @@ export async function createPreloaderScene(canvas, options = {}) {
       hoveredPortal = null;
       hoverState.greenMul = 1;
       hoverState.blueMul = 1;
+      hoverState.wingLeftGlow = baseWingGlow;
+      hoverState.wingRightGlow = baseWingGlow;
+      hoverState.wingLeftShade = 1;
+      hoverState.wingRightShade = 1;
+      hoverState.ambientMul = 1;
       hoverState.focusX = 0;
+      applyPortalLightState();
       timelineComplete = false;
       controls.enabled = false;
       seq.replay();
+      startConciergeIntro();
     },
+    toggleMute,
+    unlockAudio,
     skip() {
       flyTween?.kill();
       navigating = false;
+      isSpeakingIntro = false;
+      try { voiceAudio.pause(); } catch {}
+      if (idleAction && !switchedToIdle) {
+        switchedToIdle = true;
+        idleAction.enabled = true;
+        idleAction.reset().setEffectiveWeight(1).play();
+      }
+      emitVoiceState("", null);
       seq.skip();
       timelineComplete = true;
       controls.enabled = true;
@@ -991,7 +1359,14 @@ export async function createPreloaderScene(canvas, options = {}) {
       };
     },
     dispose() {
+      disposed = true;
       running = false;
+      try {
+        voiceAudio.pause();
+        voiceAudio.src = "";
+        if (voiceBlobUrl) URL.revokeObjectURL(voiceBlobUrl);
+      } catch {}
+      mixer.stopAllAction();
       flyTween?.kill();
       hoverTween?.kill();
       canvas.removeEventListener("pointermove", onPointerMove);

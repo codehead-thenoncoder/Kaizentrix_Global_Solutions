@@ -1,3 +1,9 @@
+/**
+ * @file Next.js Root App Layout & Metadata
+ * @module src/app/layout
+ * @description Root document shell, font imports, metadata, and global styles.
+ */
+
 import type { Metadata } from "next";
 import "./globals.css";
 

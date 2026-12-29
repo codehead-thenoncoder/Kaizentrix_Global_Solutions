@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * @file Business Portal Layout Shell (/business/*)
+ * @module src/app/business/layout
+ * @description Wraps Business Portal routes with BusinessNavbar, contact sheet triggers, and portal styles.
+ */
+
 import React from "react";
 import { usePathname } from "next/navigation";
 import { BusinessNavbar } from "@/components/layout/BusinessNavbar";
@@ -13,7 +19,8 @@ export default function BusinessLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const isBusinessHome = pathname === "/business";
+  const isBusinessHome =
+    pathname === "/business" || pathname === "/business/home-2";
 
   return (
     <div

@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * @file Student Portal Applications Tracker (/student/applications)
+ * @module src/app/student/applications/page
+ * @description Displays and manages submitted student program and internship applications.
+ */
+
 import React, { useState, useEffect } from "react";
 import {
   getStudentApplications,
@@ -8,13 +14,10 @@ import {
 } from "@/lib/mockStorage";
 import { KaizenCharacter } from "@/components/character/KaizenCharacter";
 import {
-  FileCheck,
   Send,
   PlusCircle,
   CheckCircle2,
-  Clock,
   AlertCircle,
-  Search,
   Filter,
 } from "lucide-react";
 

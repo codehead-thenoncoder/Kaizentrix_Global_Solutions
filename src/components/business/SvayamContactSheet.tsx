@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * @file Business Portal Slide-Over Consultation Sheet
+ * @module src/components/business/SvayamContactSheet
+ * @description Reusable modal drawer triggered by Discuss Your Requirements CTAs.
+ */
+
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { KGS_SVAYAM_DATA } from "./svayamBusinessData";

@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * @file Student Portal Layout Shell (/student/*)
+ * @module src/app/student/layout
+ * @description Wraps HTD Student Portal routes with StudentNavbar and shared student footer.
+ */
+
 import React from "react";
 import { StudentNavbar } from "@/components/layout/StudentNavbar";
 import Link from "next/link";
@@ -31,7 +37,7 @@ export default function StudentLayout({
                 />
               </div>
               <p className="text-xs text-slate-500 leading-relaxed">
-                Kaizentrix Global Solutions Campus — Bridging academia and high-paying engineering careers with customer sprints.
+                Kaizentrix Global Solutions Campus: Bridging academia and high-paying engineering careers with customer sprints.
               </p>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold">
                 <GraduationCap className="w-3.5 h-3.5 text-[#72C02C]" />
@@ -58,7 +64,7 @@ export default function StudentLayout({
                 <li><Link href="/student/dashboard" className="hover:text-[#72C02C] font-medium">Student Dashboard</Link></li>
                 <li><Link href="/student/applications" className="hover:text-[#72C02C]">Cohort Applications</Link></li>
                 <li><Link href="/student/profile" className="hover:text-[#72C02C]">Student Profile & XP</Link></li>
-                <li><Link href="/talent" className="hover:text-[#72C02C]">30+ Placement Desks</Link></li>
+                <li><Link href="/student/talent" className="hover:text-[#72C02C]">Talent &amp; Placement Desks</Link></li>
                 <li><Link href="/business" className="hover:text-sky-600">Enterprise Business Suite &rarr;</Link></li>
               </ul>
             </div>

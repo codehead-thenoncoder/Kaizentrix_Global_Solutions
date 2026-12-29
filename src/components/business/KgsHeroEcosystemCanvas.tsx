@@ -1,10 +1,16 @@
 "use client";
 
+/**
+ * @file 360-Degree Competency Ecosystem Diagram
+ * @module src/components/business/KgsHeroEcosystemCanvas
+ * @description Interactive concentric Core & Other Competency SVG ring selector with hover readouts.
+ */
+
 import React, { useEffect, useRef, useState } from "react";
 import { type CompetencyNodeData } from "./svayamBusinessData";
 
-const CX = 380;
-const CY = 380;
+const CX = 410;
+const CY = 410;
 
 function polar(cx: number, cy: number, r: number, clockDeg: number) {
   const rad = ((clockDeg - 90) * Math.PI) / 180;
@@ -144,25 +150,25 @@ interface WheelSector {
   radius: number;
 }
 
-// LAYER 2: 3 Core Competencies inside clockwise wheel (r = 88..178)
+// LAYER 2: 3 Core Competencies inside clockwise wheel (r = 80..206 — roomy radial span!)
 const CORE_WHEEL_SECTORS: WheelSector[] = [
   {
     id: "software-product",
-    lines: ["Software /", "Product", "Development"],
+    lines: ["Software &", "Product Dev"],
     iconKey: "code",
     angleDeg: 0,
     startDeg: -60,
     endDeg: 60,
-    radius: 134,
+    radius: 146,
   },
   {
     id: "ai-ml",
-    lines: ["Artificial", "Intelligence (AI) &", "ML"],
+    lines: ["Artificial", "Intelligence", "(AI) & ML"],
     iconKey: "brain",
     angleDeg: 120,
     startDeg: 60,
     endDeg: 180,
-    radius: 134,
+    radius: 148,
   },
   {
     id: "data-engineering",
@@ -171,65 +177,47 @@ const CORE_WHEEL_SECTORS: WheelSector[] = [
     angleDeg: 240,
     startDeg: 180,
     endDeg: 300,
-    radius: 134,
+    radius: 145,
   },
 ];
 
-// LAYER 4: 6 Other Competencies inside anti-clockwise wheel (r = 214..326)
+// LAYER 4: 4 Other Competencies inside anti-clockwise wheel (r = 240..364)
 const OUTER_WHEEL_SECTORS: WheelSector[] = [
   {
     id: "it-consulting",
     lines: ["IT Consulting", "Services"],
     iconKey: "briefcase",
-    angleDeg: 30,
+    angleDeg: 45,
     startDeg: 0,
-    endDeg: 60,
-    radius: 270,
-  },
-  {
-    id: "talent-acquisition",
-    lines: ["Talent", "Acquisition &", "Placement"],
-    iconKey: "users",
-    angleDeg: 90,
-    startDeg: 60,
-    endDeg: 120,
-    radius: 270,
-  },
-  {
-    id: "corporate-learning",
-    lines: ["Corporate", "Learning &", "Development"],
-    iconKey: "graduation",
-    angleDeg: 150,
-    startDeg: 120,
-    endDeg: 180,
-    radius: 270,
+    endDeg: 90,
+    radius: 302,
   },
   {
     id: "it-infrastructure",
-    lines: ["IT Infra", "Management"],
+    lines: ["IT Infrastructure", "Management"],
     iconKey: "server",
-    angleDeg: 210,
-    startDeg: 180,
-    endDeg: 240,
-    radius: 270,
+    angleDeg: 135,
+    startDeg: 90,
+    endDeg: 180,
+    radius: 302,
   },
   {
     id: "cybersecurity",
     lines: ["Cybersecurity"],
     iconKey: "shield",
-    angleDeg: 270,
-    startDeg: 240,
-    endDeg: 300,
-    radius: 270,
+    angleDeg: 225,
+    startDeg: 180,
+    endDeg: 270,
+    radius: 302,
   },
   {
     id: "cloud-devops",
     lines: ["Cloud &", "DevOps"],
     iconKey: "cloud",
-    angleDeg: 330,
-    startDeg: 300,
+    angleDeg: 315,
+    startDeg: 270,
     endDeg: 360,
-    radius: 270,
+    radius: 302,
   },
 ];
 
@@ -321,7 +309,7 @@ export function KgsHeroEcosystemCanvas() {
   return (
     <div className="kgs-eco-stage kgs-eco-stage--wheel" ref={stageRef}>
       <svg
-        viewBox="0 0 760 760"
+        viewBox="0 0 820 820"
         className="kgs-eco-svg"
         role="img"
         aria-label="5-Layer KGS 360 Degree Competency Ecosystem with counter-rotating Core and Other Competency wheels"
@@ -375,30 +363,30 @@ export function KgsHeroEcosystemCanvas() {
           {/* Curved Text Paths strictly inside Static Layer 3 & Static Layer 5 Heading Rings */}
           <path
             id="kgs-arc-other-heading"
-            d={`M ${CX - 280},${CY - 196} A 342,342 0 0,1 ${CX + 280},${CY - 196}`}
+            d={`M ${CX - 309},${CY - 216} A 377,377 0 0,1 ${CX + 309},${CY - 216}`}
           />
           <path
             id="kgs-arc-core-heading"
-            d={`M ${CX - 156},${CY - 110} A 191,191 0 0,1 ${CX + 156},${CY - 110}`}
+            d={`M ${CX - 180},${CY - 125} A 219,219 0 0,1 ${CX + 180},${CY - 125}`}
           />
         </defs>
 
         {/* Soft Ambient Atmospheric Aura */}
-        <circle cx={CX} cy={CY} r="372" fill="url(#kgs-ambient-back)" />
+        <circle cx={CX} cy={CY} r="408" fill="url(#kgs-ambient-back)" />
 
         {/* ================================================================
             LAYER 5 (STATIC): Outer Heading Band ("OTHER COMPETENCIES")
-            r = 326..364
+            r = 364..400
         ================================================================ */}
         <g data-layer="5-other-heading-static">
           <path
-            d={sectorPath(CX, CY, 326, 364, 0, 359.9)}
+            d={sectorPath(CX, CY, 364, 400, 0, 359.9)}
             fill="rgba(7, 45, 98, 0.72)"
           />
           <circle
             cx={CX}
             cy={CY}
-            r="364"
+            r="400"
             fill="none"
             stroke="#67e8f9"
             strokeWidth="2.4"
@@ -407,7 +395,7 @@ export function KgsHeroEcosystemCanvas() {
           <circle
             cx={CX}
             cy={CY}
-            r="326"
+            r="364"
             fill="none"
             stroke="#38bdf8"
             strokeWidth="1.5"
@@ -415,9 +403,9 @@ export function KgsHeroEcosystemCanvas() {
           />
           <text
             fill="#eef8ff"
-            fontSize="16"
+            fontSize="16.5"
             fontWeight="700"
-            letterSpacing="4"
+            letterSpacing="4.5"
             style={{ pointerEvents: "none" }}
           >
             <textPath
@@ -432,11 +420,11 @@ export function KgsHeroEcosystemCanvas() {
 
         {/* ================================================================
             LAYER 4 (ROTATING ANTI-CLOCKWISE): Other Competencies Wheel
-            r = 214..326
+            r = 240..364
         ================================================================ */}
         <g data-layer="4-other-wheel-anticlockwise" ref={outerWheelRef}>
           <path
-            d={sectorPath(CX, CY, 214, 326, 0, 359.9)}
+            d={sectorPath(CX, CY, 240, 364, 0, 359.9)}
             fill="url(#kgs-outer-wheel-bg)"
           />
 
@@ -445,7 +433,7 @@ export function KgsHeroEcosystemCanvas() {
             return (
               <path
                 key={`outer-hit-${sec.id}`}
-                d={sectorPath(CX, CY, 214, 326, sec.startDeg, sec.endDeg)}
+                d={sectorPath(CX, CY, 240, 364, sec.startDeg, sec.endDeg)}
                 className={`kgs-eco-wedge${isSelected ? " is-selected" : ""}`}
                 onMouseEnter={() => setActiveId(sec.id)}
                 onMouseLeave={() => setActiveId(null)}
@@ -454,9 +442,9 @@ export function KgsHeroEcosystemCanvas() {
             );
           })}
 
-          {[0, 60, 120, 180, 240, 300].map((deg) => {
-            const pIn = polar(CX, CY, 214, deg);
-            const pOut = polar(CX, CY, 326, deg);
+          {[0, 90, 180, 270].map((deg) => {
+            const pIn = polar(CX, CY, 240, deg);
+            const pOut = polar(CX, CY, 364, deg);
             return (
               <line
                 key={`outer-spoke-${deg}`}
@@ -482,17 +470,17 @@ export function KgsHeroEcosystemCanvas() {
                 }}
                 style={{ pointerEvents: "none" }}
               >
-                <SectorVectorIcon iconKey={sec.iconKey} x={p.x} y={p.y - 14} />
+                <SectorVectorIcon iconKey={sec.iconKey} x={p.x} y={p.y - 20} />
                 <text
                   x={p.x}
                   y={p.y + 8}
                   textAnchor="middle"
                   fill="#ffffff"
-                  fontSize="11.5"
-                  fontWeight="500"
+                  fontSize="12"
+                  fontWeight="600"
                 >
                   {sec.lines.map((line, i) => (
-                    <tspan key={line} x={p.x} dy={i === 0 ? "0" : "13.5"}>
+                    <tspan key={line} x={p.x} dy={i === 0 ? "0" : "14"}>
                       {line}
                     </tspan>
                   ))}
@@ -504,17 +492,17 @@ export function KgsHeroEcosystemCanvas() {
 
         {/* ================================================================
             LAYER 3 (STATIC): Core Competencies Heading Band ("CORE COMPETENCIES")
-            r = 178..214
+            r = 206..240
         ================================================================ */}
         <g data-layer="3-core-heading-static">
           <path
-            d={sectorPath(CX, CY, 178, 214, 0, 359.9)}
+            d={sectorPath(CX, CY, 206, 240, 0, 359.9)}
             fill="rgba(7, 54, 118, 0.86)"
           />
           <circle
             cx={CX}
             cy={CY}
-            r="214"
+            r="240"
             fill="none"
             stroke="#38bdf8"
             strokeWidth="2.4"
@@ -523,7 +511,7 @@ export function KgsHeroEcosystemCanvas() {
           <circle
             cx={CX}
             cy={CY}
-            r="178"
+            r="206"
             fill="none"
             stroke="#7dd3fc"
             strokeWidth="1.4"
@@ -531,9 +519,9 @@ export function KgsHeroEcosystemCanvas() {
           />
           <text
             fill="#67e8f9"
-            fontSize="12.5"
+            fontSize="13"
             fontWeight="800"
-            letterSpacing="2.4"
+            letterSpacing="2.8"
             style={{ pointerEvents: "none" }}
           >
             <textPath
@@ -548,11 +536,11 @@ export function KgsHeroEcosystemCanvas() {
 
         {/* ================================================================
             LAYER 2 (ROTATING CLOCKWISE / RIGHT): Core Competencies Wheel
-            r = 88..178
+            r = 80..206 (wide 126px ring so AI & ML never cramps)
         ================================================================ */}
         <g data-layer="2-core-wheel-clockwise" ref={coreWheelRef}>
           <path
-            d={sectorPath(CX, CY, 88, 178, 0, 359.9)}
+            d={sectorPath(CX, CY, 80, 206, 0, 359.9)}
             fill="url(#kgs-core-wheel-bg)"
           />
 
@@ -561,7 +549,7 @@ export function KgsHeroEcosystemCanvas() {
             return (
               <path
                 key={`core-hit-${sec.id}`}
-                d={sectorPath(CX, CY, 88, 178, sec.startDeg, sec.endDeg)}
+                d={sectorPath(CX, CY, 80, 206, sec.startDeg, sec.endDeg)}
                 className={`kgs-eco-wedge${isSelected ? " is-selected" : ""}`}
                 onMouseEnter={() => setActiveId(sec.id)}
                 onMouseLeave={() => setActiveId(null)}
@@ -571,8 +559,8 @@ export function KgsHeroEcosystemCanvas() {
           })}
 
           {[60, 180, 300].map((deg) => {
-            const pIn = polar(CX, CY, 88, deg);
-            const pOut = polar(CX, CY, 178, deg);
+            const pIn = polar(CX, CY, 80, deg);
+            const pOut = polar(CX, CY, 206, deg);
             return (
               <line
                 key={`core-spoke-${deg}`}
@@ -598,17 +586,17 @@ export function KgsHeroEcosystemCanvas() {
                 }}
                 style={{ pointerEvents: "none" }}
               >
-                <SectorVectorIcon iconKey={sec.iconKey} x={p.x} y={p.y - 14} />
+                <SectorVectorIcon iconKey={sec.iconKey} x={p.x} y={p.y - 24} />
                 <text
                   x={p.x}
-                  y={p.y + 7}
+                  y={p.y + 4}
                   textAnchor="middle"
                   fill="#ffffff"
-                  fontSize="11.2"
+                  fontSize="11.5"
                   fontWeight="600"
                 >
                   {sec.lines.map((line, i) => (
-                    <tspan key={line} x={p.x} dy={i === 0 ? "0" : "12.5"}>
+                    <tspan key={line} x={p.x} dy={i === 0 ? "0" : "13"}>
                       {line}
                     </tspan>
                   ))}
@@ -620,14 +608,14 @@ export function KgsHeroEcosystemCanvas() {
 
         {/* ================================================================
             LAYER 1 (STATIC CENTER): "360° Competency Ecosystem" Glowing Orb
-            r = 0..84
+            r = 0..76
         ================================================================ */}
         <g data-layer="1-center-orb-static">
-          <circle cx={CX} cy={CY} r="118" fill="url(#kgs-orb-halo)" />
+          <circle cx={CX} cy={CY} r="108" fill="url(#kgs-orb-halo)" />
           <circle
             cx={CX}
             cy={CY}
-            r="84"
+            r="76"
             fill="url(#kgs-orb-grad)"
             stroke="#ffffff"
             strokeWidth="2.4"
@@ -635,10 +623,10 @@ export function KgsHeroEcosystemCanvas() {
           />
           <text
             x={CX}
-            y={CY - 12}
+            y={CY - 11}
             textAnchor="middle"
             fill="#061938"
-            fontSize="31"
+            fontSize="28"
             fontWeight="800"
             letterSpacing="-1"
           >
@@ -646,20 +634,20 @@ export function KgsHeroEcosystemCanvas() {
           </text>
           <text
             x={CX}
-            y={CY + 11}
+            y={CY + 10}
             textAnchor="middle"
             fill="#082046"
-            fontSize="13.5"
+            fontSize="12.5"
             fontWeight="700"
           >
             Competency
           </text>
           <text
             x={CX}
-            y={CY + 28}
+            y={CY + 26}
             textAnchor="middle"
             fill="#082046"
-            fontSize="13.5"
+            fontSize="12.5"
             fontWeight="700"
           >
             Ecosystem

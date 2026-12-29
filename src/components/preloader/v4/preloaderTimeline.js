@@ -1,9 +1,15 @@
-// GSAP preloader choreography:
-// 1. Soft dark architectural standby & fade-in from black
-// 2. Halo chandelier & downlights ignition + initial velvet push-in
-// 3. Left KGS Green (#92C447) Talent portal & wing ignition
-// 4. Right Blue Digital portal & wing + interior office daylight awakening
-// 5. Cinematic reveal finishing smoothly on the central KGS branding plaque
+/**
+ * @file 3D Reception GSAP Timeline & Choreography
+ * @module src/components/preloader/v4/preloaderTimeline
+ * @description Syncs concierge walk, left/right portal gestures, audio captions, and glow beats.
+ */
+
+// GSAP preloader choreography synced with the speaking concierge introduction:
+// 1. Entry lift & full architectural lighting ignition (0.0s - 2.3s) while greeting
+// 2. Smooth push-in to symmetrical lobby framing so concierge & both door labels stay visible
+// 3. Left Student Portal (#92C447) spotlight accent (~2.8s - 8.3s) while concierge looks left
+// 4. Right Business Portal (#4EA1FF) spotlight accent (~8.5s - 14.0s) while concierge looks right
+// 5. Symmetrical settled state (~14.2s - 16.2s) ready for interactive portal choice
 import gsap from "gsap";
 
 export function createPreloaderTimeline({
@@ -29,7 +35,6 @@ export function createPreloaderTimeline({
     scene,
   } = lights;
 
-  // Snapshot calibrated settled targets before dialing down to preloader standby
   const targets = {
     hemi: hemiLight.intensity,
     key: keyLight.intensity,
@@ -44,19 +49,19 @@ export function createPreloaderTimeline({
 
   const resetStandby = () => {
     finishPass.uniforms.uFade.value = reducedMotion ? 0 : 1;
-    hemiLight.intensity = reducedMotion ? targets.hemi : 0.14;
-    keyLight.intensity = reducedMotion ? targets.key : 0.18;
-    if (ceilingFillLight) ceilingFillLight.intensity = reducedMotion ? targets.ceilingFill : 1.0;
+    hemiLight.intensity = reducedMotion ? targets.hemi : 0.22;
+    keyLight.intensity = reducedMotion ? targets.key : 0.28;
+    if (ceilingFillLight) ceilingFillLight.intensity = reducedMotion ? targets.ceilingFill : 1.4;
     if (greenWashLight) greenWashLight.intensity = reducedMotion ? targets.greenWash : 0.0;
     if (blueWashLight) blueWashLight.intensity = reducedMotion ? targets.blueWash : 0.0;
     greenPortalLight.intensity = reducedMotion ? targets.greenPortal : 0.0;
     bluePortalLight.intensity = reducedMotion ? targets.bluePortal : 0.0;
-    scene.environmentIntensity = reducedMotion ? targets.env : 0.24;
+    scene.environmentIntensity = reducedMotion ? targets.env : 0.30;
     bloomPass.strength = reducedMotion ? targets.bloom : 0.08;
 
     for (const grp of Object.values(emissiveTargets)) {
       for (const item of grp) {
-        item.mat.emissiveIntensity = reducedMotion ? item.base : item.base * 0.02;
+        item.mat.emissiveIntensity = reducedMotion ? item.base : item.base * 0.05;
       }
     }
 
@@ -64,8 +69,8 @@ export function createPreloaderTimeline({
       camera.position.copy(heroPose.pos);
       controls.target.copy(heroPose.target);
     } else {
-      camera.position.set(0.0, 1.34, 8.95);
-      controls.target.set(0.0, 1.88, 0.20);
+      camera.position.set(0.0, 1.38, 8.65);
+      controls.target.set(0.0, 1.84, 0.10);
     }
     controls.update();
   };
@@ -153,87 +158,92 @@ export function createPreloaderTimeline({
     };
   }
 
-  const glowDrivers = { halo: 0.02, green: 0.02, blue: 0.02, downlights: 0.02, office: 0.05, branding: 0.02 };
+  const glowDrivers = { halo: 0.05, green: 0.05, blue: 0.05, downlights: 0.05, office: 0.08, branding: 0.05 };
 
-  // Stage 0 (0.00 - 0.60s): Entry curtain lift & quiet architectural silhouette
-  tl.to(finishPass.uniforms.uFade, { value: 0, duration: 0.60, ease: "power2.out" }, 0.0)
-    .to(hemiLight, { intensity: 0.28, duration: 0.75 }, 0.0)
-    .to(scene, { environmentIntensity: 0.42, duration: 0.75 }, 0.0);
+  // Stage 0 (0.00 - 0.30s): Instant curtain lift + ambient reveal for zero-lag greeting
+  tl.to(finishPass.uniforms.uFade, { value: 0, duration: 0.30, ease: "power2.out" }, 0.0)
+    .to(hemiLight, { intensity: targets.hemi, duration: 0.85 }, 0.0)
+    .to(keyLight, { intensity: targets.key, duration: 0.85 }, 0.0)
+    .to(ceilingFillLight || {}, { intensity: targets.ceilingFill, duration: 0.85 }, 0.0)
+    .to(scene, { environmentIntensity: targets.env, duration: 0.85 }, 0.0);
 
-  // Stage 1 (0.25 - 1.30s): Suspended concentric halos & downlights awaken
+  // Stage 1 (0.05 - 1.25s): Halos, downlights, branding & both portals awaken cleanly
   tl.to(glowDrivers, {
     halo: 1.0,
     downlights: 1.0,
-    duration: 0.90,
-    ease: "power3.out",
+    branding: 1.0,
+    office: 1.0,
+    green: 0.9,
+    blue: 0.9,
+    duration: 1.0,
+    ease: "power2.out",
     onUpdate() {
       setGroupGlow("halo", glowDrivers.halo);
       setGroupGlow("downlights", glowDrivers.downlights);
-    },
-  }, 0.25)
-    .to(bloomPass, { strength: targets.bloom, duration: 1.15 }, 0.35);
-
-  // Stage 2 (0.75 - 1.85s): Left KGS Green (#92C447) Student Portal & Talent wing glow
-  tl.to(glowDrivers, {
-    green: 1.0,
-    duration: 0.85,
-    ease: "power2.out",
-    onUpdate() { setGroupGlow("green", glowDrivers.green); },
-  }, 0.75)
-    .to(greenPortalLight, { intensity: targets.greenPortal, duration: 0.85 }, 0.75)
-    .to(greenWashLight || {}, { intensity: targets.greenWash, duration: 0.85 }, 0.75);
-
-  // Stage 3 (1.20 - 2.35s): Right Blue Business Portal & Digital wing + office daylight ignite
-  tl.to(glowDrivers, {
-    blue: 1.0,
-    office: 1.0,
-    branding: 1.0,
-    duration: 0.95,
-    ease: "power2.out",
-    onUpdate() {
-      setGroupGlow("blue", glowDrivers.blue);
-      setGroupGlow("office", glowDrivers.office);
       setGroupGlow("branding", glowDrivers.branding);
+      setGroupGlow("office", glowDrivers.office);
+      setGroupGlow("green", glowDrivers.green);
+      setGroupGlow("blue", glowDrivers.blue);
     },
-  }, 1.20)
-    .to(bluePortalLight, { intensity: targets.bluePortal, duration: 0.95 }, 1.20)
-    .to(blueWashLight || {}, { intensity: targets.blueWash, duration: 0.95 }, 1.20)
-    .to(ceilingFillLight || {}, { intensity: targets.ceilingFill, duration: 1.05 }, 1.15)
-    .to(hemiLight, { intensity: targets.hemi, duration: 1.1 }, 1.25)
-    .to(keyLight, { intensity: targets.key, duration: 1.1 }, 1.25)
-    .to(scene, { environmentIntensity: targets.env, duration: 1.1 }, 1.25);
+  }, 0.05)
+    .to(bloomPass, { strength: targets.bloom, duration: 0.90 }, 0.1)
+    .to(greenPortalLight, { intensity: targets.greenPortal, duration: 0.90 }, 0.15)
+    .to(bluePortalLight, { intensity: targets.bluePortal, duration: 0.90 }, 0.15)
+    .to(greenWashLight || {}, { intensity: targets.greenWash, duration: 0.90 }, 0.15)
+    .to(blueWashLight || {}, { intensity: targets.blueWash, duration: 0.90 }, 0.15);
 
-  // Stage 4 (0.15 - 4.40s): Introduce full symmetrical reception -> left/right sweep -> finish framing central KGS branding + both portals
+  // Smooth push-in to full symmetrical hero view (0.0 - 1.65s)
   tl.to(state, {
-    camX: -0.62, camY: 1.54, camZ: 6.75,
-    tgtX: -0.14, tgtY: 1.94, tgtZ: 0.0,
-    duration: 1.55,
-    ease: "sine.inOut",
+    camX: heroPose.pos.x, camY: heroPose.pos.y, camZ: heroPose.pos.z,
+    tgtX: heroPose.target.x, tgtY: heroPose.target.y, tgtZ: heroPose.target.z,
+    duration: 1.65,
+    ease: "power3.out",
     onUpdate: applyCam,
-  }, 0.15)
-    .to(state, {
-      camX: 0.52, camY: 1.66, camZ: 6.05,
-      tgtX: 0.08, tgtY: 2.02, tgtZ: -0.02,
-      duration: 1.30,
-      ease: "sine.inOut",
-      onUpdate: applyCam,
-    }, 1.70)
-    .to(state, {
-      camX: heroPose.pos.x, camY: heroPose.pos.y, camZ: heroPose.pos.z,
-      tgtX: heroPose.target.x, tgtY: heroPose.target.y, tgtZ: heroPose.target.z,
-      duration: 1.40,
-      ease: "power3.out",
-      onUpdate: applyCam,
-    }, 3.00);
+  }, 0.0);
+
+  // Portal highlight sync: HTD accent (~2.5s - 7.45s) -> Company Profile accent (~7.7s - 13.2s)
+  tl.to(glowDrivers, {
+    green: 1.45,
+    blue: 0.65,
+    duration: 0.45,
+    onUpdate() {
+      setGroupGlow("green", glowDrivers.green);
+      setGroupGlow("blue", glowDrivers.blue);
+    },
+  }, 2.50)
+    .to(greenPortalLight, { intensity: targets.greenPortal * 1.45, duration: 0.45 }, 2.50)
+    .to(bluePortalLight, { intensity: targets.bluePortal * 0.55, duration: 0.45 }, 2.50)
+    .to(glowDrivers, {
+      green: 0.65,
+      blue: 1.45,
+      duration: 0.50,
+      onUpdate() {
+        setGroupGlow("green", glowDrivers.green);
+        setGroupGlow("blue", glowDrivers.blue);
+      },
+    }, 7.70)
+    .to(greenPortalLight, { intensity: targets.greenPortal * 0.55, duration: 0.50 }, 7.70)
+    .to(bluePortalLight, { intensity: targets.bluePortal * 1.45, duration: 0.50 }, 7.70)
+    .to(glowDrivers, {
+      green: 1.0,
+      blue: 1.0,
+      duration: 0.55,
+      onUpdate() {
+        setGroupGlow("green", glowDrivers.green);
+        setGroupGlow("blue", glowDrivers.blue);
+      },
+    }, 13.30)
+    .to(greenPortalLight, { intensity: targets.greenPortal, duration: 0.55 }, 13.30)
+    .to(bluePortalLight, { intensity: targets.bluePortal, duration: 0.55 }, 13.30);
 
   return {
     timeline: tl,
     replay() {
       exitTween?.kill();
-      state.camX = 0.0; state.camY = 1.34; state.camZ = 8.95;
-      state.tgtX = 0.0; state.tgtY = 1.88; state.tgtZ = 0.20;
-      glowDrivers.halo = 0.02; glowDrivers.green = 0.02; glowDrivers.blue = 0.02;
-      glowDrivers.downlights = 0.02; glowDrivers.office = 0.05; glowDrivers.branding = 0.02;
+      state.camX = 0.0; state.camY = 1.38; state.camZ = 8.65;
+      state.tgtX = 0.0; state.tgtY = 1.84; state.tgtZ = 0.10;
+      glowDrivers.halo = 0.05; glowDrivers.green = 0.05; glowDrivers.blue = 0.05;
+      glowDrivers.downlights = 0.05; glowDrivers.office = 0.08; glowDrivers.branding = 0.05;
       resetStandby();
       tl.restart();
     },

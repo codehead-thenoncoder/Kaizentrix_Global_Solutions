@@ -1,19 +1,18 @@
 "use client";
 
+/**
+ * @file Student Portal Programmes Catalog (/student/programmes)
+ * @module src/app/student/programmes/page
+ * @description Training cohorts, syllabus highlights, and direct application triggers.
+ */
+
 import React, { useState } from "react";
 import Link from "next/link";
 import { KGS_PROGRAMS } from "@/lib/kgsData";
 import { addStudentApplication } from "@/lib/mockStorage";
 import {
-  BookOpen,
-  Clock,
-  Sparkles,
   CheckCircle2,
-  Code2,
   Send,
-  ArrowRight,
-  Award,
-  Layers,
 } from "lucide-react";
 
 export default function StudentProgrammesPage() {

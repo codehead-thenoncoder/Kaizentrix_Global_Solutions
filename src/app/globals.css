@@ -1,3 +1,4 @@
+/* @file Global Design Tokens & Base Tailwind Entry | Root stylesheet importing Tailwind layers and shared animation keyframes. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

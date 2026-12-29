@@ -1,51 +1,27 @@
 "use client";
 
+/**
+ * @file Business Portal About Page Content
+ * @module src/components/business/AboutPageContent
+ * @description Company credentials, delivery ethos, and KaizentrixWayPrinciples host component.
+ */
+
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { KGS_COMPANY_INFO } from "@/lib/kgsData";
-import { ArrowRight, CheckCircle2, Compass, Globe2, MapPin, ShieldCheck } from "lucide-react";
+import KaizentrixWayPrinciples from "@/components/about/KaizentrixWayPrinciples";
+import { ArrowRight, CheckCircle2, Globe2, MapPin, ShieldCheck } from "lucide-react";
 
-const cleanCopy = (text: string) =>
-  text.replace(/\s*[—–]\s*/g, ", ").replace(/ · /g, ", ");
+const cleanCopy = (text: string) => text.replace(/ · /g, ", ");
 
 export default function AboutPageContent() {
-  const [activePrincipleIdx, setActivePrincipleIdx] = useState(0);
   const [activeValueIdx, setActiveValueIdx] = useState(0);
 
   const pageRef = useRef<HTMLDivElement>(null);
-  const principleRefs = useRef<(HTMLElement | null)[]>([]);
 
-  const activePrinciple =
-    KGS_COMPANY_INFO.principles[activePrincipleIdx] ?? KGS_COMPANY_INFO.principles[0];
   const activeValue =
     KGS_COMPANY_INFO.officialValues[activeValueIdx] ?? KGS_COMPANY_INFO.officialValues[0];
-
-  // Scroll-sync active principle as user scrolls through chapters
-  useEffect(() => {
-    const els = principleRefs.current.filter(Boolean) as HTMLElement[];
-    if (!els.length) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const idxAttr = entry.target.getAttribute("data-principle-idx");
-            if (idxAttr !== null) {
-              setActivePrincipleIdx(Number(idxAttr));
-            }
-          }
-        });
-      },
-      {
-        rootMargin: "-32% 0px -42% 0px",
-        threshold: 0.05,
-      }
-    );
-
-    els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
 
   // Transform-only scroll animations (never locked at opacity 0)
   useEffect(() => {
@@ -85,14 +61,6 @@ export default function AboutPageContent() {
     targets.forEach((t) => observer.observe(t));
     return () => observer.disconnect();
   }, []);
-
-  const jumpToPrinciple = (idx: number, num: number) => {
-    setActivePrincipleIdx(idx);
-    const el = document.getElementById(`principle-${num}`);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-  };
 
   return (
     <div ref={pageRef} className="bg-[#F7F5F0] text-[#162038]">
@@ -173,148 +141,10 @@ export default function AboutPageContent() {
         </div>
       </section>
 
-      {/* Section 1: Scroll-Based "The Kaizentrix Way — 10 Principles" (No Boxes) */}
-      <section id="principles" className="bg-white py-16 sm:py-24 border-b border-[#DCD7CD]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="space-y-2 max-w-[62ch]">
-            <h2 className="text-3xl sm:text-4xl font-bold text-[#162038] tracking-tight">
-              The Kaizentrix Way: 10 Principles
-            </h2>
-            <p className="text-sm sm:text-base text-[#525B68] leading-relaxed">
-              {cleanCopy(KGS_COMPANY_INFO.officialTeamNote)}
-            </p>
-          </div>
+      {/* Section 1: Two-Stage Pinned GSAP Editorial "The Kaizentrix Way: 10 Principles" */}
+      <KaizentrixWayPrinciples />
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            {/* Sticky Left Principle Compass with Underglow */}
-            <div className="lg:col-span-5 lg:sticky lg:top-28 hidden lg:block">
-              <div className="relative isolate">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -inset-x-3 -bottom-6 top-6 rounded-[36px] blur-2xl opacity-80 transition-all duration-500 z-0"
-                  style={{
-                    background:
-                      "radial-gradient(ellipse at 45% 85%, rgba(18,102,190,0.20) 0%, rgba(78,138,24,0.08) 55%, transparent 80%)",
-                  }}
-                />
-
-                <div className="relative z-10 space-y-6 pr-4">
-                  <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-2xl bg-[#1266BE] text-white flex items-center justify-center shadow-[0_10px_24px_-6px_rgba(18,102,190,0.45)]">
-                      <Compass className="w-5 h-5" strokeWidth={1.7} />
-                    </div>
-                    <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#1266BE]">
-                      Principle {String(activePrinciple.num).padStart(2, "0")} of 10
-                    </span>
-                  </div>
-
-                  <div className="space-y-3">
-                    <div className="text-6xl font-extrabold font-mono text-[#1266BE]/15 leading-none select-none">
-                      {String(activePrinciple.num).padStart(2, "0")}
-                    </div>
-                    <h3 className="text-3xl font-extrabold text-[#162038] tracking-tight">
-                      {activePrinciple.title}
-                    </h3>
-                    <p className="text-sm font-semibold text-[#4E8A18]">
-                      &ldquo;{activePrinciple.tagline}&rdquo;
-                    </p>
-                    <p className="text-sm sm:text-base text-[#525B68] leading-relaxed">
-                      {cleanCopy(activePrinciple.desc)}
-                    </p>
-                  </div>
-
-                  {/* Interactive 01-10 Quick-Jump Strip */}
-                  <div className="border-t border-[#EAE7DF] pt-5 flex flex-wrap gap-2">
-                    {KGS_COMPANY_INFO.principles.map((p, idx) => {
-                      const isCurrent = idx === activePrincipleIdx;
-                      return (
-                        <button
-                          key={p.num}
-                          type="button"
-                          onClick={() => jumpToPrinciple(idx, p.num)}
-                          className={`w-9 h-9 rounded-full text-xs font-mono font-bold transition-all duration-300 ${
-                            isCurrent
-                              ? "bg-[#1266BE] text-white shadow-[0_8px_20px_-4px_rgba(18,102,190,0.50)] scale-105"
-                              : "bg-[#F7F5F0] text-[#525B68] hover:bg-[#E9F0F7] hover:text-[#1266BE]"
-                          }`}
-                        >
-                          {String(p.num).padStart(2, "0")}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Flowing Scroll Chapters */}
-            <div className="lg:col-span-7 divide-y divide-[#EAE7DF]">
-              {KGS_COMPANY_INFO.principles.map((p, idx) => {
-                const isActive = idx === activePrincipleIdx;
-                return (
-                  <article
-                    key={p.num}
-                    id={`principle-${p.num}`}
-                    data-principle-idx={idx}
-                    ref={(el) => {
-                      principleRefs.current[idx] = el;
-                    }}
-                    onMouseEnter={() => setActivePrincipleIdx(idx)}
-                    className="about-scroll-rise relative py-7 sm:py-8 group isolate"
-                  >
-                    <div
-                      aria-hidden="true"
-                      className={`pointer-events-none absolute -inset-x-3 bottom-0 top-4 rounded-3xl blur-2xl transition-opacity duration-500 -z-10 ${
-                        isActive ? "opacity-100" : "opacity-0 group-hover:opacity-100"
-                      }`}
-                      style={{
-                        background:
-                          "radial-gradient(ellipse at 40% 85%, rgba(18,102,190,0.16) 0%, transparent 72%)",
-                      }}
-                    />
-
-                    <div
-                      className={`flex items-start gap-5 px-2 sm:px-3 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-                        isActive ? "lg:translate-x-2" : "lg:group-hover:translate-x-1.5"
-                      }`}
-                    >
-                      <span
-                        className={`w-10 h-10 rounded-full font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 transition-all duration-300 ${
-                          isActive
-                            ? "bg-[#1266BE] text-white shadow-[0_10px_24px_-6px_rgba(18,102,190,0.48)]"
-                            : "bg-[#F7F5F0] text-[#162038] group-hover:bg-[#E9F0F7] group-hover:text-[#1266BE]"
-                        }`}
-                      >
-                        {String(p.num).padStart(2, "0")}
-                      </span>
-
-                      <div className="space-y-1.5">
-                        <h3
-                          className={`text-lg sm:text-xl font-bold transition-colors duration-300 ${
-                            isActive
-                              ? "text-[#1266BE]"
-                              : "text-[#162038] group-hover:text-[#1266BE]"
-                          }`}
-                        >
-                          {p.title}
-                        </h3>
-                        <p className="text-xs font-semibold text-[#4E8A18]">
-                          &ldquo;{p.tagline}&rdquo;
-                        </p>
-                        <p className="text-sm text-[#525B68] leading-relaxed">
-                          {cleanCopy(p.desc)}
-                        </p>
-                      </div>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 2: Interactive Our Values Stage (Split Visual + Open Hairline Rows — Zero Boxes) */}
+      {/* Section 2: Interactive Our Values Stage (Split Visual + Open Hairline Rows - Zero Boxes) */}
       <section id="values" className="bg-[#E9F0F7] py-16 sm:py-24 border-b border-[#C7DCEB]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="space-y-2 max-w-[60ch]">

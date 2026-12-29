@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * @file Corporate Workforce Learning Programs (/learning)
+ * @module src/app/learning/page
+ * @description CWDP and CSAP training academy tracks and corporate upskilling details.
+ */
+
 import React, { useState } from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
@@ -8,17 +14,11 @@ import { KaizenCharacter } from "@/components/character/KaizenCharacter";
 import { KGS_PROGRAMS, KGS_PROGRESSION_LIFECYCLE } from "@/lib/kgsData";
 import {
   GraduationCap,
-  Sparkles,
   CheckCircle2,
   ArrowRight,
-  BookOpen,
   Code2,
-  Brain,
-  Database,
   Rocket,
-  Award,
   Clock,
-  Layers,
 } from "lucide-react";
 
 export default function LearningPage() {

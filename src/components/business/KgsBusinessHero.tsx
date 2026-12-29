@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * @file Business Homepage Competency Hero
+ * @module src/components/business/KgsBusinessHero
+ * @description Hero section featuring the 360-degree Competency Ecosystem and hover-revealed particle mesh.
+ */
+
 import React, { useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import { ArrowRight } from "lucide-react";
@@ -23,12 +29,17 @@ const KgsHeroEcosystemCanvas = dynamic(
   }
 );
 
-function HeroWaveFieldCanvas() {
+function HeroWaveFieldCanvas({
+  sectionRef,
+}: {
+  sectionRef: React.RefObject<HTMLElement | null>;
+}) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const section = sectionRef.current;
+    if (!canvas || !section) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
@@ -40,88 +51,242 @@ function HeroWaveFieldCanvas() {
     let h = 0;
     let dpr = 1;
 
-    const resize = () => {
-      const rect = canvas.parentElement?.getBoundingClientRect();
-      w = Math.max(rect?.width ?? window.innerWidth, 320);
-      h = Math.max(rect?.height ?? window.innerHeight, 480);
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-    };
-    resize();
+    interface Particle {
+      hx: number;
+      hy: number;
+      x: number;
+      y: number;
+      vx: number;
+      vy: number;
+      r: number;
+      phase: number;
+      speed: number;
+      angleOffset: number;
+      colorIdx: number;
+    }
 
-    const ro = new ResizeObserver(resize);
-    if (canvas.parentElement) ro.observe(canvas.parentElement);
+    const PALETTE = [
+      [103, 232, 249], // cyan-300
+      [56, 189, 248],  // sky-400
+      [129, 140, 248], // indigo-400
+      [165, 243, 252], // cyan-200
+    ];
 
-    let rafId = 0;
-    const startSec = performance.now() * 0.001;
+    let particles: Particle[] = [];
 
-    const draw = () => {
-      if (!reducedMotion) {
-        rafId = requestAnimationFrame(draw);
-      }
-      const t = reducedMotion ? 0 : performance.now() * 0.001 - startSec;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, w, h);
+    const buildGrid = () => {
+      particles = [];
+      const step = Math.max(42, Math.min(58, Math.round(w / 26)));
+      const cols = Math.ceil(w / step) + 1;
+      const rows = Math.ceil(h / step) + 1;
+      let seed = 1337;
+      const rand = () => {
+        seed = (seed * 16807) % 2147483647;
+        return (seed - 1) / 2147483646;
+      };
 
-      // Sweeping cyan fiber-optic wave mesh stretching from bottom-left across right
-      const cols = Math.min(82, Math.max(40, Math.round(w / 18)));
-      const rows = 14;
       for (let r = 0; r < rows; r++) {
-        const rn = r / (rows - 1);
         for (let c = 0; c < cols; c++) {
-          const cn = c / (cols - 1);
-          const x = cn * w;
-          const waveY =
-            Math.sin(cn * 5.2 + t * 0.8 + rn * 2.1) * 24 +
-            Math.cos(cn * 3.1 - rn * 1.6 + t * 0.5) * 16;
-          const baseY = h * (0.94 - rn * 0.14 - cn * 0.03 * (1 - cn));
-          const y = baseY + waveY;
-
-          const leftFocus = Math.max(0.2, 1 - cn * 0.35);
-          const alpha = (0.14 + (1 - rn) * 0.48) * leftFocus;
-          const radius = 1.1 + (1 - rn) * 1.15;
-
-          ctx.fillStyle =
-            rn < 0.35
-              ? `rgba(103, 232, 249, ${alpha.toFixed(3)})`
-              : `rgba(56, 189, 248, ${(alpha * 0.72).toFixed(3)})`;
-          ctx.beginPath();
-          ctx.arc(x, y, radius, 0, Math.PI * 2);
-          ctx.fill();
+          const jx = (rand() - 0.5) * step * 0.72;
+          const jy = (rand() - 0.5) * step * 0.72;
+          const hx = c * step + jx;
+          const hy = r * step + jy;
+          particles.push({
+            hx,
+            hy,
+            x: hx,
+            y: hy,
+            vx: 0,
+            vy: 0,
+            r: 1.2 + rand() * 1.15,
+            phase: rand() * Math.PI * 2,
+            speed: 0.65 + rand() * 0.75,
+            angleOffset: (rand() - 0.5) * 0.5,
+            colorIdx: Math.floor(rand() * PALETTE.length),
+          });
         }
       }
     };
 
-    draw();
+    const resize = () => {
+      const rect = section.getBoundingClientRect();
+      w = Math.max(rect.width || window.innerWidth, 320);
+      h = Math.max(rect.height || window.innerHeight, 480);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      buildGrid();
+    };
+    resize();
+
+    const ro = new ResizeObserver(resize);
+    ro.observe(section);
+
+    let rafId = 0;
+    let pointerInside = false;
+    let hoverFade = 0;
+    let mx = w * 0.5;
+    let my = h * 0.5;
+    let smx = mx;
+    let smy = my;
+    let lastTime = performance.now();
+
+    const draw = (now: number) => {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+      lastTime = now;
+
+      const targetFade = pointerInside ? 1 : 0;
+      hoverFade += (targetFade - hoverFade) * (1 - Math.exp(-8.5 * dt));
+
+      smx += (mx - smx) * (1 - Math.exp(-14 * dt));
+      smy += (my - smy) * (1 - Math.exp(-14 * dt));
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      if (hoverFade <= 0.004) {
+        hoverFade = 0;
+        rafId = 0;
+        return;
+      }
+
+      const t = now * 0.001;
+      const influenceR = Math.max(260, Math.min(380, w * 0.28));
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        const driftX = Math.sin(t * p.speed + p.phase) * 5.0;
+        const driftY = Math.cos(t * p.speed * 0.85 + p.phase) * 5.0;
+        const restX = p.hx + driftX;
+        const restY = p.hy + driftY;
+
+        const dx = restX - smx;
+        const dy = restY - smy;
+        const dist = Math.hypot(dx, dy);
+        let proximity = 0;
+
+        if (dist < influenceR && dist > 0.001) {
+          proximity = 1 - dist / influenceR;
+          const easeProx = proximity * proximity;
+          // Radial push + subtle Antigravity tangential swirl around cursor
+          const nx = dx / dist;
+          const ny = dy / dist;
+          const tx = -ny;
+          const ty = nx;
+          const push = easeProx * 26;
+          const swirl = easeProx * 12;
+          const targetX = restX + nx * push + tx * swirl;
+          const targetY = restY + ny * push + ty * swirl;
+          p.x += (targetX - p.x) * (1 - Math.exp(-12 * dt));
+          p.y += (targetY - p.y) * (1 - Math.exp(-12 * dt));
+        } else {
+          p.x += (restX - p.x) * (1 - Math.exp(-8 * dt));
+          p.y += (restY - p.y) * (1 - Math.exp(-8 * dt));
+        }
+
+        const alpha = hoverFade * (0.14 + proximity * 0.72);
+        if (alpha <= 0.01) continue;
+
+        const [cr, cg, cb] = PALETTE[p.colorIdx];
+        ctx.strokeStyle = `rgba(${cr}, ${cg}, ${cb}, ${alpha.toFixed(3)})`;
+        ctx.fillStyle = ctx.strokeStyle;
+
+        // Antigravity capsule dash orientation near cursor, soft dot across outer field
+        const len = 1.6 + proximity * 6.5;
+        const ang =
+          proximity > 0.02
+            ? Math.atan2(dy, dx) + p.angleOffset * (1 - proximity * 0.5)
+            : p.angleOffset;
+        const hxLen = Math.cos(ang) * len * 0.5;
+        const hyLen = Math.sin(ang) * len * 0.5;
+
+        if (proximity > 0.08) {
+          ctx.lineWidth = p.r * (1.0 + proximity * 0.45);
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(p.x - hxLen, p.y - hyLen);
+          ctx.lineTo(p.x + hxLen, p.y + hyLen);
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      rafId = requestAnimationFrame(draw);
+    };
+
+    const ensureLoop = () => {
+      if (!rafId && !reducedMotion) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(draw);
+      }
+    };
+
+    const onPointerEnter = (e: PointerEvent) => {
+      const rect = section.getBoundingClientRect();
+      mx = e.clientX - rect.left;
+      my = e.clientY - rect.top;
+      smx = mx;
+      smy = my;
+      pointerInside = true;
+      ensureLoop();
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      const rect = section.getBoundingClientRect();
+      mx = e.clientX - rect.left;
+      my = e.clientY - rect.top;
+      if (!pointerInside) {
+        smx = mx;
+        smy = my;
+        pointerInside = true;
+      }
+      ensureLoop();
+    };
+
+    const onPointerLeave = () => {
+      pointerInside = false;
+      ensureLoop();
+    };
+
+    section.addEventListener("pointerenter", onPointerEnter, { passive: true });
+    section.addEventListener("pointermove", onPointerMove, { passive: true });
+    section.addEventListener("pointerleave", onPointerLeave, { passive: true });
 
     return () => {
-      cancelAnimationFrame(rafId);
+      if (rafId) cancelAnimationFrame(rafId);
       ro.disconnect();
+      section.removeEventListener("pointerenter", onPointerEnter);
+      section.removeEventListener("pointermove", onPointerMove);
+      section.removeEventListener("pointerleave", onPointerLeave);
     };
-  }, []);
+  }, [sectionRef]);
 
   return <canvas ref={canvasRef} className="kgs-hero__wave-canvas" />;
 }
 
 export function KgsBusinessHero() {
   const { hero } = KGS_SVAYAM_DATA;
+  const heroSectionRef = useRef<HTMLElement | null>(null);
 
   return (
     <section
       id="top"
+      ref={heroSectionRef}
       className="kgs-hero"
       data-theme="deep"
       aria-label="Kaizentrix Global Solutions Hero"
     >
-      {/* Full-Width Decorative Hero Atmosphere: Glass Ribbons + Sweeping Cyan Particle Wave */}
+      {/* Full-Width Decorative Hero Atmosphere: Glass Ribbons + Interactive Antigravity Dot Field */}
       <div className="kgs-hero__backdrop" aria-hidden="true">
         <div className="kgs-hero__glow kgs-hero__glow--left" />
         <div className="kgs-hero__glow kgs-hero__glow--right" />
         <div className="kgs-hero__ribbon kgs-hero__ribbon--one" />
         <div className="kgs-hero__ribbon kgs-hero__ribbon--two" />
         <div className="kgs-hero__ribbon kgs-hero__ribbon--three" />
-        <HeroWaveFieldCanvas />
+        <HeroWaveFieldCanvas sectionRef={heroSectionRef} />
       </div>
 
       <div className="kgs-hero__container wrap">
@@ -139,8 +304,7 @@ export function KgsBusinessHero() {
             <strong>develop software products</strong>,{" "}
             <strong>manage multi-cloud infrastructure</strong>,{" "}
             <strong>strengthen cybersecurity</strong>, and build{" "}
-            <strong>AI solutions (Agentic AI &amp; AIOps)</strong> — alongside
-            practical technology internships.
+            <strong>AI solutions (Agentic AI &amp; AIOps)</strong>.
           </p>
 
           <div className="kgs-hero__actions">

@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * @file Corporate Root Navigation Bar
+ * @module src/components/layout/Navbar
+ * @description Primary corporate navigation bar with PreloaderModal portal switcher trigger.
+ */
+
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -10,9 +16,6 @@ import {
   Sparkles,
   GraduationCap,
   Building2,
-  ChevronDown,
-  ArrowRight,
-  Globe2,
 } from "lucide-react";
 import { PreloaderModal } from "@/components/preloader/PreloaderModal";
 

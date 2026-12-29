@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * @file Corporate Industries Showcase (/industries)
+ * @module src/app/industries/page
+ * @description Overview of enterprise industry verticals served across global markets.
+ */
+
 import React from "react";
 import Link from "next/link";
 import { Navbar } from "@/components/layout/Navbar";
@@ -13,7 +19,6 @@ import {
   Factory,
   Flame,
   Building2,
-  CheckCircle2,
   ArrowRight,
   ShieldCheck,
 } from "lucide-react";
@@ -125,7 +130,7 @@ export default function IndustriesPage() {
                 href="/business"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-kgs-blue-600 hover:bg-kgs-blue-500 text-white font-bold text-sm shadow-md transition-all"
               >
-                <span>Partner With Us — Enter Business Portal</span>
+                <span>Partner With Us - Enter Business Portal</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </div>

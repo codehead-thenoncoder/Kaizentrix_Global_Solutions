@@ -1,3 +1,9 @@
+/**
+ * @file 3D Preloader Post-Processing Passes
+ * @module src/components/preloader/v4/post
+ * @description NaN-scrubbing pre-pass and subtle architectural film finish shader passes.
+ */
+
 // Post-processing shaders: mandatory NAN_SCRUB before bloom + architectural FINISH film pass.
 export const NAN_SCRUB = {
   name: "NanScrub",

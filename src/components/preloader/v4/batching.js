@@ -1,3 +1,9 @@
+/**
+ * @file 3D Preloader Static Geometry Batching
+ * @module src/components/preloader/v4/batching
+ * @description Runtime static batching for opaque non-animated meshes in the reception scene.
+ */
+
 // Runtime static batching for opaque non-animated meshes sharing material, attributes & shadow flags.
 import * as THREE from "three";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";

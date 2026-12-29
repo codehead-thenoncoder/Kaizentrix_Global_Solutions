@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * @file Student Portal Sign-In (/student/login)
+ * @module src/app/student/login/page
+ * @description Demo cadet authentication and quick-fill login screen.
+ */
+
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -11,7 +17,6 @@ import {
   ArrowRight,
   Sparkles,
   AlertCircle,
-  CheckCircle2,
 } from "lucide-react";
 
 export default function StudentLoginPage() {

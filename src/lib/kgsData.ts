@@ -1,3 +1,9 @@
+/**
+ * @file Core KGS Company, Product & Learning Catalog
+ * @module src/lib/kgsData
+ * @description Central data module for KGS corporate info, products, programmes, industries, and client logos.
+ */
+
 export interface ProductItem {
   id: string;
   name: string;
@@ -47,7 +53,7 @@ export const KGS_COMPANY_INFO = {
   officialTeamNote:
     "Our architects, security engineers and AI specialists work with clients to understand their systems and business priorities. We plan changes carefully, communicate progress and review results with the teams who use what we build.",
   aboutText:
-    "Kaizentrix Global Solutions collaborates across enterprise delivery and group technology capabilities — alongside InfyStrat, StratNex and GTV Power Pvt. Ltd. for specialized infrastructure initiatives — applying continuous improvement to cloud, security, AI and software engineering.",
+    "Kaizentrix Global Solutions collaborates across enterprise delivery and group technology capabilities, alongside InfyStrat, StratNex and GTV Power Pvt. Ltd. for specialized infrastructure initiatives, applying continuous improvement to cloud, security, AI and software engineering.",
   // Verified Approved Homepage Metrics from https://www.kaizentrixglobal.com/
   officialMetrics: [
     { label: "Projects Delivered", value: "80+" },
@@ -55,7 +61,7 @@ export const KGS_COMPANY_INFO = {
     { label: "Uptime SLA", value: "99.9%" },
     { label: "Clients Served", value: "50+" },
   ],
-  // Verified 10 Principles ("The Kaizentrix Way") — exact official order and wording
+  // Verified 10 Principles ("The Kaizentrix Way") - exact official order and wording
   principles: [
     {
       num: 1,
@@ -157,7 +163,7 @@ export const KGS_COMPANY_INFO = {
     },
     {
       name: "StratNex",
-      role: "An InfyStrat Company — Enterprise Advisory",
+      role: "An InfyStrat Company - Enterprise Advisory",
       badge: "Group Partner",
     },
     {
@@ -219,7 +225,7 @@ export const KGS_OFFICIAL_SERVICES: OfficialServiceItem[] = [
     title: "Data & AI Solutions",
     short: "Build data pipelines, predictive models and AI workflows for business tasks.",
     details:
-      "We build data warehouses using Snowflake and BigQuery, develop predictive models and deploy custom language models and Agentic AI workflows — connecting data sources to reporting, analysis and process automation.",
+      "We build data warehouses using Snowflake and BigQuery, develop predictive models and deploy custom language models and Agentic AI workflows, connecting data sources to reporting, analysis and process automation.",
     highlights: ["Snowflake & BigQuery", "Predictive Models", "Custom LLMs", "Agentic AI & AIOps"],
   },
   {
@@ -304,7 +310,7 @@ export const KGS_PRODUCTS: ProductItem[] = [
     name: "WMS Application",
     tagline: "Warehouse Management System",
     description:
-      "Digital warehouse flow from receiving through dispatch — built for inventory visibility, structured workflow control and smarter fulfillment.",
+      "Digital warehouse flow from receiving through dispatch, built for inventory visibility, structured workflow control and smarter fulfillment.",
     features: [
       "Every Item Tracked across receiving and storage",
       "Every Move Connected between warehouse stages",

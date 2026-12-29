@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * @file Business Portal Case Studies (/business/case-studies)
+ * @module src/app/business/case-studies/page
+ * @description Delivery outcomes and enterprise transformation case studies.
+ */
+
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
@@ -10,7 +16,7 @@ export default function BusinessCaseStudiesPage() {
       id: "wms-application",
       industry: "Warehouse & Supply Chain",
       context: "Brochure Product Showcase",
-      headline: "WMS Application — Every Item Tracked, Every Move Connected",
+      headline: "WMS Application: Every Item Tracked, Every Move Connected",
       challenge:
         "Warehouse operations lose visibility when inventory tracking, inbound receiving and dispatch scheduling are spread across disconnected spreadsheets.",
       solution:
@@ -22,14 +28,14 @@ export default function BusinessCaseStudiesPage() {
         { label: "Outbound", value: "Dispatch", sub: "Organized carrier staging" },
       ],
       highlight:
-        "Every Item Tracked, Every Move Connected — built around inventory visibility, workflow control and smarter dispatch.",
+        "Every Item Tracked, Every Move Connected, built around inventory visibility, workflow control and smarter dispatch.",
       practice: "KGS Product Development & Engineering",
     },
     {
       id: "kaizen-defense",
       industry: "Cybersecurity & Cloud Security",
       context: "Brochure Product Showcase",
-      headline: "Kaizen Defense — See Threats Earlier, Secure Smarter",
+      headline: "Kaizen Defense: See Threats Earlier, Secure Smarter",
       challenge:
         "Security teams managing multiple cloud accounts face fragmented alerts, delayed triage and unclear visibility across security posture.",
       solution:
@@ -41,7 +47,7 @@ export default function BusinessCaseStudiesPage() {
         { label: "Standards", value: "Aligned", sub: "SOC 2 · ISO 27001 · GDPR" },
       ],
       highlight:
-        "Unified cloud security and threat visibility — helping teams see threats earlier and secure smarter.",
+        "Unified cloud security and threat visibility, helping teams see threats earlier and secure smarter.",
       practice: "KGS Security & Compliance",
     },
     {
@@ -67,7 +73,7 @@ export default function BusinessCaseStudiesPage() {
       id: "ai-gateway",
       industry: "Data Engineering, Agentic AI & AIOps",
       context: "Brochure & Official AI Practice",
-      headline: "AI Gateway — Unified Model Access, Routing & Guardrails",
+      headline: "AI Gateway: Unified Model Access, Routing & Guardrails",
       challenge:
         "Organizations integrating generative models across internal teams risk fragmented credentials, uncontrolled spend and inconsistent security policies.",
       solution:
@@ -79,7 +85,7 @@ export default function BusinessCaseStudiesPage() {
         { label: "Operations", value: "AI & AIOps", sub: "Usage and cost visibility" },
       ],
       highlight:
-        "One Gateway for AI — combining unified model access, smart request routing, guardrails and usage visibility alongside Agentic AI and AIOps.",
+        "One Gateway for AI, combining unified model access, smart request routing, guardrails and usage visibility alongside Agentic AI and AIOps.",
       practice: "KGS Data & AI Solutions",
     },
   ];

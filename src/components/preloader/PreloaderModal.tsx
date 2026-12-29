@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+/**
+ * @file Quick Portal Switcher Preloader Modal
+ * @module src/components/preloader/PreloaderModal
+ * @description Modal portal selector triggered from the corporate navbar.
+ */
+
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { KaizenCharacter, CharacterPose } from "@/components/character/KaizenCharacter";
@@ -8,9 +14,7 @@ import {
   GraduationCap,
   Building2,
   ArrowRight,
-  Sparkles,
   X,
-  Compass,
   CheckCircle2,
   Globe2,
 } from "lucide-react";

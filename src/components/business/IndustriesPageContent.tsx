@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * @file Business Portal Industries Content
+ * @module src/components/business/IndustriesPageContent
+ * @description Client logo marquee, industry vertical cards, and domain delivery metrics.
+ */
+
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import gsap from "gsap";
@@ -524,7 +530,7 @@ export default function IndustriesPageContent() {
         </div>
       </section>
 
-      {/* Section 2: Organizations & Ecosystem Partners (Kinetic Marquee + Open Filterable Index — No 16 Boxes) */}
+      {/* Section 2: Organizations & Ecosystem Partners (Kinetic Marquee + Open Filterable Index - No 16 Boxes) */}
       <section className="bg-[#E9F0F7] py-16 sm:py-24 border-b border-[#C7DCEB] overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">

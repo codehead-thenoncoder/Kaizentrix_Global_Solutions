@@ -1,5 +1,11 @@
 "use client";
 
+/**
+ * @file Business Portal Proprietary Products (/business/products)
+ * @module src/app/business/products/page
+ * @description Detailed specifications for Ware Hub 360, Kaizen Care, Kaizen Defense, and AI Gateway.
+ */
+
 import React from "react";
 import Link from "next/link";
 import { KGS_PRODUCTS } from "@/lib/kgsData";
