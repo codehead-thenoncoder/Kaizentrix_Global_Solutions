@@ -1,6 +1,6 @@
 /**
  * @file Business Portal Homepage Data Catalog
- * @module src/components/business/svayamBusinessData
+ * @module src/components/business/kgsBusinessData
  * @description Structured copy, 7 competencies, proprietary products, and contact data for /business.
  */
 
@@ -38,7 +38,7 @@ export interface ProductShowcaseItem {
   visualKind: "warehub" | "kaizencare" | "kaizendefense" | "aigateway";
 }
 
-export const KGS_SVAYAM_DATA = {
+export const KGS_BUSINESS_DATA = {
   brand: {
     name: "Kaizentrix Global Solutions",
     shortName: "KGS",

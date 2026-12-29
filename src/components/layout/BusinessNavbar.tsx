@@ -41,13 +41,13 @@ export const BusinessNavbar = () => {
   ];
 
   return (
-    <header className="svayam-nav" ref={headerRef}>
+    <header className="kgs-biz-nav" ref={headerRef}>
       <div className="w-full max-w-[1024px] mx-auto flex flex-col gap-2">
-        <div className="svayam-nav__bar">
+        <div className="kgs-biz-nav__bar">
           {/* Brand */}
           <Link
             href={isHome ? "#top" : "/business"}
-            className="svayam-nav__brand"
+            className="kgs-biz-nav__brand"
             aria-label="Kaizentrix Global Solutions, Business Overview"
           >
             <Image
@@ -55,13 +55,13 @@ export const BusinessNavbar = () => {
               alt="Kaizentrix Global Solutions"
               width={70}
               height={40}
-              className="svayam-nav__logo"
+              className="kgs-biz-nav__logo"
               priority
             />
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="svayam-nav__links" aria-label="Business sections">
+          <nav className="kgs-biz-nav__links" aria-label="Business sections">
             {links.map((item) => {
               const active = pathname === item.href;
               return (
@@ -80,7 +80,7 @@ export const BusinessNavbar = () => {
           <Link
             href="/student"
             title="Switch to Student Academy"
-            className="svayam-nav__student"
+            className="kgs-biz-nav__student"
             aria-label="Switch to Student Academy"
           >
             <GraduationCap className="w-4 h-4" />
@@ -89,7 +89,7 @@ export const BusinessNavbar = () => {
           {/* Mobile Menu Toggle */}
           <button
             type="button"
-            className="svayam-nav__mobile-btn"
+            className="kgs-biz-nav__mobile-btn"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             onClick={() => setMobileOpen((v) => !v)}
           >
@@ -99,7 +99,7 @@ export const BusinessNavbar = () => {
           {/* Primary Pill CTA -> Opens Consultation Modal */}
           <button
             type="button"
-            className="svayam-nav__cta"
+            className="kgs-biz-nav__cta"
             data-contact="true"
           >
             Book Consultation

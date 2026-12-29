@@ -9,9 +9,9 @@
 import React from "react";
 import { usePathname } from "next/navigation";
 import { BusinessNavbar } from "@/components/layout/BusinessNavbar";
-import { SvayamContactSheet } from "@/components/business/SvayamContactSheet";
-import { BusinessFooter } from "@/components/business/SvayamCtaFooter";
-import "@/styles/svayam-portal.css";
+import { KgsContactSheet } from "@/components/business/KgsContactSheet";
+import { BusinessFooter } from "@/components/business/KgsCtaFooter";
+import "@/styles/kgs-business-portal.css";
 
 export default function BusinessLayout({
   children,
@@ -35,7 +35,7 @@ export default function BusinessLayout({
 
       {!isBusinessHome && <BusinessFooter />}
 
-      <SvayamContactSheet />
+      <KgsContactSheet />
     </div>
   );
 }

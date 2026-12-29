@@ -7,24 +7,24 @@
  */
 
 import React from "react";
-import { SvayamControllers } from "@/components/business/SvayamControllers";
+import { KgsMotionControllers } from "@/components/business/KgsMotionControllers";
 import { KgsBusinessHero } from "@/components/business/KgsBusinessHero";
-import { SvayamPhoneStage } from "@/components/business/SvayamPhoneStage";
+import { KgsCompetencyStage } from "@/components/business/KgsCompetencyStage";
 import { KgsProductsSection } from "@/components/business/KgsProductsSection";
 import { KgsAboutSection } from "@/components/business/KgsAboutSection";
-import { SvayamCtaFooter } from "@/components/business/SvayamCtaFooter";
+import { KgsCtaFooter } from "@/components/business/KgsCtaFooter";
 
 export default function BusinessEnterpriseHomepage() {
   return (
     <>
-      <SvayamControllers enableThemeMorph />
-      <div className="svayam-shell">
+      <KgsMotionControllers enableThemeMorph />
+      <div className="kgs-biz-shell">
         <main>
           <KgsBusinessHero />
-          <SvayamPhoneStage />
+          <KgsCompetencyStage />
           <KgsProductsSection />
           <KgsAboutSection />
-          <SvayamCtaFooter />
+          <KgsCtaFooter />
         </main>
       </div>
     </>

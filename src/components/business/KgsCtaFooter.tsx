@@ -2,7 +2,7 @@
 
 /**
  * @file Business Portal CTA Banner & Footer
- * @module src/components/business/SvayamCtaFooter
+ * @module src/components/business/KgsCtaFooter
  * @description Closing enterprise call-to-action paired with sitemap links and InteractiveGiantWordmark.
  */
 
@@ -11,11 +11,11 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ArrowRight, Globe, Instagram, Linkedin, MessageCircle } from "lucide-react";
-import { KGS_SVAYAM_DATA } from "./svayamBusinessData";
+import { KGS_BUSINESS_DATA } from "./kgsBusinessData";
 import { InteractiveGiantWordmark } from "@/components/layout/InteractiveGiantWordmark";
 
 export function BusinessFooter() {
-  const { brand } = KGS_SVAYAM_DATA;
+  const { brand } = KGS_BUSINESS_DATA;
   const pathname = usePathname();
   const isHome = pathname === "/business";
 
@@ -152,8 +152,8 @@ export function BusinessFooter() {
   );
 }
 
-export function SvayamCtaFooter() {
-  const { finalCta } = KGS_SVAYAM_DATA;
+export function KgsCtaFooter() {
+  const { finalCta } = KGS_BUSINESS_DATA;
 
   return (
     <section

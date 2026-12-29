@@ -7,7 +7,7 @@
  */
 
 import React, { useState } from "react";
-import { SvayamControllers } from "@/components/business/SvayamControllers";
+import { KgsMotionControllers } from "@/components/business/KgsMotionControllers";
 import { Home2BusinessHero } from "@/components/business/home-2/Home2BusinessHero";
 import { Home2CompetenciesAtlas } from "@/components/business/home-2/Home2CompetenciesAtlas";
 import { Home2ProductsDeck } from "@/components/business/home-2/Home2ProductsDeck";
@@ -41,8 +41,8 @@ export default function BusinessHome2Page() {
 
   return (
     <>
-      <SvayamControllers enableThemeMorph />
-      <div className="svayam-shell h2-svayam">
+      <KgsMotionControllers enableThemeMorph />
+      <div className="kgs-biz-shell h2-kgs">
         <main>
           <Home2BusinessHero onSelectCompetency={setSelectedCompetencyId} />
           <Home2CompetenciesAtlas

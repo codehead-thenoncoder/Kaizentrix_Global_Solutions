@@ -1,50 +1,50 @@
 /* @file Business Home-2 Alternate Stylesheet | Scoped layout and visual tokens for /business/home-2. */
 /* ========================================================================= */
-/* HOME 2 ARCHITECTURAL SYSTEM (.h2-svayam scoped)                           */
+/* HOME 2 ARCHITECTURAL SYSTEM (.h2-kgs scoped)                           */
 /* Strict 3-radius scale (24px / 14px / 9999px), Cobalt + Cyan lock, 44px UI */
 /* ========================================================================= */
 
-.h2-svayam {
+.h2-kgs {
   --font: var(--font-h2-display, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
   --h2-r-lg: 24px;
   --h2-r-md: 14px;
   --h2-r-pill: 9999px;
 }
 
-.h2-svayam #how,
-.h2-svayam #work,
-.h2-svayam #stories,
-.h2-svayam #contact {
+.h2-kgs #how,
+.h2-kgs #work,
+.h2-kgs #stories,
+.h2-kgs #contact {
   scroll-margin-top: 88px;
 }
 
-.h2-svayam .h2-visible-heading {
+.h2-kgs .h2-visible-heading {
   visibility: visible !important;
   opacity: 1 !important;
 }
 
-.h2-svayam :focus-visible,
+.h2-kgs :focus-visible,
 .h2-cinema-modal :focus-visible,
 .cinema__close:focus-visible {
   outline: 2px solid #38bdf8;
   outline-offset: 2px;
 }
 
-.h2-svayam .btn:focus-visible,
-.h2-svayam .kgs-prod-deck__tab:focus-visible,
-.h2-svayam .h2-atlas-item:focus-visible,
-.h2-svayam .h2-atlas-step-btn:focus-visible,
-.h2-svayam .h2-workbench__stream-btn:focus-visible,
-.h2-svayam .h2-workbench__node:focus-visible,
-.h2-svayam .h2-cap-card__link:focus-visible {
+.h2-kgs .btn:focus-visible,
+.h2-kgs .kgs-prod-deck__tab:focus-visible,
+.h2-kgs .h2-atlas-item:focus-visible,
+.h2-kgs .h2-atlas-step-btn:focus-visible,
+.h2-kgs .h2-workbench__stream-btn:focus-visible,
+.h2-kgs .h2-workbench__node:focus-visible,
+.h2-kgs .h2-cap-card__link:focus-visible {
   outline: 2px solid #1266be;
   outline-offset: 2px;
 }
 
-.h2-svayam .btn:active,
-.h2-svayam .h2-atlas-step-btn:active,
-.h2-svayam .h2-workbench__stream-btn:active,
-.h2-svayam .h2-workbench__node:active {
+.h2-kgs .btn:active,
+.h2-kgs .h2-atlas-step-btn:active,
+.h2-kgs .h2-workbench__stream-btn:active,
+.h2-kgs .h2-workbench__node:active {
   transform: scale(0.985);
 }
 
@@ -52,19 +52,19 @@
 /* SECTION 01: HERO & STATIONARY 360 CONSTELLATION                           */
 /* ========================================================================= */
 
-.h2-svayam .h2-hero {
+.h2-kgs .h2-hero {
   min-height: 100dvh;
   padding-top: calc(var(--nav-h) + 20px);
   padding-bottom: clamp(20px, 3vh, 40px);
 }
 
-.h2-svayam .h2-hero .kgs-hero__glow {
+.h2-kgs .h2-hero .kgs-hero__glow {
   filter: blur(60px);
   opacity: 0.36;
 }
 
 @media (min-width: 1081px) {
-  .h2-svayam .h2-hero {
+  .h2-kgs .h2-hero {
     padding-top: min(5.25rem, calc(var(--nav-h) + 20px));
   }
 }
@@ -220,7 +220,7 @@
 /* STACKED HEADINGS & TYPOGRAPHY SAFETY                                      */
 /* ========================================================================= */
 
-.h2-svayam .h2-shead-stack {
+.h2-kgs .h2-shead-stack {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -228,13 +228,13 @@
   max-width: 62ch;
 }
 
-.h2-svayam .h2-shead-stack .stories__lede {
+.h2-kgs .h2-shead-stack .stories__lede {
   margin-top: 0;
   max-width: 58ch;
 }
 
 @media (max-width: 640px) {
-  .h2-svayam .t-headline {
+  .h2-kgs .t-headline {
     line-height: 1.14;
     padding-bottom: 4px;
   }
@@ -1033,35 +1033,35 @@
 /* SECTION 03: PRODUCT DECK & SANDBOX MODAL                                  */
 /* ========================================================================= */
 
-.h2-svayam .h2-products-section {
+.h2-kgs .h2-products-section {
   padding-block: clamp(64px, 7.5vw, 108px);
 }
 
-.h2-svayam .h2-pcard {
+.h2-kgs .h2-pcard {
   border-radius: var(--h2-r-lg);
 }
 
-.h2-svayam .h2-pcard::after {
+.h2-kgs .h2-pcard::after {
   display: none;
 }
 
-.h2-svayam .h2-pcard[data-active="0"] .kgs-pcard__hero,
-.h2-svayam .h2-pcard[data-active="0"] .kgs-pcard__foot {
+.h2-kgs .h2-pcard[data-active="0"] .kgs-pcard__hero,
+.h2-kgs .h2-pcard[data-active="0"] .kgs-pcard__foot {
   opacity: 0.14;
   transition: opacity 0.28s ease;
 }
 
-.h2-svayam .h2-pcard[data-active="1"] .kgs-pcard__hero,
-.h2-svayam .h2-pcard[data-active="1"] .kgs-pcard__foot {
+.h2-kgs .h2-pcard[data-active="1"] .kgs-pcard__hero,
+.h2-kgs .h2-pcard[data-active="1"] .kgs-pcard__foot {
   opacity: 1;
   transition: opacity 0.28s ease;
 }
 
-.h2-svayam .kgs-pcard__icon-box {
+.h2-kgs .kgs-pcard__icon-box {
   border-radius: var(--h2-r-md);
 }
 
-.h2-svayam .kgs-pcard__media {
+.h2-kgs .kgs-pcard__media {
   position: absolute;
   inset: 0;
   z-index: 0;
@@ -1070,14 +1070,14 @@
   mix-blend-mode: luminosity;
 }
 
-.h2-svayam .kgs-pcard__media::after {
+.h2-kgs .kgs-pcard__media::after {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(170deg, rgba(8, 19, 38, 0.25) 0%, rgba(8, 19, 38, 0.92) 72%);
 }
 
-.h2-svayam .kgs-pcard-ui__hint {
+.h2-kgs .kgs-pcard-ui__hint {
   margin-top: 10px;
   font-size: 11px;
   line-height: 1.4;
@@ -1146,7 +1146,7 @@
 }
 
 @media (max-width: 900px) and (min-width: 600px) {
-  .h2-svayam .stories__paddle {
+  .h2-kgs .stories__paddle {
     display: grid;
   }
 }
@@ -1239,7 +1239,7 @@
   border-top: 1px solid rgba(22, 32, 56, 0.11);
 }
 
-.h2-svayam .h2-group-card {
+.h2-kgs .h2-group-card {
   border-radius: var(--h2-r-lg);
   background: #ffffff;
   color: #162038;

@@ -9,7 +9,7 @@
 import React, { useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import { ArrowRight } from "lucide-react";
-import { KGS_SVAYAM_DATA } from "./svayamBusinessData";
+import { KGS_BUSINESS_DATA } from "./kgsBusinessData";
 
 const KgsHeroEcosystemCanvas = dynamic(
   () =>
@@ -268,7 +268,7 @@ function HeroWaveFieldCanvas({
 }
 
 export function KgsBusinessHero() {
-  const { hero } = KGS_SVAYAM_DATA;
+  const { hero } = KGS_BUSINESS_DATA;
   const heroSectionRef = useRef<HTMLElement | null>(null);
 
   return (

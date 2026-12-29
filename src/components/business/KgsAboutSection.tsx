@@ -9,10 +9,10 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, GraduationCap } from "lucide-react";
-import { KGS_SVAYAM_DATA } from "./svayamBusinessData";
+import { KGS_BUSINESS_DATA } from "./kgsBusinessData";
 
 export function KgsAboutSection() {
-  const { aboutSection } = KGS_SVAYAM_DATA;
+  const { aboutSection } = KGS_BUSINESS_DATA;
 
   return (
     <section

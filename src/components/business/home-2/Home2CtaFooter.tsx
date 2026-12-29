@@ -10,11 +10,11 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Globe, Instagram, Linkedin, MessageCircle } from "lucide-react";
-import { KGS_SVAYAM_DATA } from "../svayamBusinessData";
+import { KGS_BUSINESS_DATA } from "../kgsBusinessData";
 import { HOME2_FINAL_CTA } from "./home2Data";
 
 function Home2Footer() {
-  const { brand } = KGS_SVAYAM_DATA;
+  const { brand } = KGS_BUSINESS_DATA;
 
   return (
     <footer

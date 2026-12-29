@@ -4,7 +4,7 @@
  * @description Typed content catalog for /business/home-2 components.
  */
 
-import { KGS_SVAYAM_DATA, type ProductShowcaseItem } from "../svayamBusinessData";
+import { KGS_BUSINESS_DATA, type ProductShowcaseItem } from "../kgsBusinessData";
 
 export type Home2ProductId = ProductShowcaseItem["id"];
 
@@ -516,7 +516,7 @@ export const HOME2_EXECUTION_PHASES = [
 ] as const;
 
 export const HOME2_PRODUCTS: Home2ProductItem[] =
-  KGS_SVAYAM_DATA.productsSection.products.map((product) => {
+  KGS_BUSINESS_DATA.productsSection.products.map((product) => {
     const metaMap: Record<
       Home2ProductId,
       {

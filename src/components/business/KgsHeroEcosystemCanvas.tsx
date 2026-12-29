@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect, useRef, useState } from "react";
-import { type CompetencyNodeData } from "./svayamBusinessData";
+import { type CompetencyNodeData } from "./kgsBusinessData";
 
 const CX = 410;
 const CY = 410;

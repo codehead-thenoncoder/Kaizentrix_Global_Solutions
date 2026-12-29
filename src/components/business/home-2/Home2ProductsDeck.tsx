@@ -23,7 +23,7 @@ import {
   Workflow,
   X,
 } from "lucide-react";
-import { ensureGsapPlugins, lockScroll } from "../SvayamControllers";
+import { ensureGsapPlugins, lockScroll } from "../KgsMotionControllers";
 import {
   HOME2_PRODUCTS,
   HOME2_PRODUCTS_DECK,

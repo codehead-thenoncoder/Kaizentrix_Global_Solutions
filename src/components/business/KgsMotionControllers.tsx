@@ -2,7 +2,7 @@
 
 /**
  * @file Business Portal Lenis, GSAP & Theme Controller
- * @module src/components/business/SvayamControllers
+ * @module src/components/business/KgsMotionControllers
  * @description Registers GSAP plugins, Lenis smooth scrolling, split-text reveals, and section theme morphing.
  */
 
@@ -122,7 +122,7 @@ const LIGHT_TOKENS = THEME_MAP.warm;
 
 const TOKEN_KEYS = Object.keys(LIGHT_SHARED).concat(["bg"]);
 
-export function SvayamControllers({
+export function KgsMotionControllers({
   enableThemeMorph = true,
 }: {
   enableThemeMorph?: boolean;
@@ -131,7 +131,7 @@ export function SvayamControllers({
     ensureGsapPlugins();
 
     const docEl = document.documentElement;
-    docEl.classList.add("js", "svayam-active");
+    docEl.classList.add("js", "kgs-biz-active");
 
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -356,7 +356,7 @@ export function SvayamControllers({
         activeLenis = null;
       }
       // Restore root theme tokens cleanly when leaving /business
-      docEl.classList.remove("svayam-active", "is-locked");
+      docEl.classList.remove("kgs-biz-active", "is-locked");
       delete docEl.dataset.tone;
       for (const k of TOKEN_KEYS) {
         docEl.style.removeProperty(`--${k}`);

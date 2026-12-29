@@ -19,8 +19,8 @@ import {
   Stethoscope,
   Workflow,
 } from "lucide-react";
-import { KGS_SVAYAM_DATA, type ProductShowcaseItem } from "./svayamBusinessData";
-import { ensureGsapPlugins, lockScroll } from "./SvayamControllers";
+import { KGS_BUSINESS_DATA, type ProductShowcaseItem } from "./kgsBusinessData";
+import { ensureGsapPlugins, lockScroll } from "./KgsMotionControllers";
 
 function ProductIcon({ kind }: { kind: ProductShowcaseItem["visualKind"] }) {
   if (kind === "warehub") return <Boxes className="w-7 h-7 text-[#7DD3FC]" aria-hidden="true" />;
@@ -338,7 +338,7 @@ function ProductCinemaModal({
 }
 
 export function KgsProductsSection() {
-  const { productsSection } = KGS_SVAYAM_DATA;
+  const { productsSection } = KGS_BUSINESS_DATA;
   const products = productsSection.products;
   const count = products.length;
   const startIdx = 0;

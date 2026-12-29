@@ -2,17 +2,17 @@
 
 /**
  * @file Business Portal Slide-Over Consultation Sheet
- * @module src/components/business/SvayamContactSheet
+ * @module src/components/business/KgsContactSheet
  * @description Reusable modal drawer triggered by Discuss Your Requirements CTAs.
  */
 
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
-import { KGS_SVAYAM_DATA } from "./svayamBusinessData";
-import { lockScroll } from "./SvayamControllers";
+import { KGS_BUSINESS_DATA } from "./kgsBusinessData";
+import { lockScroll } from "./KgsMotionControllers";
 import { FileText, MessageCircle, Linkedin } from "lucide-react";
 
-export function SvayamContactSheet() {
+export function KgsContactSheet() {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
 
   useEffect(() => {
@@ -102,7 +102,7 @@ export function SvayamContactSheet() {
 
           <a
             className="sheet__opt"
-            href={KGS_SVAYAM_DATA.brand.whatsapp.url}
+            href={KGS_BUSINESS_DATA.brand.whatsapp.url}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -111,14 +111,14 @@ export function SvayamContactSheet() {
             </span>
             <span className="sheet__text">
               <strong>WhatsApp Solutions Desk</strong>
-              <span>{KGS_SVAYAM_DATA.brand.whatsapp.display}</span>
+              <span>{KGS_BUSINESS_DATA.brand.whatsapp.display}</span>
             </span>
             <span className="sheet__arrow" aria-hidden="true" />
           </a>
 
           <a
             className="sheet__opt"
-            href={KGS_SVAYAM_DATA.brand.linkedin.url}
+            href={KGS_BUSINESS_DATA.brand.linkedin.url}
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -127,7 +127,7 @@ export function SvayamContactSheet() {
             </span>
             <span className="sheet__text">
               <strong>Connect on LinkedIn</strong>
-              <span>@{KGS_SVAYAM_DATA.brand.linkedin.handle}</span>
+              <span>@{KGS_BUSINESS_DATA.brand.linkedin.handle}</span>
             </span>
             <span className="sheet__arrow" aria-hidden="true" />
           </a>

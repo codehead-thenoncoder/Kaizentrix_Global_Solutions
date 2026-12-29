@@ -2,15 +2,15 @@
 
 /**
  * @file Business Homepage 7-Step Competency Stage
- * @module src/components/business/SvayamPhoneStage
+ * @module src/components/business/KgsCompetencyStage
  * @description Scroll-driven GSAP stage presenting all 7 KGS Core and Other Competencies.
  */
 
 import React, { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { KGS_SVAYAM_DATA } from "./svayamBusinessData";
-import { ensureGsapPlugins, smoothScrollTo } from "./SvayamControllers";
+import { KGS_BUSINESS_DATA } from "./kgsBusinessData";
+import { ensureGsapPlugins, smoothScrollTo } from "./KgsMotionControllers";
 
 interface EdgeSpec {
   x: number;
@@ -258,9 +258,9 @@ const CompetencyVisualCard = ({
   </div>
 );
 
-export function SvayamPhoneStage() {
+export function KgsCompetencyStage() {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const { steps, system, result, stepNames } = KGS_SVAYAM_DATA;
+  const { steps, system, result, stepNames } = KGS_BUSINESS_DATA;
 
   const jumpToStep = (stepIndex: number) => {
     const sec = sectionRef.current;
